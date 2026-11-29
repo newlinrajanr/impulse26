@@ -2144,6 +2144,29 @@ class ImpulseApp {
         } catch (e) {}
       }
 
+      // Permanent Gallery Storage: Ensure photos added by admin are NEVER wiped out across reloads
+      const permanentPhotos = localStorage.getItem('rcp_permanent_gallery_photos');
+      if (permanentPhotos) {
+        try {
+          const parsedPhotos = JSON.parse(permanentPhotos);
+          if (Array.isArray(parsedPhotos) && parsedPhotos.length > 0) {
+            if (!this.state.gallery.photos || this.state.gallery.photos.length === 0) {
+              this.state.gallery.photos = parsedPhotos;
+            } else {
+              parsedPhotos.forEach(pp => {
+                if (!this.state.gallery.photos.some(p => p.id === pp.id)) {
+                  this.state.gallery.photos.push(pp);
+                }
+              });
+            }
+          }
+        } catch (e) {}
+      } else if (this.state.gallery?.photos && this.state.gallery.photos.length > 0) {
+        try {
+          localStorage.setItem('rcp_permanent_gallery_photos', JSON.stringify(this.state.gallery.photos));
+        } catch (e) {}
+      }
+
       if (!this.state.housesPoints) {
         this.recalculateTotalPoints();
       }
@@ -6205,6 +6228,9 @@ class ImpulseApp {
     const p = this.state.gallery.photos.find(item => item.id === photoId);
     if (p) {
       p.showInTv = !p.showInTv;
+      try {
+        localStorage.setItem('rcp_permanent_gallery_photos', JSON.stringify(this.state.gallery.photos));
+      } catch (e) {}
       this.saveState();
       this.render();
     }
@@ -6214,6 +6240,9 @@ class ImpulseApp {
     if (!confirm('Are you sure you want to delete this photo from the gallery?')) return;
     if (!this.state.gallery || !this.state.gallery.photos) return;
     this.state.gallery.photos = this.state.gallery.photos.filter(item => item.id !== photoId);
+    try {
+      localStorage.setItem('rcp_permanent_gallery_photos', JSON.stringify(this.state.gallery.photos));
+    } catch (e) {}
     this.saveState();
     this.render();
   }
@@ -6338,6 +6367,9 @@ class ImpulseApp {
 
       this.state.gallery.photos.unshift(newPhoto);
       this.stagedCompressedImage = null;
+      try {
+        localStorage.setItem('rcp_permanent_gallery_photos', JSON.stringify(this.state.gallery.photos));
+      } catch (e) {}
       this.saveState();
       this.render();
       alert('✅ Photo successfully optimized and added to the live gallery!');
@@ -6355,7 +6387,7 @@ class ImpulseApp {
         alert('Could not process photo file: ' + err.message);
       }
     } else if (directUrl) {
-      savePhoto(directUrl);
+      savePhoto(this.parseDriveImageUrl(directUrl));
     } else {
       alert('Please select an image file to upload OR paste an image URL!');
     }
@@ -7217,6 +7249,16 @@ class ImpulseApp {
     return url;
   }
 
+  parseDriveImageUrl(rawUrl) {
+    if (!rawUrl) return '';
+    const url = rawUrl.trim();
+    const driveMatch = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+    if (driveMatch) {
+      return `https://drive.usercontent.google.com/download?id=${driveMatch[1]}&export=view`;
+    }
+    return url;
+  }
+
   parseVideoDirectUrl(rawUrl) {
     if (!rawUrl) return '';
     const url = rawUrl.trim();
@@ -7229,6 +7271,49 @@ class ImpulseApp {
       return url;
     }
     return '';
+  }
+
+  async handleAdminVideoFilePreview(event) {
+    const file = event.target.files && event.target.files[0];
+    const statusEl = document.getElementById('admin-video-file-status');
+    if (!file) {
+      this.stagedAdminVideoFile = null;
+      if (statusEl) statusEl.classList.add('hidden');
+      return;
+    }
+
+    const isImg = file.type.startsWith('image/');
+    const isVid = file.type.startsWith('video/');
+
+    if (isImg) {
+      try {
+        const compressed = await this.compressImageFile(file, 1920, 1080, 0.88);
+        this.stagedAdminVideoFile = {
+          file: file,
+          dataUrl: compressed.dataUrl,
+          mediaType: 'photo',
+          name: file.name
+        };
+        if (statusEl) {
+          statusEl.innerHTML = `✅ Photo Selected: <strong>${file.name}</strong> (${(compressed.size / 1024).toFixed(0)} KB Optimized for TV)`;
+          statusEl.classList.remove('hidden');
+        }
+      } catch (e) {
+        this.stagedAdminVideoFile = { file, dataUrl: URL.createObjectURL(file), mediaType: 'photo', name: file.name };
+      }
+    } else if (isVid) {
+      const blobUrl = URL.createObjectURL(file);
+      this.stagedAdminVideoFile = {
+        file: file,
+        dataUrl: blobUrl,
+        mediaType: 'video',
+        name: file.name
+      };
+      if (statusEl) {
+        statusEl.innerHTML = `🎥 Video Selected: <strong>${file.name}</strong> (${(file.size / (1024 * 1024)).toFixed(1)} MB ready for TV Reel)`;
+        statusEl.classList.remove('hidden');
+      }
+    }
   }
 
   getTvVideos() {
@@ -7245,18 +7330,34 @@ class ImpulseApp {
     const rawUrl = urlInput ? urlInput.value.trim() : '';
 
     if (!title) {
-      alert('Please enter a title for the video.');
-      return;
-    }
-    if (!rawUrl) {
-      alert('Please paste the Google Drive share link for the video.');
+      alert('Please enter a title for the video / photo.');
       return;
     }
 
-    const embedUrl = this.parseVideoEmbedUrl(rawUrl);
-    const directUrl = this.parseVideoDirectUrl(rawUrl);
-    if (!embedUrl) {
-      alert('Could not parse Google Drive video URL. Please make sure you copied the link from Google Drive Share.');
+    let embedUrl = '';
+    let directUrl = '';
+    let mediaType = 'video';
+
+    if (this.stagedAdminVideoFile) {
+      directUrl = this.stagedAdminVideoFile.dataUrl;
+      embedUrl = this.stagedAdminVideoFile.dataUrl;
+      mediaType = this.stagedAdminVideoFile.mediaType || 'video';
+    } else if (rawUrl) {
+      const isDriveImg = rawUrl.match(/\.(jpg|jpeg|png|webp|gif)/i) || rawUrl.includes('export=view');
+      if (isDriveImg) {
+        mediaType = 'photo';
+        directUrl = this.parseDriveImageUrl(rawUrl);
+        embedUrl = directUrl;
+      } else {
+        embedUrl = this.parseVideoEmbedUrl(rawUrl);
+        directUrl = this.parseVideoDirectUrl(rawUrl);
+        if (!embedUrl) {
+          embedUrl = rawUrl;
+          directUrl = rawUrl;
+        }
+      }
+    } else {
+      alert('Please choose a video/photo file OR paste a Google Drive link!');
       return;
     }
 
@@ -7268,17 +7369,19 @@ class ImpulseApp {
       id: 'vid_' + Date.now(),
       title: title,
       category: category,
-      url: rawUrl,
+      url: rawUrl || (this.stagedAdminVideoFile ? this.stagedAdminVideoFile.name : ''),
       embedUrl: embedUrl,
       directUrl: directUrl,
+      mediaType: mediaType,
       showInTv: true,
       timestamp: Date.now()
     };
 
     this.state.tvVideos.push(newVideo);
+    this.stagedAdminVideoFile = null;
     try { localStorage.setItem('rcp_permanent_tv_videos', JSON.stringify(this.state.tvVideos)); } catch (e) {}
     this.saveState();
-    alert(`✅ Video "${title}" added to TV Reel! It will permanently play on the Teachmint TV screen until you delete it.`);
+    alert(`✅ "${title}" added to TV Reel! It will permanently play on the Teachmint TV screen until you delete it.`);
     this.render();
   }
 
@@ -7394,8 +7497,15 @@ class ImpulseApp {
         <!-- Full-Screen High-Definition TV Broadcast Video Frame -->
         <div class="relative w-full aspect-video max-h-[74vh] rounded-3xl overflow-hidden border-2 border-amber-500/50 shadow-[0_25px_60px_rgba(0,0,0,0.95)] bg-black flex items-center justify-center group">
           
-          <!-- Native High-Definition HTML5 Video Player: Guaranteed Autoplay, 1080P Uncompressed, No Popout / Settings Icons -->
-          ${directUrl ? `
+          <!-- Native High-Definition Media Display: Guaranteed Autoplay for Videos & 1080P Uncompressed for Photos -->
+          ${currentVid.mediaType === 'photo' ? `
+            <img 
+              src="${directUrl || currentVid.url}" 
+              alt="${currentVid.title}" 
+              class="w-full h-full object-contain filter drop-shadow-2xl bg-black" 
+              style="max-height: 74vh;"
+            />
+          ` : directUrl ? `
             <video 
               id="tvDirectVideoPlayer"
               src="${directUrl}" 
@@ -7536,8 +7646,25 @@ class ImpulseApp {
             </div>
           </div>
 
+          <!-- Choose Media from Phone / Computer -->
           <div>
-            <label class="block text-[10px] text-slate-400 font-medium mb-1">Google Drive Share Link (or YouTube / MP4 Link) *</label>
+            <label class="block text-[10px] text-slate-400 font-medium mb-1">
+              Choose Video or Event Photo from Phone / Computer
+            </label>
+            <input 
+              id="admin-video-file-input" 
+              type="file" 
+              accept="video/*,image/*" 
+              onchange="app.handleAdminVideoFilePreview(event)"
+              class="w-full text-xs text-slate-400 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-sports file:font-bold file:bg-amber-500 file:text-slate-950 hover:file:bg-amber-400 cursor-pointer" 
+            />
+            <div id="admin-video-file-status" class="hidden mt-1.5 p-2 rounded-lg bg-emerald-950/40 border border-emerald-500/30 text-[11px] text-emerald-300 font-mono"></div>
+          </div>
+
+          <div class="text-[10px] text-slate-400 font-medium text-center">── OR ──</div>
+
+          <div>
+            <label class="block text-[10px] text-slate-400 font-medium mb-1">Google Drive Share Link (or YouTube / MP4 Link)</label>
             <input 
               id="admin-video-url" 
               type="url" 
@@ -7551,7 +7678,7 @@ class ImpulseApp {
             onclick="app.addTvVideo()" 
             class="w-full py-2.5 bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-sports font-black text-xs uppercase tracking-wider rounded-lg shadow-lg active:scale-98 transition-all flex items-center justify-center gap-2"
           >
-            <span>➕ Save & Add Video to TV Reel</span>
+            <span>➕ Save & Add Media to TV Reel</span>
           </button>
         </div>
 

@@ -6699,6 +6699,7 @@ class ImpulseApp {
   }
 
   async enablePushNotifications(silent = false) {
+    try { localStorage.setItem('rcp_push_prompted', 'true'); } catch (e) {}
     if (!('Notification' in window) || !('serviceWorker' in navigator)) {
       if (!silent) alert('Push notifications are not supported on this browser or platform.');
       return;
@@ -6752,6 +6753,9 @@ class ImpulseApp {
 
   dismissPushBanner() {
     this.pushBannerDismissed = true;
+    try {
+      localStorage.setItem('rcp_push_prompted', 'true');
+    } catch (e) {}
     const banner = document.getElementById('push-prompt-banner');
     if (banner) banner.remove();
   }
@@ -6809,7 +6813,13 @@ class ImpulseApp {
   }
 
   renderPushPromptBanner() {
-    if (typeof Notification === 'undefined' || Notification.permission !== 'default' || this.pushBannerDismissed) {
+    let alreadyPrompted = false;
+    try {
+      alreadyPrompted = localStorage.getItem('rcp_push_prompted') === 'true';
+    } catch (e) {}
+
+    // Strictly ONE-TIME: If user has already been asked once on this device, NEVER ask again!
+    if (alreadyPrompted || typeof Notification === 'undefined' || Notification.permission !== 'default' || this.pushBannerDismissed) {
       return '';
     }
     return `
@@ -6819,16 +6829,16 @@ class ImpulseApp {
             🔔
           </div>
           <div class="text-left">
-            <div class="font-sports font-black text-xs text-white uppercase tracking-wider">Enable Live Phone Alerts</div>
-            <div class="text-[11px] text-slate-300">Get match scores & Principal Sir notices even when the app is closed.</div>
+            <div class="font-sports font-black text-xs text-white uppercase tracking-wider">Enable Live Match Alerts?</div>
+            <div class="text-[11px] text-slate-300">Receive live scores & emergency updates even when your phone is closed.</div>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <button onclick="app.enablePushNotifications()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-sports font-black text-xs uppercase tracking-wider shadow active:scale-95 transition-all">
-            Turn On
+            Allow
           </button>
           <button onclick="app.dismissPushBanner()" class="text-xs text-slate-400 hover:text-white px-2 py-1 font-sports uppercase">
-            Later
+            No Thanks
           </button>
         </div>
       </div>

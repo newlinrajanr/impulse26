@@ -2873,7 +2873,7 @@ class ImpulseApp {
       this.tvRosterTimer = null;
     }
 
-    const container = document.getElementById('tv-roster-scroll-container');
+    const container = document.getElementById('tv-roster-scroll-box') || document.getElementById('tv-roster-scroll-container');
     if (!container) return;
 
     container.scrollTop = 0;
@@ -2881,7 +2881,7 @@ class ImpulseApp {
     const speed = 70; // 70 pixels/sec - steady, readable television credits roll
 
     const step = (currentTime) => {
-      if (!this.isTvMode || this.tvSlideIndex < 2) return;
+      if (!this.isTvMode || this.tvSlideIndex < 2 || this.tvSlideIndex > 5) return;
       if (!lastTime) lastTime = currentTime;
       const dt = (currentTime - lastTime) / 1000;
       lastTime = currentTime;
@@ -2889,14 +2889,16 @@ class ImpulseApp {
       container.scrollTop += speed * dt;
 
       const maxScroll = container.scrollHeight - container.clientHeight;
+      if (maxScroll <= 0) return;
+
       if (container.scrollTop >= maxScroll - 4) {
         // Roster has finished scrolling through all 60 students!
-        // Pause for 1.8 seconds so students see the bottom of the list, then advance to next slide!
+        // Pause for 2 seconds so students see the bottom of the list, then advance to next slide!
         this.tvRosterTimer = setTimeout(() => {
-          if (this.isTvMode) {
+          if (this.isTvMode && this.tvSlideIndex >= 2 && this.tvSlideIndex <= 5) {
             this.advanceTvSlide();
           }
-        }, 1800);
+        }, 2000);
         return;
       }
 

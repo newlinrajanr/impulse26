@@ -2467,8 +2467,16 @@ class ImpulseApp {
     if (this.isTvMode) {
       root.innerHTML = this.renderTvBroadcastScreen();
       this.bindEvents();
-      if (this.tvSlideIndex >= 2) {
+      if (this.tvSlideIndex >= 2 && this.tvSlideIndex <= 5) {
         this.startTvRosterScroll();
+      }
+      if (this.tvSlideIndex === 7) {
+        setTimeout(() => {
+          const vIframe = document.getElementById('tvVideoIframe');
+          if (vIframe) {
+            try { vIframe.focus(); } catch (e) {}
+          }
+        }, 100);
       }
       return;
     }
@@ -2845,7 +2853,7 @@ class ImpulseApp {
     } else if (this.tvSlideIndex === 6) {
       duration = 20000;
     } else if (this.tvSlideIndex === 7) {
-      duration = 60000; // 60s for video slide
+      duration = 75000; // 75s for video slide to play completely
     }
 
     this.tvTimer = setTimeout(() => {
@@ -7090,14 +7098,14 @@ class ImpulseApp {
     const driveMatch = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
     if (driveMatch) {
       const fileId = driveMatch[1];
-      return `https://drive.google.com/file/d/${fileId}/preview`;
+      return `https://drive.google.com/file/d/${fileId}/preview?autoplay=1`;
     }
 
     // 2. YouTube Link (Unlisted or Public):
     const ytMatch = url.match(/youtu\.be\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]v=([a-zA-Z0-9_-]+)/);
     if (ytMatch) {
       const ytId = ytMatch[1];
-      return `https://www.youtube.com/embed/${ytId}?autoplay=1&mute=0&rel=0`;
+      return `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&mute=0&controls=0&modestbranding=1&rel=0&loop=1&playlist=${ytId}`;
     }
 
     return url;
@@ -7188,32 +7196,58 @@ class ImpulseApp {
     }
 
     const currentVid = videos[(this.tvVideoIndex || 0) % videos.length];
+    let embedUrl = currentVid.embedUrl || '';
+    if (embedUrl.includes('drive.google.com') && !embedUrl.includes('autoplay=1')) {
+      embedUrl += (embedUrl.includes('?') ? '&' : '?') + 'autoplay=1';
+    }
 
     return `
-      <div class="w-full max-w-6xl space-y-4 animate-in fade-in zoom-in-95 duration-500 flex flex-col items-center">
-        <!-- Full-Screen High-Definition TV Video Frame -->
-        <div class="relative w-full aspect-video max-h-[72vh] rounded-3xl overflow-hidden border-2 border-amber-500/40 shadow-[0_15px_45px_rgba(0,0,0,0.9)] bg-black flex items-center justify-center">
-          <iframe 
-            src="${currentVid.embedUrl}" 
-            class="w-full h-full border-0" 
-            allow="autoplay; fullscreen; encrypted-media" 
-            allowfullscreen
-          ></iframe>
+      <div class="w-full max-w-6xl h-full flex flex-col items-center justify-center animate-in fade-in zoom-in-95 duration-500 select-none">
+        <!-- Full-Screen High-Definition TV Broadcast Video Frame -->
+        <div class="relative w-full aspect-video max-h-[74vh] rounded-3xl overflow-hidden border-2 border-amber-500/50 shadow-[0_25px_60px_rgba(0,0,0,0.95)] bg-black flex items-center justify-center group">
+          
+          <!-- Precision Masked Frame: Crops Top 62px (eliminates popout ↗ icon) and Bottom 68px (eliminates gear settings, time, scrubber, controls) -->
+          <div class="relative w-full h-full overflow-hidden flex items-center justify-center">
+            <iframe 
+              id="tvVideoIframe"
+              src="${embedUrl}" 
+              class="border-0 absolute pointer-events-auto" 
+              style="width: 100%; height: calc(100% + 130px); top: -62px; left: 0; min-width: 100%; transform: scale(1.005); transform-origin: center center;"
+              allow="autoplay *; fullscreen *; encrypted-media *" 
+              allowfullscreen
+            ></iframe>
+          </div>
 
-          <!-- Downside Info Ribbon -->
-          <div class="absolute bottom-0 inset-x-0 p-4 sm:p-5 bg-gradient-to-t from-black via-black/80 to-transparent flex items-center justify-between pointer-events-none">
+          <!-- Top Watermark Shield: Blocks touching popout corner and displays TV Broadcast HUD -->
+          <div class="absolute top-0 inset-x-0 h-16 bg-gradient-to-b from-black/95 via-black/60 to-transparent flex items-center justify-between px-6 z-20 pointer-events-auto select-none">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping"></span>
+              <span class="text-xs font-sports font-black text-amber-300 uppercase tracking-widest drop-shadow">
+                OFFICIAL EVENT REEL • HIGH QUALITY 1080P
+              </span>
+            </div>
+            <div class="text-[11px] font-sports font-extrabold text-slate-200 bg-white/10 px-3.5 py-1 rounded-full border border-white/20 backdrop-blur-md">
+              TEACHMINT BROADCAST
+            </div>
+          </div>
+
+          <!-- Bottom Broadcast HUD: Blocks touching bottom settings and displays Category & Title -->
+          <div class="absolute bottom-0 inset-x-0 p-4 sm:p-5 bg-gradient-to-t from-black via-black/90 to-transparent flex items-center justify-between z-20 pointer-events-auto select-none">
             <div class="flex items-center gap-3">
-              <span class="px-3.5 py-1 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-sports font-black text-xs uppercase tracking-wider shadow">
+              <span class="px-3.5 py-1 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-sports font-black text-xs uppercase tracking-wider shadow-lg">
                 🎥 ${currentVid.category || 'Event Video'}
               </span>
               <h2 class="font-sports font-black text-lg sm:text-2xl text-white tracking-wide drop-shadow-md">
                 ${currentVid.title}
               </h2>
             </div>
-            <div class="text-xs font-sports font-bold text-amber-300 bg-black/60 px-3 py-1 rounded-full border border-white/20">
-              RCP IMPULSE '26 • Video ${((this.tvVideoIndex || 0) % videos.length) + 1} of ${videos.length}
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-sports font-bold text-amber-300 bg-black/75 px-3.5 py-1.5 rounded-full border border-white/20 shadow">
+                RCP IMPULSE '26 • Video ${((this.tvVideoIndex || 0) % videos.length) + 1} of ${videos.length}
+              </span>
             </div>
           </div>
+
         </div>
       </div>
     `;

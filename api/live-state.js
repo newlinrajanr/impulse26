@@ -32,12 +32,10 @@ export default async function handler(req, res) {
     if (cachedState) {
       return res.status(200).json(cachedState);
     }
-    // Return empty state fallback
+    // Return empty status with timestamp 0 so clients know no remote state has been broadcast yet
     return res.status(200).json({
-      state: {
-        housesPoints: { brahmos: 0, prithvi: 0, trishul: 0, agni: 0 }
-      },
-      timestamp: 1
+      status: 'empty',
+      timestamp: 0
     });
   }
 

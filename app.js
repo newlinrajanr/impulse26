@@ -1897,6 +1897,11 @@ class ImpulseApp {
         this.startTvKeepAwakeVideo();
       }
     });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && this.activeLightboxPhoto) {
+        this.closeLightbox();
+      }
+    });
     await this.loadInitialData();
     this.initRealtimeCloudSync();
     this.startLiveStatePoller();
@@ -2115,7 +2120,7 @@ class ImpulseApp {
         const res = await fetch('/api/live-state?t=' + Date.now());
         if (res.ok) {
           const liveData = await res.json();
-          if (liveData && liveData.timestamp && liveData.timestamp !== this.lastSyncedTimestamp) {
+          if (liveData && liveData.timestamp && liveData.timestamp > 1000 && liveData.timestamp !== this.lastSyncedTimestamp) {
             this.lastSyncedTimestamp = liveData.timestamp;
             if (liveData.state) this.state = liveData.state;
             if (liveData.schedule) this.schedule = liveData.schedule;
@@ -2123,9 +2128,19 @@ class ImpulseApp {
             this.applyRemoteAudioState();
             this.checkAndPlayAnnouncementChime();
 
-            // Do not disrupt admin typing in inputs
-            const isTyping = document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA');
-            if (!isTyping) {
+            // Do not disrupt admin typing or dropdown selection
+            const isTyping = document.activeElement && (
+              document.activeElement.tagName === 'INPUT' || 
+              document.activeElement.tagName === 'TEXTAREA' || 
+              document.activeElement.tagName === 'SELECT'
+            );
+            // In TV Mode, avoid interrupting an active video or running roster credits roll
+            const isTvLockedSlide = this.isTvMode && (this.tvSlideIndex >= 2 && this.tvSlideIndex <= 7);
+            const isNewAnnouncement = liveData.state?.flashAnnouncement?.active && 
+              liveData.state.flashAnnouncement.text && 
+              (!this.state?.flashAnnouncement?.active || this.state.flashAnnouncement.text !== liveData.state.flashAnnouncement.text);
+
+            if (isNewAnnouncement || (!isTyping && !isTvLockedSlide)) {
               this.render();
             }
             console.log('[IMPULSE Poller] Auto-updated live scores from admin!');
@@ -2143,14 +2158,17 @@ class ImpulseApp {
           fetch('/api/live-state?t=' + Date.now())
             .then(r => r.json())
             .then(liveData => {
-              if (liveData && liveData.timestamp && liveData.timestamp !== this.lastSyncedTimestamp) {
+              if (liveData && liveData.timestamp && liveData.timestamp > 1000 && liveData.timestamp !== this.lastSyncedTimestamp) {
                 this.lastSyncedTimestamp = liveData.timestamp;
                 if (liveData.state) this.state = liveData.state;
                 if (liveData.schedule) this.schedule = liveData.schedule;
                 if (liveData.teams) this.teams = liveData.teams;
                 this.applyRemoteAudioState();
                 this.checkAndPlayAnnouncementChime();
-                this.render();
+                const isTvLockedSlide = this.isTvMode && (this.tvSlideIndex >= 2 && this.tvSlideIndex <= 7);
+                if (!isTvLockedSlide) {
+                  this.render();
+                }
               }
             }).catch(() => {});
         }
@@ -5106,9 +5124,9 @@ class ImpulseApp {
   }
 
   updatePointsSettings() {
-    const f = Number(document.getElementById('admin-pts-first').value || 5);
-    const s = Number(document.getElementById('admin-pts-second').value || 3);
-    const t = Number(document.getElementById('admin-pts-third').value || 1);
+    const f = Number(document.getElementById('admin-pts-first')?.value || 5);
+    const s = Number(document.getElementById('admin-pts-second')?.value || 3);
+    const t = Number(document.getElementById('admin-pts-third')?.value || 1);
 
     this.state.pointsSettings = { first: f, second: s, third: t };
     this.recalculateTotalPoints();
@@ -5488,9 +5506,11 @@ class ImpulseApp {
   }
 
   updateEventAnnouncements() {
-    const cHead = document.getElementById('admin-cultural-heading').value;
-    const sHead = document.getElementById('admin-scientific-heading').value;
+    const cHead = document.getElementById('admin-cultural-heading')?.value || '';
+    const sHead = document.getElementById('admin-scientific-heading')?.value || '';
 
+    if (!this.state.culturalEvents) this.state.culturalEvents = {};
+    if (!this.state.scientificEvents) this.state.scientificEvents = {};
     this.state.culturalEvents.heading = cHead;
     this.state.scientificEvents.heading = sHead;
 
@@ -5720,7 +5740,7 @@ class ImpulseApp {
     const p = this.activeLightboxPhoto;
     if (!p) return '';
     return `
-      <div class="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex flex-col justify-between p-4 sm:p-6 animate-in fade-in duration-200">
+      <div onclick="if (event.target === this) app.closeLightbox()" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex flex-col justify-between p-4 sm:p-6 animate-in fade-in duration-200">
         <!-- Top Bar -->
         <div class="flex items-center justify-between z-10">
           <div class="flex items-center gap-2">

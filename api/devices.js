@@ -19,21 +19,21 @@ export default async function handler(req, res) {
   if (req.method === 'POST') {
     try {
       const data = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
-      const deviceId = data.deviceId || 'DEV-' + Math.random().toString(36).substr(2, 8).toUpperCase();
-      const platform = data.platform || 'Unknown';
+      const deviceId = data.deviceId || 'DEV-' + Math.random().toString(36).substr(2, 6).toUpperCase();
+      const platform = (data.platform || '').toLowerCase();
+      const userAgent = (data.userAgent || '').toLowerCase();
       const isInstalled = !!data.isInstalled;
       const isPushActive = !!data.isPushActive;
-      const userAgent = data.userAgent || '';
 
-      // Determine OS category
-      let category = 'Other';
-      if (/android/i.test(platform) || /android/i.test(userAgent)) {
+      // Robust OS category detection
+      let category = 'Desktop';
+      if (platform.includes('android') || userAgent.includes('android')) {
         category = 'Android';
-      } else if (/iphone|ipad|ipod|ios/i.test(platform) || /iphone|ipad|ipod|ios/i.test(userAgent)) {
+      } else if (platform.includes('iphone') || platform.includes('ipad') || platform.includes('ipod') || userAgent.includes('iphone') || userAgent.includes('ios')) {
         category = 'iPhone';
-      } else if (/teachmint|smart-tv|tv/i.test(userAgent) || /teachmint/i.test(platform)) {
+      } else if (userAgent.includes('teachmint') || userAgent.includes('smart-tv') || userAgent.includes('tv') || platform.includes('teachmint')) {
         category = 'Smart TV';
-      } else if (/windows|mac|linux/i.test(userAgent)) {
+      } else if (platform.includes('win') || platform.includes('mac') || platform.includes('linux') || userAgent.includes('windows') || userAgent.includes('macintosh')) {
         category = 'Desktop';
       }
 
@@ -42,7 +42,7 @@ export default async function handler(req, res) {
       deviceStore[deviceId] = {
         deviceId: deviceId,
         category: category,
-        platform: platform,
+        platform: data.platform || '',
         isInstalled: isInstalled || existing.isInstalled || false,
         isPushActive: isPushActive || existing.isPushActive || false,
         firstSeen: existing.firstSeen || now,
@@ -51,7 +51,8 @@ export default async function handler(req, res) {
 
       return res.status(200).json({
         status: 'success',
-        deviceId: deviceId
+        deviceId: deviceId,
+        category: category
       });
     } catch (err) {
       return res.status(500).json({ error: err.message });
@@ -62,23 +63,22 @@ export default async function handler(req, res) {
   if (req.method === 'GET') {
     const devices = Object.values(deviceStore);
     
-    // Count active in last 10 minutes
-    const tenMinsAgo = now - 10 * 60 * 1000;
-    const activeOnline = devices.filter(d => d.lastActive >= tenMinsAgo).length;
+    // Count active in last 15 minutes
+    const fifteenMinsAgo = now - 15 * 60 * 1000;
+    const activeOnline = devices.filter(d => d.lastActive >= fifteenMinsAgo).length;
 
     // Breakdown by category
     const breakdown = {
       android: devices.filter(d => d.category === 'Android').length,
       iphone: devices.filter(d => d.category === 'iPhone').length,
       desktop: devices.filter(d => d.category === 'Desktop').length,
-      smartTv: devices.filter(d => d.category === 'Smart TV').length,
-      other: devices.filter(d => d.category === 'Other').length
+      smartTv: devices.filter(d => d.category === 'Smart TV').length
     };
 
     const totalInstalled = devices.filter(d => d.isInstalled).length;
     const totalPushActive = devices.filter(d => d.isPushActive).length;
 
-    // Recent 10 devices
+    // Recent devices
     const recentDevices = devices
       .sort((a, b) => b.lastActive - a.lastActive)
       .slice(0, 10)
@@ -93,8 +93,8 @@ export default async function handler(req, res) {
     return res.status(200).json({
       status: 'success',
       totalDevices: devices.length,
-      totalInstalled: Math.max(totalInstalled, devices.length > 0 ? 1 : 0),
-      activeOnline: Math.max(activeOnline, devices.length > 0 ? 1 : 0),
+      totalInstalled: totalInstalled,
+      activeOnline: activeOnline,
       totalPushActive: totalPushActive,
       breakdown: breakdown,
       recent: recentDevices

@@ -3168,7 +3168,7 @@ class ImpulseApp {
         <!-- TV TOP BAR -->
         <div class="relative z-20 px-6 py-3.5 bg-black/75 border-b border-white/15 backdrop-blur-xl flex items-center justify-between">
           <div class="flex items-center gap-3">
-            <img src="assets/rcp-seal-logo.png?v=34" alt="RCP" class="w-14 h-14 sm:w-16 sm:h-16 object-contain rounded-full shadow-xl bg-white/10 p-1 border border-white/20" />
+            <img src="assets/rcp-seal-logo.png?v=36" alt="RCP" class="w-16 h-16 sm:w-20 sm:h-20 object-contain rounded-full shadow-2xl filter drop-shadow-[0_0_12px_rgba(245,158,11,0.5)] shrink-0" />
             <div>
               <div class="font-sports font-black text-lg sm:text-xl text-white tracking-wider flex items-center gap-2">
                 <span>RCP IMPULSE ’26</span>
@@ -5171,6 +5171,11 @@ class ImpulseApp {
       });
     }
 
+    const wasCompleted = match.status === 'Completed';
+    const prevFirst = wasCompleted ? match.results?.first : null;
+    const prevSecond = wasCompleted ? match.results?.second : null;
+    const prevThird = wasCompleted ? match.results?.third : null;
+
     match.status = selectedStatus;
 
     const teamAVal = document.getElementById('admin-teamA')?.value || 'tbd';
@@ -5192,9 +5197,38 @@ class ImpulseApp {
     if (selectedStatus === 'Completed') {
       const pSettings = this.state.pointsSettings || { first: 5, second: 3, third: 1 };
       if (!this.state.housesPoints) this.state.housesPoints = { brahmos: 0, prithvi: 0, trishul: 0, agni: 0 };
+
+      // Deduct previously awarded points first to prevent duplicate points accumulation on re-save
+      if (wasCompleted) {
+        if (prevFirst && this.state.housesPoints[prevFirst] !== undefined) {
+          this.state.housesPoints[prevFirst] = Math.max(0, this.state.housesPoints[prevFirst] - Number(pSettings.first || 5));
+        }
+        if (prevSecond && this.state.housesPoints[prevSecond] !== undefined) {
+          this.state.housesPoints[prevSecond] = Math.max(0, this.state.housesPoints[prevSecond] - Number(pSettings.second || 3));
+        }
+        if (prevThird && this.state.housesPoints[prevThird] !== undefined) {
+          this.state.housesPoints[prevThird] = Math.max(0, this.state.housesPoints[prevThird] - Number(pSettings.third || 1));
+        }
+      }
+
+      // Award new podium points
       if (first && this.state.housesPoints[first] !== undefined) this.state.housesPoints[first] += Number(pSettings.first || 5);
       if (second && this.state.housesPoints[second] !== undefined) this.state.housesPoints[second] += Number(pSettings.second || 3);
       if (third && this.state.housesPoints[third] !== undefined) this.state.housesPoints[third] += Number(pSettings.third || 1);
+    } else if (wasCompleted) {
+      // Revert points if match was un-completed back to Live or Upcoming
+      const pSettings = this.state.pointsSettings || { first: 5, second: 3, third: 1 };
+      if (this.state.housesPoints) {
+        if (prevFirst && this.state.housesPoints[prevFirst] !== undefined) {
+          this.state.housesPoints[prevFirst] = Math.max(0, this.state.housesPoints[prevFirst] - Number(pSettings.first || 5));
+        }
+        if (prevSecond && this.state.housesPoints[prevSecond] !== undefined) {
+          this.state.housesPoints[prevSecond] = Math.max(0, this.state.housesPoints[prevSecond] - Number(pSettings.second || 3));
+        }
+        if (prevThird && this.state.housesPoints[prevThird] !== undefined) {
+          this.state.housesPoints[prevThird] = Math.max(0, this.state.housesPoints[prevThird] - Number(pSettings.third || 1));
+        }
+      }
     }
 
     this.saveState();

@@ -2660,45 +2660,49 @@ class ImpulseApp {
   /* ----------------- TOP NAVBAR ----------------- */
   renderTopNavbar() {
     return `
-      <header class="sticky top-0 z-40 bg-[#050814]/85 backdrop-blur-xl border-b border-white/10 px-2.5 sm:px-6 py-2 sm:py-2.5">
-        <div class="max-w-xl sm:max-w-2xl md:max-w-4xl lg:max-w-5xl mx-auto flex items-center justify-between gap-1.5 sm:gap-3">
-          <div class="flex items-center gap-2 sm:gap-3 cursor-pointer shrink-0" onclick="app.navigateTo('/')">
-            <img src="assets/rcp-seal-logo.png?v=34" alt="RCP" class="w-9 h-9 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-full shadow-lg object-contain bg-white/10 p-0.5 border border-white/20 shrink-0" />
+      <header class="sticky top-0 z-40 bg-[#050814]/90 backdrop-blur-xl border-b border-white/10 px-2.5 sm:px-6 md:px-8 py-2 sm:py-3 md:py-3.5 transition-all">
+        <div class="max-w-xl sm:max-w-2xl md:max-w-5xl lg:max-w-6xl xl:max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4 md:gap-6">
+          <div class="flex items-center gap-2 sm:gap-3 md:gap-4 cursor-pointer shrink-0" onclick="app.navigateTo('/')">
+            <img 
+              src="assets/rcp-seal-logo.png?v=34" 
+              alt="RCP" 
+              class="w-9 h-9 sm:w-11 sm:h-11 md:w-13 md:h-13 lg:w-14 lg:h-14 rounded-full shadow-lg object-contain bg-white/10 p-0.5 border border-white/20 shrink-0 transition-transform hover:scale-105" 
+            />
             <div>
-              <div class="font-sports font-black text-sm sm:text-lg md:text-xl leading-tight text-white tracking-wide flex items-center gap-1.5 sm:gap-2">
+              <div class="font-sports font-black text-sm sm:text-lg md:text-xl lg:text-2xl leading-tight text-white tracking-wide flex items-center gap-1.5 sm:gap-2">
                 <span>RCP IMPULSE ’26</span>
-                <span class="text-[9px] sm:text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/30 px-1.5 py-0.5 rounded-full font-sports font-bold tracking-wider">LIVE</span>
+                <span class="text-[9px] sm:text-[10px] md:text-xs bg-amber-500/20 text-amber-300 border border-amber-500/30 px-1.5 md:px-2 py-0.5 rounded-full font-sports font-bold tracking-wider">LIVE</span>
               </div>
-              <div class="text-[10px] sm:text-xs text-slate-300 font-medium truncate max-w-[115px] sm:max-w-[170px] md:max-w-none">Rathinam College of Physiotherapy</div>
+              <div class="text-[10px] sm:text-xs md:text-sm text-slate-300 font-medium whitespace-nowrap">Rathinam College of Physiotherapy</div>
             </div>
           </div>
 
           <!-- Desktop Navigation Bar (Embedded in Header - Never Overlaps Content) -->
-          <nav class="hidden md:flex items-center gap-1.5 bg-white/5 p-1 rounded-xl border border-white/10">
+          <nav class="hidden lg:flex items-center gap-1.5 bg-white/5 p-1 rounded-xl border border-white/10 shrink-0">
             <button 
               onclick="app.navigateTo('/')" 
-              class="px-3.5 py-1.5 rounded-lg text-xs font-sports font-bold tracking-wider uppercase transition-all flex items-center gap-1.5 ${this.currentView === 'home' ? 'bg-amber-500 text-slate-950 font-black shadow-[0_0_12px_rgba(245,158,11,0.5)]' : 'text-slate-300 hover:text-white hover:bg-white/10'}"
+              class="px-3 py-1.5 rounded-lg text-xs font-sports font-bold tracking-wider uppercase transition-all flex items-center gap-1.5 ${this.currentView === 'home' ? 'bg-amber-500 text-slate-950 font-black shadow-[0_0_12px_rgba(245,158,11,0.5)]' : 'text-slate-300 hover:text-white hover:bg-white/10'}"
             >
               <span class="text-sm">🏠</span>
               <span>Home</span>
             </button>
             <button 
               onclick="app.navigateTo('/sports')" 
-              class="px-3.5 py-1.5 rounded-lg text-xs font-sports font-bold tracking-wider uppercase transition-all flex items-center gap-1.5 ${this.currentView === 'sports' ? 'bg-amber-500 text-slate-950 font-black shadow-[0_0_12px_rgba(245,158,11,0.5)]' : 'text-slate-300 hover:text-white hover:bg-white/10'}"
+              class="px-3 py-1.5 rounded-lg text-xs font-sports font-bold tracking-wider uppercase transition-all flex items-center gap-1.5 ${this.currentView === 'sports' ? 'bg-amber-500 text-slate-950 font-black shadow-[0_0_12px_rgba(245,158,11,0.5)]' : 'text-slate-300 hover:text-white hover:bg-white/10'}"
             >
               <span class="text-sm">🏆</span>
               <span>Sports</span>
             </button>
             <button 
               onclick="app.navigateTo('/culturals')" 
-              class="px-3.5 py-1.5 rounded-lg text-xs font-sports font-bold tracking-wider uppercase transition-all flex items-center gap-1.5 ${this.currentView === 'culturals' ? 'bg-amber-500 text-slate-950 font-black shadow-[0_0_12px_rgba(245,158,11,0.5)]' : 'text-slate-300 hover:text-white hover:bg-white/10'}"
+              class="px-3 py-1.5 rounded-lg text-xs font-sports font-bold tracking-wider uppercase transition-all flex items-center gap-1.5 ${this.currentView === 'culturals' ? 'bg-amber-500 text-slate-950 font-black shadow-[0_0_12px_rgba(245,158,11,0.5)]' : 'text-slate-300 hover:text-white hover:bg-white/10'}"
             >
               <span class="text-sm">🎭</span>
               <span>Culturals</span>
             </button>
             <button 
               onclick="app.navigateTo('/scientific')" 
-              class="px-3.5 py-1.5 rounded-lg text-xs font-sports font-bold tracking-wider uppercase transition-all flex items-center gap-1.5 ${this.currentView === 'scientific' ? 'bg-amber-500 text-slate-950 font-black shadow-[0_0_12px_rgba(245,158,11,0.5)]' : 'text-slate-300 hover:text-white hover:bg-white/10'}"
+              class="px-3 py-1.5 rounded-lg text-xs font-sports font-bold tracking-wider uppercase transition-all flex items-center gap-1.5 ${this.currentView === 'scientific' ? 'bg-amber-500 text-slate-950 font-black shadow-[0_0_12px_rgba(245,158,11,0.5)]' : 'text-slate-300 hover:text-white hover:bg-white/10'}"
             >
               <span class="text-sm">🤝</span>
               <span>Scientific</span>
@@ -2706,7 +2710,7 @@ class ImpulseApp {
             ${(this.state?.gallery?.published || this.isAdminAuthenticated) ? `
               <button 
                 onclick="app.navigateTo('/gallery')" 
-                class="px-3.5 py-1.5 rounded-lg text-xs font-sports font-bold tracking-wider uppercase transition-all flex items-center gap-1.5 ${this.currentView === 'gallery' ? 'bg-amber-500 text-slate-950 font-black shadow-[0_0_12px_rgba(245,158,11,0.5)]' : 'text-slate-300 hover:text-white hover:bg-white/10'}"
+                class="px-3 py-1.5 rounded-lg text-xs font-sports font-bold tracking-wider uppercase transition-all flex items-center gap-1.5 ${this.currentView === 'gallery' ? 'bg-amber-500 text-slate-950 font-black shadow-[0_0_12px_rgba(245,158,11,0.5)]' : 'text-slate-300 hover:text-white hover:bg-white/10'}"
               >
                 <span class="text-sm">📸</span>
                 <span>Gallery</span>
@@ -2714,21 +2718,21 @@ class ImpulseApp {
             ` : ''}
             <button 
               onclick="app.navigateTo('/admin')" 
-              class="px-3.5 py-1.5 rounded-lg text-xs font-sports font-bold tracking-wider uppercase transition-all flex items-center gap-1.5 ${this.currentView === 'admin' ? 'bg-amber-500 text-slate-950 font-black shadow-[0_0_12px_rgba(245,158,11,0.5)]' : 'text-slate-300 hover:text-white hover:bg-white/10'}"
+              class="px-3 py-1.5 rounded-lg text-xs font-sports font-bold tracking-wider uppercase transition-all flex items-center gap-1.5 ${this.currentView === 'admin' ? 'bg-amber-500 text-slate-950 font-black shadow-[0_0_12px_rgba(245,158,11,0.5)]' : 'text-slate-300 hover:text-white hover:bg-white/10'}"
             >
               <span class="text-sm">⚙️</span>
               <span>Admin</span>
             </button>
           </nav>
 
-          <!-- Top Action Buttons (Mobile Touch-Swipable Row + Desktop Expanded) -->
-          <div class="flex items-center gap-1.5 sm:gap-2 md:gap-2.5 overflow-x-auto no-scrollbar scroll-smooth py-1 max-w-[calc(100vw-165px)] sm:max-w-none shrink">
+          <!-- Top Action Buttons (Mobile Touch-Swipable Row + Desktop/TV Expanded) -->
+          <div class="flex items-center gap-1.5 sm:gap-2 md:gap-2.5 lg:gap-3 overflow-x-auto no-scrollbar scroll-smooth py-1 max-w-[calc(100vw-165px)] sm:max-w-none shrink-0">
             <!-- Audio Music Toggle Button -->
             <button 
               id="audio-toggle-btn"
               onclick="app.toggleAudio()" 
               title="Music On/Off"
-              class="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 shrink-0 rounded-full ${this.isPlayingAudio ? 'bg-amber-500 text-slate-950 font-bold shadow-[0_0_12px_#f59e0b]' : 'bg-white/5 hover:bg-white/10 text-slate-300'} border border-white/10 flex items-center justify-center transition-all"
+              class="nav-action-btn w-8 h-8 sm:w-9 sm:h-9 md:w-11 md:h-11 lg:w-12 lg:h-12 shrink-0 rounded-full ${this.isPlayingAudio ? 'bg-amber-500 text-slate-950 font-bold shadow-[0_0_14px_#f59e0b]' : 'bg-white/5 hover:bg-white/10 text-slate-300'} border border-white/10 flex items-center justify-center transition-all"
             >
               ${this.isPlayingAudio ? ICONS.music : ICONS.musicMute}
             </button>
@@ -2737,15 +2741,16 @@ class ImpulseApp {
             <button 
               onclick="app.enablePushNotifications()" 
               title="Turn On Mobile Notifications"
-              class="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 shrink-0 rounded-full bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 flex items-center justify-center transition-all active:scale-95 shrink-0"
+              class="nav-action-btn w-8 h-8 sm:w-9 sm:h-9 md:w-11 md:h-11 lg:w-12 lg:h-12 shrink-0 rounded-full bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 flex items-center justify-center transition-all active:scale-95"
             >
-              <span class="text-xs sm:text-sm">🔔</span>
+              <span class="text-xs sm:text-sm md:text-base lg:text-lg">🔔</span>
             </button>
+
             <!-- Replay Intro -->
             <button 
               onclick="app.replaySplash()" 
               title="Cinematic Intro"
-              class="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 shrink-0 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-300 transition-colors"
+              class="nav-action-btn w-8 h-8 sm:w-9 sm:h-9 md:w-11 md:h-11 lg:w-12 lg:h-12 shrink-0 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-300 transition-colors"
             >
               ${ICONS.sparkle}
             </button>
@@ -2754,7 +2759,7 @@ class ImpulseApp {
             <button 
               onclick="app.startTvBroadcastMode()" 
               title="Teachmint X TV Mode"
-              class="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 shrink-0 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 flex items-center justify-center shadow-md active:scale-95 transition-all"
+              class="nav-action-btn w-8 h-8 sm:w-9 sm:h-9 md:w-11 md:h-11 lg:w-12 lg:h-12 shrink-0 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 flex items-center justify-center shadow-md active:scale-95 transition-all"
             >
               ${ICONS.tv}
             </button>
@@ -2764,7 +2769,7 @@ class ImpulseApp {
               <button 
                 onclick="app.navigateTo('/gallery')" 
                 title="Event Photo Gallery"
-                class="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 shrink-0 rounded-full ${this.currentView === 'gallery' ? 'bg-amber-500 text-slate-950 font-bold shadow-[0_0_12px_#f59e0b]' : 'bg-white/5 hover:bg-white/10 text-slate-300'} border border-white/10 flex items-center justify-center transition-all"
+                class="nav-action-btn w-8 h-8 sm:w-9 sm:h-9 md:w-11 md:h-11 lg:w-12 lg:h-12 shrink-0 rounded-full ${this.currentView === 'gallery' ? 'bg-amber-500 text-slate-950 font-bold shadow-[0_0_14px_#f59e0b]' : 'bg-white/5 hover:bg-white/10 text-slate-300'} border border-white/10 flex items-center justify-center transition-all"
               >
                 ${ICONS.gallery}
               </button>
@@ -2776,7 +2781,7 @@ class ImpulseApp {
               target="_blank" 
               rel="noopener noreferrer" 
               title="Official Instagram @rathinam_physio"
-              class="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 shrink-0 rounded-full bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] hover:opacity-90 text-white flex items-center justify-center shadow-md active:scale-95 transition-all"
+              class="nav-action-btn w-8 h-8 sm:w-9 sm:h-9 md:w-11 md:h-11 lg:w-12 lg:h-12 shrink-0 rounded-full bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] hover:opacity-90 text-white flex items-center justify-center shadow-md active:scale-95 transition-all"
             >
               ${ICONS.instagram}
             </a>
@@ -2785,7 +2790,7 @@ class ImpulseApp {
             <button 
               onclick="app.shareWebsite()" 
               title="Share Portal"
-              class="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 shrink-0 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-300 transition-colors"
+              class="nav-action-btn w-8 h-8 sm:w-9 sm:h-9 md:w-11 md:h-11 lg:w-12 lg:h-12 shrink-0 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-300 transition-colors"
             >
               ${ICONS.share}
             </button>
@@ -2794,11 +2799,10 @@ class ImpulseApp {
             <button 
               onclick="app.navigateTo('/admin')" 
               title="Admin Panel"
-              class="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 shrink-0 rounded-full ${this.currentView === 'admin' ? 'bg-amber-500 text-slate-950 font-bold' : 'bg-white/5 hover:bg-white/10 text-slate-300'} border border-white/10 flex items-center justify-center transition-colors"
+              class="nav-action-btn w-8 h-8 sm:w-9 sm:h-9 md:w-11 md:h-11 lg:w-12 lg:h-12 shrink-0 rounded-full ${this.currentView === 'admin' ? 'bg-amber-500 text-slate-950 font-bold shadow-[0_0_14px_rgba(245,158,11,0.5)]' : 'bg-white/5 hover:bg-white/10 text-slate-300'} border border-white/10 flex items-center justify-center transition-colors"
             >
               ${ICONS.settings}
             </button>
-          </div>
           </div>
         </div>
       </header>

@@ -35,6 +35,15 @@ body {
   position: relative;
 }
 
+/* Hide scrollbar for Chrome, Safari, Opera, Edge, Firefox */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 /* Atmospheric Multi-House Silk Ribbon Theme Background */
 .theme-bg-layer {
   position: fixed;
@@ -347,5 +356,51 @@ body {
   }
   .marquee-content {
     animation: none !important;
+  }
+}
+
+
+/* Responsive Top Navbar & Action Buttons for Laptop / TV / Desktop */
+.nav-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-action-btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+@media (min-width: 640px) {
+  .nav-action-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (min-width: 768px) {
+  .nav-action-btn svg {
+    width: 21px;
+    height: 21px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .nav-action-btn svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .nav-action-btn svg {
+    width: 26px;
+    height: 26px;
   }
 }

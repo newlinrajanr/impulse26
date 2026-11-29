@@ -6699,27 +6699,117 @@ class ImpulseApp {
 
   // ==========================================
   // ANONYMOUS DEVICE TRACKING & ADMIN ANALYTICS (OPTION 1)
-  // 100% private: counts devices and platforms without any personal data
+  // Smart Hardware, Brand & Model Detector (Samsung, Vivo, Moto, Redmi, iPhone, PC)
   // ==========================================
   getDevicePlatformInfo() {
-    const ua = (navigator.userAgent || '').toLowerCase();
-    const plat = (navigator.platform || '').toLowerCase();
-    let category = 'Desktop';
+    const ua = (navigator.userAgent || '');
+    const plat = (navigator.platform || '');
+    const uaLower = ua.toLowerCase();
+    const platLower = plat.toLowerCase();
 
-    if (plat.includes('android') || ua.includes('android')) {
+    let category = 'Desktop';
+    let brand = 'Device';
+    let model = '';
+    let osVersion = '';
+
+    // 1. Android Phones & Tablets
+    if (uaLower.includes('android') || platLower.includes('android')) {
       category = 'Android';
-    } else if (plat.includes('iphone') || plat.includes('ipad') || plat.includes('ipod') || ua.includes('iphone') || ua.includes('ios')) {
+      brand = 'Android Phone';
+
+      // Check User Agent string for known brands and models
+      if (uaLower.includes('samsung') || /sm-[a-z0-9]+/i.test(ua)) {
+        brand = 'Samsung';
+        const smMatch = ua.match(/sm-[a-z0-9]+/i);
+        model = smMatch ? `Galaxy (${smMatch[0].toUpperCase()})` : 'Galaxy';
+      } else if (uaLower.includes('vivo') || /v2[0-9]{3}/i.test(ua)) {
+        brand = 'Vivo';
+        const vMatch = ua.match(/v2[0-9]{3}[a-z]*/i);
+        model = vMatch ? `(${vMatch[0].toUpperCase()})` : 'Phone';
+      } else if (uaLower.includes('moto') || uaLower.includes('motorola')) {
+        brand = 'Motorola';
+        const mMatch = ua.match(/(moto[a-z0-9\s]+?)(?=\sBuild|\)|\;)/i);
+        model = mMatch ? mMatch[1].trim() : 'Phone';
+      } else if (/redmi|xiaomi|poco|2210|2304/i.test(ua)) {
+        brand = uaLower.includes('poco') ? 'POCO' : (uaLower.includes('redmi') ? 'Redmi' : 'Xiaomi');
+        const rMatch = ua.match(/;\s*([^;]+?)\s*Build\//i);
+        model = rMatch ? `(${rMatch[1].trim()})` : 'Phone';
+      } else if (uaLower.includes('oneplus') || /cph[0-9]{4}/i.test(ua)) {
+        brand = 'OnePlus';
+        model = 'Phone';
+      } else if (uaLower.includes('realme') || /rmx[0-9]{4}/i.test(ua)) {
+        brand = 'Realme';
+        model = 'Phone';
+      } else if (uaLower.includes('oppo')) {
+        brand = 'Oppo';
+        model = 'Phone';
+      } else if (uaLower.includes('pixel')) {
+        brand = 'Google Pixel';
+        const pMatch = ua.match(/Pixel\s*[0-9a-zA-Z\s]*/i);
+        model = pMatch ? pMatch[0].trim() : 'Phone';
+      }
+
+      const androidMatch = ua.match(/Android\s*([0-9\.]+)/i);
+      osVersion = androidMatch ? 'Android ' + androidMatch[1] : 'Android';
+
+    // 2. Apple iPhone & iPad
+    } else if (/iphone|ipad|ipod/i.test(ua) || /iphone|ipad|ipod/i.test(plat)) {
       category = 'iPhone';
-    } else if (ua.includes('teachmint') || ua.includes('smart-tv') || ua.includes('tv') || plat.includes('teachmint')) {
+      brand = ua.includes('iPad') ? 'Apple iPad' : 'Apple iPhone';
+      const iosMatch = ua.match(/OS\s*([0-9_]+)/i);
+      osVersion = iosMatch ? 'iOS ' + iosMatch[1].replace(/_/g, '.') : 'iOS';
+      model = '';
+
+    // 3. Smart TV (Teachmint X)
+    } else if (uaLower.includes('teachmint') || uaLower.includes('smart-tv') || uaLower.includes('tv') || platLower.includes('teachmint')) {
       category = 'Smart TV';
-    } else if (plat.includes('win') || plat.includes('mac') || plat.includes('linux') || ua.includes('windows') || ua.includes('macintosh')) {
+      brand = 'Teachmint X TV';
+      model = 'Classroom Screen';
+      osVersion = 'Teachmint OS';
+
+    // 4. Desktop / Laptop (Windows, Mac, Linux)
+    } else {
       category = 'Desktop';
+      if (/macintosh|mac os x/i.test(ua) || plat.includes('Mac')) {
+        brand = 'Apple Mac';
+        model = 'MacBook';
+        const macMatch = ua.match(/Mac OS X\s*([0-9_]+)/i);
+        osVersion = macMatch ? 'macOS ' + macMatch[1].replace(/_/g, '.') : 'macOS';
+      } else if (platLower.includes('win') || uaLower.includes('windows')) {
+        brand = 'Windows PC';
+        let winVer = 'Windows 10/11';
+        let browser = 'Browser';
+        if (ua.includes('Edg/')) browser = 'Edge';
+        else if (ua.includes('Chrome/')) browser = 'Chrome';
+        else if (ua.includes('Firefox/')) browser = 'Firefox';
+        model = `(${browser})`;
+        osVersion = winVer;
+      } else if (platLower.includes('linux') || uaLower.includes('linux')) {
+        brand = 'Linux PC';
+        model = 'Desktop / Laptop';
+        osVersion = 'Linux';
+      }
     }
 
     const isInstalled = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
     const isPushActive = typeof Notification !== 'undefined' && Notification.permission === 'granted';
 
-    return { category, isInstalled, isPushActive, platform: navigator.platform || '', userAgent: navigator.userAgent || '' };
+    let fullLabel = `${brand} ${model}`.trim();
+    if (osVersion && !fullLabel.includes(osVersion)) {
+      fullLabel += ` • ${osVersion}`;
+    }
+
+    return {
+      category,
+      brand,
+      model,
+      osVersion,
+      fullLabel,
+      isInstalled,
+      isPushActive,
+      platform: plat,
+      userAgent: ua
+    };
   }
 
   registerAnonymousDevice() {
@@ -6737,13 +6827,17 @@ class ImpulseApp {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           deviceId: deviceId,
+          category: info.category,
+          brand: info.brand,
+          model: info.model,
+          osVersion: info.osVersion,
+          fullLabel: info.fullLabel,
           platform: info.platform,
           userAgent: info.userAgent,
           isInstalled: info.isInstalled,
           isPushActive: info.isPushActive
         })
       }).then(r => r.json()).then(d => {
-        // Auto-refresh device stats on successful registration
         if (this.currentView === 'admin' && this.isAdminAuthenticated) {
           this.fetchDeviceStats();
         }
@@ -6779,7 +6873,6 @@ class ImpulseApp {
     let desktop = serverBreakdown.desktop || 0;
     let smartTv = serverBreakdown.smartTv || 0;
 
-    // If server has no records yet (e.g. freshly started container), guarantee current active viewer is represented
     if (android === 0 && iphone === 0 && desktop === 0 && smartTv === 0) {
       if (myInfo.category === 'Android') android = 1;
       else if (myInfo.category === 'iPhone') iphone = 1;
@@ -6795,10 +6888,18 @@ class ImpulseApp {
 
     const myDeviceId = localStorage.getItem('rcp_device_id') || 'DEV-ACTIVE';
     let recentList = (stats.recent && stats.recent.length > 0) ? [...stats.recent] : [];
-    if (!recentList.some(r => r.id === myDeviceId.slice(0, 8))) {
+    
+    // Update or insert current device with rich brand label
+    const myExistingIdx = recentList.findIndex(r => r.id === myDeviceId.slice(0, 8));
+    if (myExistingIdx >= 0) {
+      recentList[myExistingIdx].fullLabel = myInfo.fullLabel;
+      recentList[myExistingIdx].category = myInfo.category;
+    } else {
       recentList.unshift({
         id: myDeviceId.slice(0, 8),
         category: myInfo.category,
+        brand: myInfo.brand,
+        fullLabel: myInfo.fullLabel,
         isInstalled: myInfo.isInstalled,
         isPushActive: myInfo.isPushActive,
         lastActive: Date.now()
@@ -6820,7 +6921,7 @@ class ImpulseApp {
                 </span>
               </div>
               <div class="text-[10px] text-slate-300">
-                100% private device counter & platform breakdown (Option 1).
+                Live hardware brand & platform detector (Samsung, Vivo, Moto, iPhone, PC).
               </div>
             </div>
           </div>
@@ -6833,7 +6934,7 @@ class ImpulseApp {
           </button>
         </div>
 
-        <!-- Metric Grid (Mathematically Synchronized) -->
+        <!-- Metric Grid -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
           <div class="p-3 rounded-xl bg-black/60 border border-white/10 text-center">
             <div class="text-xl sm:text-2xl font-sports font-black text-amber-400">
@@ -6872,7 +6973,7 @@ class ImpulseApp {
           </div>
         </div>
 
-        <!-- Hardware & Platform Breakdown Strip (Guaranteed non-zero match) -->
+        <!-- Hardware & Platform Breakdown Strip -->
         <div class="pt-2 border-t border-white/10">
           <div class="text-[10px] font-sports font-bold text-slate-400 uppercase tracking-wider mb-2">
             Device Platform Breakdown:
@@ -6897,23 +6998,25 @@ class ImpulseApp {
           </div>
         </div>
 
-        <!-- Recent Device Feed (Anonymous IDs) -->
+        <!-- Recently Connected Devices Feed with Exact Brand & Model Badges -->
         ${(recentList.length > 0) ? `
           <div class="pt-2 border-t border-white/10">
-            <div class="text-[10px] font-sports font-bold text-slate-400 uppercase tracking-wider mb-1.5">
-              Recently Connected Devices:
+            <div class="text-[10px] font-sports font-bold text-slate-400 uppercase tracking-wider mb-2">
+              Recently Connected Devices (Brands & Models):
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[10px] font-sports">
-              ${recentList.slice(0, 6).map(r => `
-                <div class="px-2.5 py-1.5 rounded-lg bg-black/40 border border-white/5 flex items-center justify-between text-slate-300">
-                  <div class="flex items-center gap-2">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                    <span class="text-white font-bold">${r.id}</span>
-                    <span class="text-slate-400">(${r.category})</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-sports">
+              ${recentList.slice(0, 8).map(r => `
+                <div class="p-2.5 rounded-xl bg-black/60 border border-white/10 flex items-center justify-between text-slate-200 hover:border-sky-400/50 transition-all">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+                    <span class="text-white font-black text-xs shrink-0">${r.id}</span>
+                    <span class="text-sky-300 font-bold truncate text-xs" title="${r.fullLabel || r.category}">
+                      ${r.fullLabel || r.category}
+                    </span>
                   </div>
-                  <div class="flex items-center gap-1.5">
-                    ${r.isInstalled ? '<span class="text-amber-400 text-[9px] font-bold">PWA</span>' : ''}
-                    ${r.isPushActive ? '<span class="text-sky-400 text-[9px]">🔔</span>' : ''}
+                  <div class="flex items-center gap-1.5 shrink-0 ml-2">
+                    ${r.isInstalled ? '<span class="text-amber-400 text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/30">PWA</span>' : ''}
+                    ${r.isPushActive ? '<span class="text-sky-400 text-[10px] px-1.5 py-0.5 rounded bg-sky-500/10 border border-sky-500/30">🔔</span>' : ''}
                   </div>
                 </div>
               `).join('')}

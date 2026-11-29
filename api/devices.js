@@ -1,5 +1,5 @@
 // Vercel Serverless Function: /api/devices
-// Tracks anonymous device installations, active heartbeats, and hardware platforms
+// Tracks anonymous device installations, active heartbeats, hardware platforms, and device brands (Samsung, Vivo, Moto, etc.)
 // 100% private: no personal data, no phone numbers, no tracking cookies
 
 let deviceStore = {};
@@ -15,7 +15,7 @@ export default async function handler(req, res) {
 
   const now = Date.now();
 
-  // POST: Client registers or sends heartbeat
+  // POST: Client registers or sends heartbeat with detected hardware brand
   if (req.method === 'POST') {
     try {
       const data = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
@@ -24,9 +24,11 @@ export default async function handler(req, res) {
       const userAgent = (data.userAgent || '').toLowerCase();
       const isInstalled = !!data.isInstalled;
       const isPushActive = !!data.isPushActive;
+      const brand = data.brand || 'Device';
+      const fullLabel = data.fullLabel || (brand + ' ' + (data.model || ''));
 
-      // Robust OS category detection
-      let category = 'Desktop';
+      // Determine OS category
+      let category = data.category || 'Desktop';
       if (platform.includes('android') || userAgent.includes('android')) {
         category = 'Android';
       } else if (platform.includes('iphone') || platform.includes('ipad') || platform.includes('ipod') || userAgent.includes('iphone') || userAgent.includes('ios')) {
@@ -42,6 +44,8 @@ export default async function handler(req, res) {
       deviceStore[deviceId] = {
         deviceId: deviceId,
         category: category,
+        brand: brand,
+        fullLabel: fullLabel,
         platform: data.platform || '',
         isInstalled: isInstalled || existing.isInstalled || false,
         isPushActive: isPushActive || existing.isPushActive || false,
@@ -52,14 +56,15 @@ export default async function handler(req, res) {
       return res.status(200).json({
         status: 'success',
         deviceId: deviceId,
-        category: category
+        category: category,
+        brand: brand
       });
     } catch (err) {
       return res.status(500).json({ error: err.message });
     }
   }
 
-  // GET: Admin requests device statistics
+  // GET: Admin requests device statistics with brands
   if (req.method === 'GET') {
     const devices = Object.values(deviceStore);
     
@@ -78,13 +83,15 @@ export default async function handler(req, res) {
     const totalInstalled = devices.filter(d => d.isInstalled).length;
     const totalPushActive = devices.filter(d => d.isPushActive).length;
 
-    // Recent devices
+    // Recent devices with brand labels
     const recentDevices = devices
       .sort((a, b) => b.lastActive - a.lastActive)
       .slice(0, 10)
       .map(d => ({
         id: d.deviceId.slice(0, 8),
         category: d.category,
+        brand: d.brand || d.category,
+        fullLabel: d.fullLabel || `${d.category}`,
         isInstalled: d.isInstalled,
         isPushActive: d.isPushActive,
         lastActive: d.lastActive

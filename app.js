@@ -1817,6 +1817,8 @@ class ImpulseApp {
     this.selectedTeamId = 'brahmos';
     this.selectedDayIndex = 0;
     this.isAdminAuthenticated = false;
+    this.registerAnonymousDevice();
+    this.fetchDeviceStats();
     this.broadcastChannel = null;
     this.isSplashActive = true;
     this.splashPhase = 1; // 1: Circular Emblem, 2: IMPULSE Chrome Logo
@@ -4728,6 +4730,8 @@ class ImpulseApp {
           </button>
         </div>
 
+        ${this.renderAdminDeviceAnalytics()}
+
         ${this.renderAdminAgendaController()}
 
         ${this.renderAdminGalleryController()}
@@ -6688,6 +6692,185 @@ class ImpulseApp {
             Later
           </button>
         </div>
+      </div>
+    `;
+  }
+
+
+  // ==========================================
+  // ANONYMOUS DEVICE TRACKING & ADMIN ANALYTICS (OPTION 1)
+  // 100% private: counts devices and platforms without any personal data
+  // ==========================================
+  registerAnonymousDevice() {
+    try {
+      let deviceId = localStorage.getItem('rcp_device_id');
+      if (!deviceId) {
+        deviceId = 'DEV-' + Math.random().toString(36).substr(2, 6).toUpperCase();
+        localStorage.setItem('rcp_device_id', deviceId);
+      }
+
+      const isInstalled = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      const isPushActive = typeof Notification !== 'undefined' && Notification.permission === 'granted';
+
+      fetch('/api/devices', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          deviceId: deviceId,
+          platform: navigator.platform || '',
+          userAgent: navigator.userAgent || '',
+          isInstalled: isInstalled,
+          isPushActive: isPushActive
+        })
+      }).catch(() => {});
+    } catch (e) {}
+  }
+
+  async fetchDeviceStats() {
+    try {
+      const res = await fetch('/api/devices');
+      if (res.ok) {
+        this.deviceStats = await res.json();
+        // If on admin view, re-render to display live numbers
+        if (this.currentView === 'admin' && this.isAdminAuthenticated) {
+          const container = document.getElementById('admin-device-stats-container');
+          if (container) {
+            container.outerHTML = this.renderAdminDeviceAnalytics();
+          }
+        }
+      }
+    } catch (e) {
+      console.warn('Could not fetch device stats:', e);
+    }
+  }
+
+  renderAdminDeviceAnalytics() {
+    const stats = this.deviceStats || {
+      totalDevices: 1,
+      totalInstalled: 1,
+      activeOnline: 1,
+      totalPushActive: 0,
+      breakdown: { android: 1, iphone: 0, desktop: 0, smartTv: 0 },
+      recent: []
+    };
+
+    const b = stats.breakdown || {};
+
+    return `
+      <div id="admin-device-stats-container" class="glass-card rounded-2xl p-4 sm:p-5 border border-sky-400/40 bg-sky-950/20 space-y-4 shadow-xl">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-sky-500/20 border border-sky-500/40 flex items-center justify-center text-lg">
+              📱
+            </div>
+            <div>
+              <div class="font-sports font-black text-sm text-white uppercase tracking-wider flex items-center gap-2">
+                <span>Audience & Device Analytics</span>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[9px] font-sports font-bold">
+                  🟢 LIVE
+                </span>
+              </div>
+              <div class="text-[10px] text-slate-300">
+                100% private device counter & platform breakdown (Option 1).
+              </div>
+            </div>
+          </div>
+          <button 
+            onclick="app.fetchDeviceStats()" 
+            class="px-2.5 py-1 bg-white/10 hover:bg-white/20 text-sky-300 text-[10px] font-sports font-bold uppercase rounded-lg transition-all"
+            title="Refresh device counts"
+          >
+            🔄 Refresh
+          </button>
+        </div>
+
+        <!-- Metric Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
+          <div class="p-3 rounded-xl bg-black/60 border border-white/10 text-center">
+            <div class="text-xl sm:text-2xl font-sports font-black text-amber-400">
+              ${stats.totalInstalled || stats.totalDevices || 1}
+            </div>
+            <div class="text-[10px] font-sports uppercase text-slate-300 font-bold tracking-wider mt-0.5">
+              App Installs
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-black/60 border border-white/10 text-center">
+            <div class="text-xl sm:text-2xl font-sports font-black text-emerald-400">
+              ${stats.activeOnline || 1}
+            </div>
+            <div class="text-[10px] font-sports uppercase text-slate-300 font-bold tracking-wider mt-0.5">
+              Live Online
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-black/60 border border-white/10 text-center">
+            <div class="text-xl sm:text-2xl font-sports font-black text-sky-400">
+              ${stats.totalPushActive || 0}
+            </div>
+            <div class="text-[10px] font-sports uppercase text-slate-300 font-bold tracking-wider mt-0.5">
+              Push Alerts Active
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-black/60 border border-white/10 text-center">
+            <div class="text-xl sm:text-2xl font-sports font-black text-purple-400">
+              ${stats.totalDevices || 1}
+            </div>
+            <div class="text-[10px] font-sports uppercase text-slate-300 font-bold tracking-wider mt-0.5">
+              Total Devices
+            </div>
+          </div>
+        </div>
+
+        <!-- Hardware & Platform Breakdown Strip -->
+        <div class="pt-2 border-t border-white/10">
+          <div class="text-[10px] font-sports font-bold text-slate-400 uppercase tracking-wider mb-2">
+            Device Platform Breakdown:
+          </div>
+          <div class="flex items-center flex-wrap gap-2 text-xs font-sports">
+            <span class="px-3 py-1 rounded-lg bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 flex items-center gap-1.5 font-bold">
+              <span>🤖 Android:</span>
+              <span class="text-white">${b.android || 0}</span>
+            </span>
+            <span class="px-3 py-1 rounded-lg bg-slate-900 border border-slate-600/50 text-slate-200 flex items-center gap-1.5 font-bold">
+              <span>🍏 iPhone / iOS:</span>
+              <span class="text-white">${b.iphone || 0}</span>
+            </span>
+            <span class="px-3 py-1 rounded-lg bg-sky-950/60 border border-sky-500/40 text-sky-300 flex items-center gap-1.5 font-bold">
+              <span>💻 PC / Laptop:</span>
+              <span class="text-white">${b.desktop || 0}</span>
+            </span>
+            <span class="px-3 py-1 rounded-lg bg-amber-950/60 border border-amber-500/40 text-amber-300 flex items-center gap-1.5 font-bold">
+              <span>📺 Teachmint TV:</span>
+              <span class="text-white">${b.smartTv || 0}</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Recent Device Feed (Anonymous IDs) -->
+        ${(stats.recent && stats.recent.length > 0) ? `
+          <div class="pt-2 border-t border-white/10">
+            <div class="text-[10px] font-sports font-bold text-slate-400 uppercase tracking-wider mb-1.5">
+              Recently Connected Devices:
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[10px] font-sports">
+              ${stats.recent.slice(0, 6).map(r => `
+                <div class="px-2.5 py-1.5 rounded-lg bg-black/40 border border-white/5 flex items-center justify-between text-slate-300">
+                  <div class="flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    <span class="text-white font-bold">${r.id}</span>
+                    <span class="text-slate-400">(${r.category})</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    ${r.isInstalled ? '<span class="text-amber-400 text-[9px] font-bold">PWA</span>' : ''}
+                    ${r.isPushActive ? '<span class="text-sky-400 text-[9px]">🔔</span>' : ''}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
       </div>
     `;
   }

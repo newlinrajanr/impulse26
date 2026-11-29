@@ -2106,9 +2106,10 @@ class ImpulseApp {
   }
 
   startLiveStatePoller() {
+    // Battery & Ground Data Saver: Pause polling when screen is locked or tab is hidden
     setInterval(async () => {
-      // If Firebase Firestore realtime is already listening, no need to poll
       if (this.isCloudConnected) return;
+      if (typeof document !== 'undefined' && document.hidden) return;
 
       try {
         const res = await fetch('/api/live-state?t=' + Date.now());
@@ -2121,7 +2122,12 @@ class ImpulseApp {
             if (liveData.teams) this.teams = liveData.teams;
             this.applyRemoteAudioState();
             this.checkAndPlayAnnouncementChime();
-            this.render();
+
+            // Do not disrupt admin typing in inputs
+            const isTyping = document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA');
+            if (!isTyping) {
+              this.render();
+            }
             console.log('[IMPULSE Poller] Auto-updated live scores from admin!');
           }
         }
@@ -2129,6 +2135,27 @@ class ImpulseApp {
         // Server API not responding, keep current state
       }
     }, 2000);
+
+    // Instant wake-up poll when student unlocks phone or returns to tab
+    if (typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && !this.isCloudConnected) {
+          fetch('/api/live-state?t=' + Date.now())
+            .then(r => r.json())
+            .then(liveData => {
+              if (liveData && liveData.timestamp && liveData.timestamp !== this.lastSyncedTimestamp) {
+                this.lastSyncedTimestamp = liveData.timestamp;
+                if (liveData.state) this.state = liveData.state;
+                if (liveData.schedule) this.schedule = liveData.schedule;
+                if (liveData.teams) this.teams = liveData.teams;
+                this.applyRemoteAudioState();
+                this.checkAndPlayAnnouncementChime();
+                this.render();
+              }
+            }).catch(() => {});
+        }
+      });
+    }
   }
 
   saveLiveState() {
@@ -2378,6 +2405,11 @@ class ImpulseApp {
             <span>LIVE NOW</span>
           </div>
         `;
+        if (this.countdownTimerId) {
+          clearInterval(this.countdownTimerId);
+          this.countdownTimerId = null;
+        }
+        return;
       } else {
         const days = Math.floor(diff / (1000 * 60 * 60 * 24));
         const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
@@ -2407,7 +2439,7 @@ class ImpulseApp {
       }
     };
 
-    setInterval(updateTimer, 1000);
+    this.countdownTimerId = setInterval(updateTimer, 1000);
     setTimeout(updateTimer, 50);
   }
 
@@ -2781,13 +2813,17 @@ class ImpulseApp {
       clearTimeout(this.tvRosterTimer);
       this.tvRosterTimer = null;
     }
-    const totalSlides = this.getTvSlideList().length;
-    this.tvSlideIndex = (this.tvSlideIndex + 1) % totalSlides;
+    const list = this.getTvSlideList();
+    if (list.length === 0) return;
+    const currPos = list.findIndex(s => s.idx === this.tvSlideIndex);
+    const nextPos = (currPos + 1) % list.length;
+    this.tvSlideIndex = list[nextPos].idx;
+
     if (this.tvSlideIndex === 6) {
       this.tvGalleryPhotoIndex = (this.tvGalleryPhotoIndex + 1);
     }
     if (this.tvSlideIndex === 7) {
-      this.tvVideoIndex = (this.tvVideoIndex + 1);
+      this.tvVideoIndex = ((this.tvVideoIndex || 0) + 1);
     }
     this.scheduleNextTvSlide();
     this.render();

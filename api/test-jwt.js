@@ -1,6 +1,30 @@
 import crypto from 'crypto';
 
-// Test endpoint to verify VAPID JWT generation on Vercel runtime
+function derToRaw(derSig) {
+  if (derSig.length === 64) return derSig;
+  let offset = 2;
+  if (derSig[1] & 0x80) offset += (derSig[1] & 0x7f);
+
+  offset++; // 0x02
+  let rLen = derSig[offset++];
+  let r = derSig.subarray(offset, offset + rLen);
+  offset += rLen;
+
+  offset++; // 0x02
+  let sLen = derSig[offset++];
+  let s = derSig.subarray(offset, offset + sLen);
+
+  if (r.length === 33 && r[0] === 0) r = r.subarray(1);
+  if (s.length === 33 && s[0] === 0) s = s.subarray(1);
+
+  const rawR = Buffer.alloc(32);
+  r.copy(rawR, 32 - r.length);
+  const rawS = Buffer.alloc(32);
+  s.copy(rawS, 32 - s.length);
+
+  return Buffer.concat([rawR, rawS]);
+}
+
 export default async function handler(req, res) {
   try {
     const VAPID_PUBLIC_KEY = 'BPom_ehY5EsA1K6RXTv0BOsnvwNbQSaq4PRVyW7u7Sxwvm-oplsn6T9zqSLuOFtZijdE-JHpoh4cNM-Xi47bOeA';
@@ -32,13 +56,11 @@ export default async function handler(req, res) {
 
     const signingInput = `${b64url(Buffer.from(header))}.${b64url(Buffer.from(payload))}`;
     
-    // Check signature with ieee-p1363
-    const sig = crypto.sign('SHA256', Buffer.from(signingInput), {
-      key: privKey,
-      dssSignature: 'ieee-p1363'
-    });
+    // Sign and convert DER to raw 64 bytes
+    const derSig = crypto.sign('SHA256', Buffer.from(signingInput), privKey);
+    const rawSig = derToRaw(derSig);
 
-    const jwt = `${signingInput}.${b64url(sig)}`;
+    const jwt = `${signingInput}.${b64url(rawSig)}`;
 
     // Test with Google FCM
     let fcmStatus = null;
@@ -58,8 +80,9 @@ export default async function handler(req, res) {
     }
 
     return res.status(200).json({
-      sigLength: sig.length,
-      is64Bytes: sig.length === 64,
+      derSigLength: derSig.length,
+      rawSigLength: rawSig.length,
+      is64Bytes: rawSig.length === 64,
       fcmStatus: fcmStatus,
       fcmBody: fcmBody
     });

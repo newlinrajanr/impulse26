@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>RCP IMPULSE '26 | Rathinam College of Physiotherapy, Coimbatore</title>
+  
+  <!-- SEO & WhatsApp / Social Sharing Metadata -->
+  <meta name="description" content="Ignite the Spirit. Launch the Legacy. Official live portal for RCP IMPULSE '26, the annual celebration of Rathinam College of Physiotherapy. Live scoreboard, house championship leaderboard, and day-by-day sports schedule.">
+  <meta name="theme-color" content="#050814">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  
+  <!-- Open Graph / Facebook / WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rcp-impulse26.vercel.app/">
+  <meta property="og:title" content="RCP IMPULSE '26 | Live Annual Celebration Portal">
+  <meta property="og:description" content="NOW 4 HOUSES. 4 MISSILES. 1 CHAMPION. Follow the live sports leaderboard, match updates, and squad rosters of Rathinam College of Physiotherapy.">
+  <meta property="og:image" content="assets/og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RCP IMPULSE '26 | Rathinam College of Physiotherapy">
+  <meta name="twitter:description" content="Ignite the Spirit. Launch the Legacy. 4 Houses. 4 Missiles. 1 Champion.">
+  <meta name="twitter:image" content="assets/og-preview.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png?v=36">
+  
+  <!-- Progressive Web App (PWA) Manifest for Smart Touch TV & Mobile App Mode -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <!-- Fonts Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,600;0,700;1,700;1,800&family=Outfit:wght@300;400;500;600;700;800;900&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Outfit', 'sans-serif'],
+            sports: ['Chakra Petch', 'Rajdhani', 'sans-serif'],
+            heading: ['Rajdhani', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#030611',
+              900: '#050814',
+              850: '#080D21',
+              800: '#0D1631',
+              700: '#14224A',
+            },
+            brahmos: {
+              DEFAULT: '#2563EB',
+              glow: 'rgba(37, 99, 235, 0.45)',
+            },
+            prithvi: {
+              DEFAULT: '#16A34A',
+              glow: 'rgba(22, 163, 74, 0.45)',
+            },
+            trishul: {
+              DEFAULT: '#9333EA',
+              glow: 'rgba(147, 51, 234, 0.45)',
+            },
+            agni: {
+              DEFAULT: '#DC2626',
+              glow: 'rgba(220, 38, 38, 0.45)',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Confetti library for celebrations -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <!-- Custom App Styles -->
+  <link rel="stylesheet" href="style.css?v=32">
+</head>
+<body class="bg-[#050814] text-slate-100 min-h-screen selection:bg-amber-500 selection:text-slate-950">
+  
+  <!-- Atmospheric Multi-House Silk Ribbon Theme Background -->
+  <div class="theme-bg-layer" aria-hidden="true"></div>
+  <div class="theme-vignette-overlay" aria-hidden="true"></div>
+
+  <!-- Main Application Container -->
+  <div id="app-root" class="min-h-screen flex flex-col justify-between">
+    <!-- App rendered via app.js -->
+  </div>
+
+  <!-- Firebase Realtime Cloud SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+
+  <!-- Main Application Logic -->
+  <script src="app.js?v=35"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => console.log('PWA ServiceWorker:', err));
+      });
+    }
+  </script>
+</body>
+</html>

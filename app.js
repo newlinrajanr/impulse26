@@ -1,0 +1,4716 @@
+/**
+ * RCP IMPULSE '26 — Official Live Portal
+ * Rathinam College of Physiotherapy, Coimbatore
+ */
+
+const DEFAULT_PASSCODE = '!mpulse#26rcp';
+const BROADCAST_CHANNEL_NAME = 'rcp_impulse_26_sync';
+
+const STORAGE_KEY_STATE = 'rcp_impulse_state_v5';
+const STORAGE_KEY_TEAMS = 'rcp_impulse_teams_v5';
+const STORAGE_KEY_SCHEDULE = 'rcp_impulse_schedule_v5';
+
+const ICONS = {
+  rocket: `<svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg>`,
+  mountain: `<svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"></path></svg>`,
+  trident: `<svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"></path><path d="M5 2v8a7 7 0 0 0 14 0V2"></path><path d="M5 2l2 2-2 2"></path><path d="M19 2l-2 2 2 2"></path><path d="M12 2l-2 2 2 2 2-2-2-2z"></path></svg>`,
+  flame: `<svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>`,
+  trophy: `<svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>`,
+  crown: `<svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"></path></svg>`,
+  calendar: `<svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect><line x1="16" x2="16" y1="2" y2="6"></line><line x1="8" x2="8" y1="2" y2="6"></line><line x1="3" x2="21" y1="10" y2="10"></line></svg>`,
+  clock: `<svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>`,
+  sparkle: `<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M12 0l2.5 8.5L23 11l-8.5 2.5L12 22l-2.5-8.5L1 11l8.5-2.5z"/></svg>`,
+  phone: `<svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>`,
+  arrowLeft: `<svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>`,
+  settings: `<svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>`,
+  share: `<svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>`,
+  music: `<svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>`,
+  musicMute: `<svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle><line x1="1" y1="1" x2="23" y2="23"></line></svg>`,
+  tv: `<svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="15" x="2" y="7" rx="2" ry="2"></rect><polyline points="17 2 12 7 7 2"></polyline></svg>`,
+  medal: `<svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path></svg>`,
+  gallery: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path></svg>`,
+  instagram: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>`
+};
+
+class ImpulseApp {
+  constructor() {
+    this.state = null;
+    this.teams = null;
+    this.schedule = null;
+    this.currentView = 'home';
+    this.selectedTeamId = 'brahmos';
+    this.selectedDayIndex = 0;
+    this.isAdminAuthenticated = false;
+    this.broadcastChannel = null;
+    this.isSplashActive = true;
+    this.splashPhase = 1; // 1: Circular Emblem, 2: IMPULSE Chrome Logo
+
+    // Clear stale cached versions to guarantee clean slate
+    try {
+      ['rcp_impulse_state_v4', 'rcp_impulse_schedule_v4', 'rcp_impulse_state_v3', 'rcp_impulse_schedule_v3'].forEach(k => localStorage.removeItem(k));
+    } catch (e) {}
+    
+    // Audio player & Autoplay Unlock (iOS / Android Bulletproof)
+    this.isAudioUnlocked = false;
+    this.pendingAnnouncementChime = false;
+    this.audioCtx = null;
+    try {
+      this.audio = new Audio('assets/theme-song.mp3');
+      this.audio.loop = true;
+      this.audio.preload = 'auto';
+    } catch (e) {
+      this.audio = null;
+    }
+    this.isPlayingAudio = false;
+
+    try {
+      this.announcementAudio = new Audio('assets/announcement-chime.mp3');
+      this.announcementAudio.preload = 'auto';
+    } catch (e) {
+      this.announcementAudio = null;
+    }
+
+    // TV Broadcast Kiosk Mode (for Teachmint X TV)
+    this.isTvMode = false;
+    this.wakeLock = null;
+    this.tvKeepAwakeVideo = null;
+    this.tvSlideIndex = 0;
+    this.tvTimer = null;
+    this.galleryCategoryFilter = 'ALL';
+    this.activeLightboxPhoto = null;
+    this.tvGalleryPhotoIndex = 0;
+    this.lastHandledAnnouncementTime = Number(localStorage.getItem('rcp_last_handled_announcement') || 0);
+    this.announcementAudio = null;
+
+    // Schedule Day Filter (Today's matches, Day 1, etc.)
+    this.scheduleDayFilter = 'ALL';
+    this.culturalsDayFilter = 'ALL';
+    this.culturalsSessionFilter = 'ALL';
+    this.scientificDayFilter = 'ALL';
+    this.scientificSessionFilter = 'ALL';
+    this.adminAgendaTab = 'scientific';
+
+    this.init();
+  }
+
+  async init() {
+    if (window.BroadcastChannel) {
+      try {
+        this.broadcastChannel = new BroadcastChannel(BROADCAST_CHANNEL_NAME);
+        this.broadcastChannel.onmessage = (event) => {
+          if (event.data && event.data.type === 'STATE_UPDATED') {
+            this.state = event.data.state;
+            this.schedule = event.data.schedule;
+            this.applyRemoteAudioState();
+            this.checkAndPlayAnnouncementChime();
+            this.render();
+          }
+        };
+      } catch (e) {
+        console.warn('BroadcastChannel error:', e);
+      }
+    }
+
+    this.setupGlobalAudioUnlocker();
+    document.addEventListener('visibilitychange', () => {
+      if (this.isTvMode && document.visibilityState === 'visible') {
+        this.requestWakeLock();
+        this.startTvKeepAwakeVideo();
+      }
+    });
+    await this.loadInitialData();
+    this.initRealtimeCloudSync();
+    this.startLiveStatePoller();
+
+    window.addEventListener('hashchange', () => this.handleRouting());
+    this.handleRouting();
+
+    this.startCountdownTimer();
+    this.initSplashExperience();
+    this.render();
+  }
+
+  initRealtimeCloudSync() {
+    let cfg = window.FIREBASE_CONFIG;
+    const customConfig = localStorage.getItem('rcp_custom_firebase_config');
+    if (customConfig) {
+      try { cfg = JSON.parse(customConfig); } catch (e) {}
+    }
+
+    if (cfg && cfg.projectId && cfg.projectId !== "YOUR_PROJECT_ID" && cfg.apiKey !== "YOUR_FIREBASE_API_KEY" && typeof firebase !== 'undefined') {
+      try {
+        if (!firebase.apps || !firebase.apps.length) {
+          firebase.initializeApp(cfg);
+        }
+        this.db = firebase.firestore();
+        this.isCloudConnected = true;
+        console.log('[IMPULSE Realtime] Connected to Firebase Firestore!');
+
+        // Listen for realtime score broadcasts from admin for ALL visitors
+        this.cloudUnsubscribe = this.db.collection('impulse26').doc('live_scoreboard')
+          .onSnapshot((doc) => {
+            if (doc.exists) {
+              const cloudData = doc.data();
+              if (cloudData) {
+                let changed = false;
+                if (cloudData.state) {
+                  this.state = cloudData.state;
+                  changed = true;
+                }
+                if (cloudData.schedule) {
+                  this.schedule = cloudData.schedule;
+                  changed = true;
+                }
+                if (cloudData.teams) {
+                  this.teams = cloudData.teams;
+                  changed = true;
+                }
+                if (changed) {
+                  this.render();
+                }
+              }
+            }
+          }, (err) => {
+            console.warn('[IMPULSE Realtime] Cloud sync listener notice:', err);
+          });
+      } catch (err) {
+        console.warn('[IMPULSE Realtime] Firebase init error:', err);
+        this.isCloudConnected = false;
+      }
+    } else {
+      this.isCloudConnected = false;
+    }
+  }
+
+  async broadcastStateToCloud() {
+    if (!this.db || !this.isCloudConnected) {
+      alert('Firebase Cloud is not connected yet. Click "Firebase Configuration" to enter your credentials.');
+      return;
+    }
+    try {
+      await this.db.collection('impulse26').doc('live_scoreboard').set({
+        state: this.state,
+        schedule: this.schedule,
+        teams: this.teams,
+        lastUpdatedBy: 'Organizer Admin',
+        timestamp: new Date().toISOString()
+      });
+      alert('SUCCESS! Current live score and schedule have been pushed to Firebase Cloud! All visitors on their phones and stage screens are now in sync.');
+    } catch (err) {
+      alert('Error broadcasting to Firebase: ' + err.message);
+    }
+  }
+
+  toggleCloudConfigModal() {
+    const modal = document.getElementById('cloud-config-modal');
+    if (modal) {
+      modal.classList.toggle('hidden');
+    }
+  }
+
+  saveCustomFirebaseConfig() {
+    const input = document.getElementById('custom-firebase-input');
+    if (!input) return;
+    const raw = input.value.trim();
+    if (!raw) {
+      alert('Please paste your Firebase configuration code or JSON.');
+      return;
+    }
+
+    try {
+      let cfg = null;
+      let clean = raw;
+      if (clean.includes('{') && clean.includes('}')) {
+        const start = clean.indexOf('{');
+        const end = clean.lastIndexOf('}');
+        clean = clean.substring(start, end + 1);
+      }
+
+      try {
+        cfg = JSON.parse(clean);
+      } catch (jsonErr) {
+        // Handle JS object literal format: apiKey: "...",
+        const jsonFormatted = clean
+          .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
+          .replace(/'/g, '"');
+        cfg = JSON.parse(jsonFormatted);
+      }
+
+      if (!cfg || !cfg.apiKey || !cfg.projectId) {
+        alert('Invalid configuration! Make sure it contains "apiKey" and "projectId".');
+        return;
+      }
+
+      localStorage.setItem('rcp_custom_firebase_config', JSON.stringify(cfg));
+      window.FIREBASE_CONFIG = cfg;
+      this.initRealtimeCloudSync();
+      this.toggleCloudConfigModal();
+
+      if (this.isCloudConnected) {
+        this.broadcastStateToCloud();
+        alert('🎉 Firebase Cloud Connected! All score updates and announcements will now broadcast live (<0.2s) across all student mobile phones and the Teachmint TV!');
+        this.render();
+      } else {
+        alert('Connected attempted, but Firebase reported an error. Please verify your apiKey and projectId.');
+      }
+    } catch (err) {
+      alert('Error parsing Firebase configuration: ' + err.message + '\n\nPlease paste the exact firebaseConfig object from Firebase Console.');
+    }
+  }
+
+
+  async loadInitialData() {
+    try {
+      const [resTeams, resSchedule, resState] = await Promise.all([
+        fetch('data/teams.json?t=' + Date.now()),
+        fetch('data/schedule.json?t=' + Date.now()),
+        fetch('data/initial_state.json?t=' + Date.now())
+      ]);
+
+      this.teams = await resTeams.json();
+      this.schedule = await resSchedule.json();
+      this.state = await resState.json();
+      if (!this.state.gallery) {
+        this.state.gallery = { published: true, tvAccess: true, photos: [] };
+      }
+      if (!this.state.audioMaster) {
+        this.state.audioMaster = { isPlaying: false, volume: 80, updatedAt: Date.now() };
+      }
+      this.applyRemoteAudioState();
+      this.checkAndPlayAnnouncementChime(true);
+
+      // Check if server or cloud has live synced state
+      try {
+        const liveRes = await fetch('/api/live-state?t=' + Date.now());
+        if (liveRes.ok) {
+          const liveData = await liveRes.json();
+          if (liveData && liveData.state && Object.keys(liveData.state).length > 0) {
+            this.state = liveData.state;
+            if (liveData.schedule && liveData.schedule.length > 0) this.schedule = liveData.schedule;
+            if (liveData.teams && Object.keys(liveData.teams).length > 0) this.teams = liveData.teams;
+            this.lastSyncedTimestamp = liveData.timestamp;
+            console.log('[IMPULSE Sync] Loaded live state from server sync API!');
+          }
+        }
+      } catch (e) {
+        // Fallback to local storage
+        const localState = localStorage.getItem(STORAGE_KEY_STATE);
+        if (localState) {
+          try { this.state = JSON.parse(localState); } catch (e) {}
+        }
+      }
+
+      if (!this.state.housesPoints) {
+        this.recalculateTotalPoints();
+      }
+      this.render();
+    } catch (err) {
+      console.error('Error loading initial data:', err);
+    }
+  }
+
+  startLiveStatePoller() {
+    setInterval(async () => {
+      // If Firebase Firestore realtime is already listening, no need to poll
+      if (this.isCloudConnected) return;
+
+      try {
+        const res = await fetch('/api/live-state?t=' + Date.now());
+        if (res.ok) {
+          const liveData = await res.json();
+          if (liveData && liveData.timestamp && liveData.timestamp !== this.lastSyncedTimestamp) {
+            this.lastSyncedTimestamp = liveData.timestamp;
+            if (liveData.state) this.state = liveData.state;
+            if (liveData.schedule) this.schedule = liveData.schedule;
+            if (liveData.teams) this.teams = liveData.teams;
+            this.applyRemoteAudioState();
+            this.checkAndPlayAnnouncementChime();
+            this.render();
+            console.log('[IMPULSE Poller] Auto-updated live scores from admin!');
+          }
+        }
+      } catch (err) {
+        // Server API not responding, keep current state
+      }
+    }, 2000);
+  }
+
+  saveLiveState() {
+    return this.saveState();
+  }
+
+  saveState() {
+    const timestamp = Date.now();
+    this.lastSyncedTimestamp = timestamp;
+
+    localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(this.state));
+    localStorage.setItem(STORAGE_KEY_SCHEDULE, JSON.stringify(this.schedule));
+    localStorage.setItem(STORAGE_KEY_TEAMS, JSON.stringify(this.teams));
+
+    if (this.broadcastChannel) {
+      this.broadcastChannel.postMessage({
+        type: 'STATE_UPDATED',
+        state: this.state,
+        schedule: this.schedule,
+        teams: this.teams
+      });
+    }
+
+    // 1. BROADCAST TO LOCAL / TUNNEL SERVER (Updates disk & broadcasts to all visitors on live tunnel and local):
+    fetch('/api/live-state', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        state: this.state,
+        schedule: this.schedule,
+        teams: this.teams,
+        timestamp: timestamp
+      })
+    }).then(res => res.json()).then(data => {
+      console.log('[IMPULSE Sync] Successfully broadcasted to server:', data);
+    }).catch(err => {
+      console.warn('[IMPULSE Sync] Server sync not available:', err);
+    });
+
+    // 2. INSTANT LIVE CLOUD BROADCAST TO ALL PHONES VIA FIRESTORE:
+    if (this.db && this.isCloudConnected) {
+      this.db.collection('impulse26').doc('live_scoreboard').set({
+        state: this.state,
+        schedule: this.schedule,
+        teams: this.teams,
+        lastUpdatedBy: 'Organizer Admin',
+        timestamp: new Date().toISOString()
+      }).catch(err => {
+        console.error('[IMPULSE Realtime] Error broadcasting to cloud:', err);
+      });
+    }
+  }
+
+  recalculateTotalPoints(forceFromSchedule = false) {
+    if (!forceFromSchedule && this.state.housesPoints && Object.values(this.state.housesPoints).some(v => v > 0)) {
+      return;
+    }
+
+    const pts = { brahmos: 0, prithvi: 0, trishul: 0, agni: 0 };
+    const pSettings = this.state.pointsSettings || { first: 5, second: 3, third: 1 };
+
+    if (this.schedule) {
+      this.schedule.forEach(match => {
+        if (match.status === 'Completed' && match.results) {
+          if (match.results.first && pts[match.results.first] !== undefined) {
+            pts[match.results.first] += Number(pSettings.first || 5);
+          }
+          if (match.results.second && pts[match.results.second] !== undefined) {
+            pts[match.results.second] += Number(pSettings.second || 3);
+          }
+          if (match.results.third && pts[match.results.third] !== undefined) {
+            pts[match.results.third] += Number(pSettings.third || 1);
+          }
+        }
+      });
+    }
+
+    this.state.housesPoints = pts;
+  }
+
+  initSplashExperience() {
+    // Check if session already dismissed splash
+    const splashSeen = sessionStorage.getItem('rcp_splash_seen_v4');
+    if (splashSeen) {
+      this.isSplashActive = false;
+      return;
+    }
+
+    this.isSplashActive = true;
+    this.splashPhase = 1;
+  }
+
+  /**
+   * Called when user presses the circular logo:
+   * 1. Makes screen fullscreen
+   * 2. Starts playing theme song
+   * 3. Explodes celebration confetti
+   * 4. Dissolves into IMPULSE '26 reveal and opens website
+   */
+  startCelebrationAndOpen() {
+    // 1. Request Fullscreen
+    try {
+      const el = document.documentElement;
+      if (el.requestFullscreen) {
+        el.requestFullscreen().catch(() => {});
+      } else if (el.webkitRequestFullscreen) {
+        el.webkitRequestFullscreen();
+      }
+    } catch (e) {}
+
+    // 2. Play Theme Song
+    try {
+      if (!this.audio) {
+        this.audio = new Audio('assets/theme-song.mp3');
+        this.audio.loop = true;
+      }
+      this.audio.play().then(() => {
+        this.isPlayingAudio = true;
+        this.updateAudioButtonState();
+      }).catch(err => {
+        console.warn('Audio play request:', err);
+      });
+    } catch (e) {}
+
+    // 3. Confetti Explosion
+    if (window.confetti) {
+      confetti({
+        particleCount: 90,
+        spread: 80,
+        origin: { y: 0.6 }
+      });
+      setTimeout(() => {
+        confetti({
+          particleCount: 50,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0 }
+        });
+        confetti({
+          particleCount: 50,
+          angle: 120,
+          spread: 55,
+          origin: { x: 1 }
+        });
+      }, 400);
+    }
+
+    // 4. Reveal IMPULSE '26
+    this.splashPhase = 2;
+    this.render();
+
+    // After 2.8s of metallic reveal, dissolve splash out into Home Page
+    setTimeout(() => {
+      this.dismissSplash();
+    }, 2800);
+  }
+
+  dismissSplash() {
+    this.isSplashActive = false;
+    sessionStorage.setItem('rcp_splash_seen_v4', 'true');
+    this.render();
+  }
+
+  replaySplash() {
+    sessionStorage.removeItem('rcp_splash_seen_v4');
+    this.isSplashActive = true;
+    this.splashPhase = 1;
+    this.render();
+  }
+
+  toggleAudio() {
+    // STRICT ADMIN LOCK: If admin has paused stadium audio, external visitors cannot turn it on
+    if (this.state && this.state.audioMaster && !this.state.audioMaster.isPlaying && !this.isAdminAuthenticated) {
+      alert("🔇 Stadium audio is currently locked & paused by the Ground Admin (e.g., during speeches or match announcements).");
+      return;
+    }
+
+    if (!this.audio) {
+      this.audio = new Audio('assets/theme-song.mp3');
+      this.audio.loop = true;
+    }
+
+    if (this.isPlayingAudio) {
+      this.audio.pause();
+      this.isPlayingAudio = false;
+    } else {
+      this.audio.play().then(() => {
+        this.isPlayingAudio = true;
+      }).catch(() => {});
+    }
+    this.render();
+  }
+
+  updateAudioButtonState() {
+    const btn = document.getElementById('audio-toggle-btn');
+    if (btn) {
+      btn.innerHTML = this.isPlayingAudio ? ICONS.music : ICONS.musicMute;
+    }
+  }
+
+  handleRouting() {
+    const hash = window.location.hash.replace('#', '') || '/';
+    if (hash.startsWith('/team/')) {
+      const teamId = hash.replace('/team/', '').toLowerCase();
+      if (this.teams && this.teams[teamId]) {
+        this.selectedTeamId = teamId;
+        this.currentView = 'team';
+      } else {
+        this.currentView = 'home';
+      }
+    } else if (hash === '/sports') {
+      this.currentView = 'sports';
+    } else if (hash === '/culturals') {
+      this.currentView = 'culturals';
+    } else if (hash === '/scientific') {
+      this.currentView = 'scientific';
+    } else if (hash === '/gallery') {
+      this.currentView = 'gallery';
+    } else if (hash === '/admin') {
+      this.currentView = 'admin';
+    } else {
+      this.currentView = 'home';
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    this.render();
+  }
+
+  navigateTo(path) {
+    window.location.hash = path;
+  }
+
+  startCountdownTimer() {
+    const targetDate = new Date('2026-11-30T09:30:00+05:30').getTime();
+
+    const updateTimer = () => {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+
+      const timerEl = document.getElementById('live-countdown-display');
+      if (!timerEl) return;
+
+      if (diff <= 0) {
+        timerEl.innerHTML = `
+          <div class="flex items-center justify-center gap-3 bg-red-600/20 border border-red-500/50 py-3 px-6 rounded-2xl text-red-400 font-sports font-black text-lg tracking-wider animate-pulse shadow-[0_0_20px_rgba(239,68,68,0.4)]">
+            <span class="w-3.5 h-3.5 rounded-full bg-red-500 shadow-[0_0_12px_#ef4444]"></span>
+            <span>LIVE NOW</span>
+          </div>
+        `;
+      } else {
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+        timerEl.innerHTML = `
+          <div class="grid grid-cols-4 gap-2 sm:gap-3 text-center font-sports w-full max-w-sm sm:max-w-none mx-auto">
+            <div class="bg-black/60 border border-amber-500/30 rounded-xl px-2.5 py-2 sm:px-3.5 sm:py-2.5 shadow-[0_4px_14px_rgba(0,0,0,0.5)]">
+              <span class="block font-black text-amber-400 text-xl sm:text-2xl md:text-3xl leading-tight tracking-wider">${String(days).padStart(2, '0')}</span>
+              <span class="block text-[10px] sm:text-xs text-slate-300 font-bold uppercase tracking-wider mt-0.5">Days</span>
+            </div>
+            <div class="bg-black/60 border border-amber-500/30 rounded-xl px-2.5 py-2 sm:px-3.5 sm:py-2.5 shadow-[0_4px_14px_rgba(0,0,0,0.5)]">
+              <span class="block font-black text-amber-400 text-xl sm:text-2xl md:text-3xl leading-tight tracking-wider">${String(hours).padStart(2, '0')}</span>
+              <span class="block text-[10px] sm:text-xs text-slate-300 font-bold uppercase tracking-wider mt-0.5">Hours</span>
+            </div>
+            <div class="bg-black/60 border border-amber-500/30 rounded-xl px-2.5 py-2 sm:px-3.5 sm:py-2.5 shadow-[0_4px_14px_rgba(0,0,0,0.5)]">
+              <span class="block font-black text-amber-400 text-xl sm:text-2xl md:text-3xl leading-tight tracking-wider">${String(mins).padStart(2, '0')}</span>
+              <span class="block text-[10px] sm:text-xs text-slate-300 font-bold uppercase tracking-wider mt-0.5">Mins</span>
+            </div>
+            <div class="bg-black/60 border border-amber-500/30 rounded-xl px-2.5 py-2 sm:px-3.5 sm:py-2.5 shadow-[0_4px_14px_rgba(0,0,0,0.5)]">
+              <span class="block font-black text-amber-400 text-xl sm:text-2xl md:text-3xl leading-tight tracking-wider">${String(secs).padStart(2, '0')}</span>
+              <span class="block text-[10px] sm:text-xs text-slate-300 font-bold uppercase tracking-wider mt-0.5">Secs</span>
+            </div>
+          </div>
+        `;
+      }
+    };
+
+    setInterval(updateTimer, 1000);
+    setTimeout(updateTimer, 50);
+  }
+
+  shareWebsite() {
+    if (navigator.share) {
+      navigator.share({
+        title: "RCP IMPULSE '26 | Annual Celebration",
+        text: "Ignite the Spirit. Launch the Legacy. 4 Houses. 4 Missiles. 1 Champion! Follow the live score and sports updates of Rathinam College of Physiotherapy.",
+        url: window.location.href
+      }).catch(() => {});
+    } else {
+      navigator.clipboard.writeText(window.location.href);
+      alert('Link copied to clipboard! Share it with your friends & on WhatsApp.');
+    }
+  }
+
+  /* ==========================================================
+     VIEWS & RENDERING
+     ========================================================== */
+
+  render() {
+    const root = document.getElementById('app-root');
+    if (!root || !this.teams || !this.schedule || !this.state) return;
+
+    if (this.isTvMode) {
+      root.innerHTML = this.renderTvBroadcastScreen();
+      this.bindEvents();
+      if (this.tvSlideIndex >= 2) {
+        this.startTvRosterScroll();
+      }
+      return;
+    }
+
+    root.innerHTML = `
+      ${this.renderSplashOverlay()}
+      ${this.renderTopNavbar()}
+      ${this.renderFlashAnnouncementBar()}
+      <main class="w-full max-w-xl sm:max-w-2xl md:max-w-4xl lg:max-w-5xl mx-auto px-3.5 sm:px-6 pt-3 pb-24 md:pb-10">
+        ${this.renderCurrentView()}
+      </main>
+      ${this.renderBottomClinicFooter()}
+      ${this.renderMobileBottomNavigation()}
+    `;
+
+    this.bindEvents();
+  }
+
+  /* ----------------- 1. SPLASH SCREEN (CIRCULAR EMBLEM ➔ CELEBRATION SONG ➔ FULLSCREEN) ----------------- */
+  renderSplashOverlay() {
+    if (!this.isSplashActive) return '';
+
+    if (this.splashPhase === 1) {
+      // Phase 1: Pure full-screen showing only the circular RCP emblem with silk theme backdrop
+      return `
+        <div id="splash-screen" class="fixed inset-0 z-50 bg-[#050814] flex flex-col items-center justify-center p-6 text-center select-none transition-all duration-700 cursor-pointer overflow-hidden">
+          <div class="absolute inset-0 bg-cover bg-center opacity-40 filter contrast-125 saturate-125 pointer-events-none" style="background-image: url('assets/theme-bg.jpg?v=2');"></div>
+          <div class="absolute inset-0 bg-gradient-to-b from-[#050814]/70 via-[#050814]/25 to-[#050814]/85 pointer-events-none"></div>
+
+          <!-- Circular Emblem with Breathing Aura (Large High-Visibility) -->
+          <div class="relative w-80 h-80 sm:w-96 sm:h-96 md:w-[440px] md:h-[440px] lg:w-[500px] lg:h-[500px] mx-auto rounded-full flex items-center justify-center emblem-pulse-glow transform transition-transform active:scale-95 duration-300 z-10">
+            <img 
+              src="assets/rcp-seal-logo.png?v=34" 
+              alt="Rathinam College of Physiotherapy" 
+              class="w-full h-full object-contain pointer-events-none filter drop-shadow-[0_0_40px_rgba(245,158,11,0.55)]"
+            />
+          </div>
+
+          <div class="mt-8 z-10 animate-pulse text-amber-400 font-sports font-bold text-sm sm:text-base tracking-widest uppercase">
+            Click / Tap Anywhere to Enter
+          </div>
+
+          <!-- Ambient Glow background -->
+          <div class="absolute w-[550px] h-[550px] rounded-full bg-emerald-500/20 filter blur-3xl pointer-events-none"></div>
+          <div class="absolute w-[500px] h-[500px] rounded-full bg-blue-600/20 filter blur-3xl pointer-events-none"></div>
+        </div>
+      `;
+    } else {
+      // Phase 2: Metallic IMPULSE '26 reveal with star spark & celebration (Large High-Visibility)
+      return `
+        <div id="splash-screen" class="fixed inset-0 z-50 bg-[#050814] flex flex-col items-center justify-center p-6 text-center select-none overflow-hidden cursor-pointer">
+          <div class="absolute inset-0 bg-cover bg-center opacity-45 filter contrast-125 saturate-150 pointer-events-none" style="background-image: url('assets/theme-bg.jpg?v=2');"></div>
+          <div class="absolute inset-0 bg-gradient-to-b from-[#050814]/60 via-[#050814]/20 to-[#050814]/70 pointer-events-none"></div>
+
+          <div class="warm-streak -top-10 left-10"></div>
+          <div class="warm-streak top-1/2 -right-20" style="animation-delay: -2s;"></div>
+          
+          <div class="mb-4 relative z-10">
+            <span class="inline-block bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-sports font-extrabold text-sm sm:text-base tracking-widest px-6 py-2 rounded-sm uppercase shadow-lg transform -skew-x-6">
+              PROUDLY ANNOUNCES
+            </span>
+          </div>
+
+          <div class="relative max-w-md sm:max-w-xl md:max-w-2xl lg:max-w-3xl w-full light-sweep-effect transform transition-all duration-700 animate-in fade-in zoom-in-95 z-10">
+            <div class="absolute top-[4%] right-[7%] text-amber-300 star-spark-point pointer-events-none z-20">
+              ${ICONS.sparkle}
+            </div>
+            
+            <img 
+              src="assets/impulse-26-logo.png" 
+              alt="RCP IMPULSE '26" 
+              class="w-full h-auto object-contain mx-auto filter drop-shadow-[0_0_50px_rgba(245,158,11,0.75)]"
+            />
+          </div>
+
+          <div class="mt-8 z-10 animate-pulse text-amber-400 font-sports font-bold text-sm sm:text-base tracking-widest uppercase">
+            Click / Tap to Continue
+          </div>
+          
+          <div class="absolute w-[650px] h-[650px] rounded-full bg-amber-500/20 filter blur-3xl pointer-events-none"></div>
+        </div>
+      `;
+    }
+  }
+
+  /* ----------------- TOP NAVBAR ----------------- */
+  renderTopNavbar() {
+    return `
+      <header class="sticky top-0 z-40 bg-[#050814]/85 backdrop-blur-xl border-b border-white/10 px-3.5 sm:px-6 py-2.5">
+        <div class="max-w-xl sm:max-w-2xl md:max-w-4xl lg:max-w-5xl mx-auto flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 cursor-pointer shrink-0" onclick="app.navigateTo('/')">
+            <img src="assets/rcp-seal-logo.png?v=34" alt="RCP" class="w-11 h-11 sm:w-12 sm:h-12 rounded-full shadow-lg object-contain bg-white/10 p-0.5 border border-white/20" />
+            <div>
+              <div class="font-sports font-black text-lg sm:text-xl leading-tight text-white tracking-wide flex items-center gap-2">
+                <span>RCP IMPULSE ’26</span>
+                <span class="text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded-full font-sports font-bold tracking-wider">LIVE</span>
+              </div>
+              <div class="text-xs text-slate-300 font-medium truncate max-w-[170px] sm:max-w-none">Rathinam College of Physiotherapy</div>
+            </div>
+          </div>
+
+          <!-- Desktop Navigation Bar (Embedded in Header - Never Overlaps Content) -->
+          <nav class="hidden md:flex items-center gap-1.5 bg-white/5 p-1 rounded-xl border border-white/10">
+            <button 
+              onclick="app.navigateTo('/')" 
+              class="px-3.5 py-1.5 rounded-lg text-xs font-sports font-bold tracking-wider uppercase transition-all flex items-center gap-1.5 ${this.currentView === 'home' ? 'bg-amber-500 text-slate-950 font-black shadow-[0_0_12px_rgba(245,158,11,0.5)]' : 'text-slate-300 hover:text-white hover:bg-white/10'}"
+            >
+              <span class="text-sm">🏠</span>
+              <span>Home</span>
+            </button>
+            <button 
+              onclick="app.navigateTo('/sports')" 
+              class="px-3.5 py-1.5 rounded-lg text-xs font-sports font-bold tracking-wider uppercase transition-all flex items-center gap-1.5 ${this.currentView === 'sports' ? 'bg-amber-500 text-slate-950 font-black shadow-[0_0_12px_rgba(245,158,11,0.5)]' : 'text-slate-300 hover:text-white hover:bg-white/10'}"
+            >
+              <span class="text-sm">🏆</span>
+              <span>Sports</span>
+            </button>
+            <button 
+              onclick="app.navigateTo('/culturals')" 
+              class="px-3.5 py-1.5 rounded-lg text-xs font-sports font-bold tracking-wider uppercase transition-all flex items-center gap-1.5 ${this.currentView === 'culturals' ? 'bg-amber-500 text-slate-950 font-black shadow-[0_0_12px_rgba(245,158,11,0.5)]' : 'text-slate-300 hover:text-white hover:bg-white/10'}"
+            >
+              <span class="text-sm">🎭</span>
+              <span>Culturals</span>
+            </button>
+            <button 
+              onclick="app.navigateTo('/scientific')" 
+              class="px-3.5 py-1.5 rounded-lg text-xs font-sports font-bold tracking-wider uppercase transition-all flex items-center gap-1.5 ${this.currentView === 'scientific' ? 'bg-amber-500 text-slate-950 font-black shadow-[0_0_12px_rgba(245,158,11,0.5)]' : 'text-slate-300 hover:text-white hover:bg-white/10'}"
+            >
+              <span class="text-sm">🤝</span>
+              <span>Scientific</span>
+            </button>
+            ${(this.state?.gallery?.published || this.isAdminAuthenticated) ? `
+              <button 
+                onclick="app.navigateTo('/gallery')" 
+                class="px-3.5 py-1.5 rounded-lg text-xs font-sports font-bold tracking-wider uppercase transition-all flex items-center gap-1.5 ${this.currentView === 'gallery' ? 'bg-amber-500 text-slate-950 font-black shadow-[0_0_12px_rgba(245,158,11,0.5)]' : 'text-slate-300 hover:text-white hover:bg-white/10'}"
+              >
+                <span class="text-sm">📸</span>
+                <span>Gallery</span>
+              </button>
+            ` : ''}
+            <button 
+              onclick="app.navigateTo('/admin')" 
+              class="px-3.5 py-1.5 rounded-lg text-xs font-sports font-bold tracking-wider uppercase transition-all flex items-center gap-1.5 ${this.currentView === 'admin' ? 'bg-amber-500 text-slate-950 font-black shadow-[0_0_12px_rgba(245,158,11,0.5)]' : 'text-slate-300 hover:text-white hover:bg-white/10'}"
+            >
+              <span class="text-sm">⚙️</span>
+              <span>Admin</span>
+            </button>
+          </nav>
+
+          <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            <!-- Audio Music Toggle Button -->
+            <button 
+              id="audio-toggle-btn"
+              onclick="app.toggleAudio()" 
+              title="Music On/Off"
+              class="w-9 h-9 sm:w-10 sm:h-10 rounded-full ${this.isPlayingAudio ? 'bg-amber-500 text-slate-950 font-bold shadow-[0_0_12px_#f59e0b]' : 'bg-white/5 hover:bg-white/10 text-slate-300'} border border-white/10 flex items-center justify-center transition-all"
+            >
+              ${this.isPlayingAudio ? ICONS.music : ICONS.musicMute}
+            </button>
+
+            <!-- Replay Intro -->
+            <button 
+              onclick="app.replaySplash()" 
+              title="Cinematic Intro"
+              class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-300 transition-colors"
+            >
+              ${ICONS.sparkle}
+            </button>
+
+            <!-- TV Broadcast Mode Button for Teachmint X TV (Icon Only) -->
+            <button 
+              onclick="app.startTvBroadcastMode()" 
+              title="Teachmint X TV Mode"
+              class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 flex items-center justify-center shadow-md active:scale-95 transition-all"
+            >
+              ${ICONS.tv}
+            </button>
+
+            <!-- Gallery Button (Visible if Published or Admin) -->
+            ${(this.state?.gallery?.published || this.isAdminAuthenticated) ? `
+              <button 
+                onclick="app.navigateTo('/gallery')" 
+                title="Event Photo Gallery"
+                class="w-9 h-9 sm:w-10 sm:h-10 rounded-full ${this.currentView === 'gallery' ? 'bg-amber-500 text-slate-950 font-bold shadow-[0_0_12px_#f59e0b]' : 'bg-white/5 hover:bg-white/10 text-slate-300'} border border-white/10 flex items-center justify-center transition-all"
+              >
+                ${ICONS.gallery}
+              </button>
+            ` : ''}
+
+            <!-- Official Instagram Account (Opens @rathinam_physio directly in new tab) -->
+            <a 
+              href="https://www.instagram.com/rathinam_physio?cnvx=cHlhdmt1OWl0NDI0" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              title="Official Instagram @rathinam_physio"
+              class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] hover:opacity-90 text-white flex items-center justify-center shadow-md active:scale-95 transition-all shrink-0"
+            >
+              ${ICONS.instagram}
+            </a>
+
+            <!-- Share Button -->
+            <button 
+              onclick="app.shareWebsite()" 
+              title="Share Portal"
+              class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-300 transition-colors"
+            >
+              ${ICONS.share}
+            </button>
+
+            <!-- Admin Button -->
+            <button 
+              onclick="app.navigateTo('/admin')" 
+              title="Admin Panel"
+              class="w-9 h-9 sm:w-10 sm:h-10 rounded-full ${this.currentView === 'admin' ? 'bg-amber-500 text-slate-950 font-bold' : 'bg-white/5 hover:bg-white/10 text-slate-300'} border border-white/10 flex items-center justify-center transition-colors"
+            >
+              ${ICONS.settings}
+            </button>
+          </div>
+        </div>
+      </header>
+    `;
+  }
+
+  /* ----------------- FLASH ANNOUNCEMENT BANNER ----------------- */
+  renderFlashAnnouncementBar() {
+    const ann = this.state.flashAnnouncement;
+    if (!ann || !ann.active || !ann.text) return '';
+
+    return `
+      <div class="sticky top-[58px] sm:top-[64px] z-30 bg-gradient-to-r from-red-700 via-amber-600 to-red-700 text-white shadow-2xl border-y-2 border-amber-300/70 animate-in slide-in-from-top-2 duration-300">
+        <div class="max-w-xl sm:max-w-2xl md:max-w-4xl lg:max-w-5xl mx-auto px-4 sm:px-6 py-3.5 sm:py-4 flex items-center gap-3 sm:gap-4 text-xs sm:text-sm">
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/90 border-2 border-amber-300 text-amber-300 font-sports font-black text-xs sm:text-sm tracking-wider uppercase shrink-0 shadow-lg">
+            <span class="w-3 h-3 rounded-full bg-red-500 animate-ping shrink-0"></span>
+            <span>📢 ${ann.sender || 'OFFICIAL INSTRUCTION'}</span>
+          </span>
+          <div class="flex-1 overflow-hidden">
+            <marquee class="font-sports font-extrabold text-sm sm:text-lg md:text-xl text-white tracking-wide block pt-0.5 drop-shadow" scrollamount="7">
+              ${ann.text}
+            </marquee>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  /* ----------------- OLYMPIC MEDAL TALLY (FEATURE #4) ----------------- */
+  calculateMedalTally() {
+    const tally = {
+      brahmos: { gold: 0, silver: 0, bronze: 0, points: this.state.housesPoints?.brahmos || 0 },
+      prithvi: { gold: 0, silver: 0, bronze: 0, points: this.state.housesPoints?.prithvi || 0 },
+      trishul: { gold: 0, silver: 0, bronze: 0, points: this.state.housesPoints?.trishul || 0 },
+      agni: { gold: 0, silver: 0, bronze: 0, points: this.state.housesPoints?.agni || 0 }
+    };
+
+    if (this.schedule) {
+      this.schedule.forEach(m => {
+        if (m.status === 'Completed' && m.results) {
+          if (m.results.first && tally[m.results.first]) tally[m.results.first].gold += 1;
+          if (m.results.second && tally[m.results.second]) tally[m.results.second].silver += 1;
+          if (m.results.third && tally[m.results.third]) tally[m.results.third].bronze += 1;
+        }
+      });
+    }
+
+    return Object.entries(tally).sort((a, b) => b[1].points - a[1].points || b[1].gold - a[1].gold);
+  }
+
+  renderOlympicMedalTally() {
+    const tally = this.calculateMedalTally();
+
+    return `
+      <div class="glass-card rounded-2xl p-4 sm:p-5 border border-amber-500/30 shadow-2xl space-y-3 bg-gradient-to-br from-slate-900/95 via-slate-900/90 to-amber-950/20">
+        <div class="flex items-center justify-between pb-2 border-b border-white/10">
+          <div class="flex items-center gap-2">
+            <span class="text-amber-400 text-lg">${ICONS.medal}</span>
+            <div>
+              <div class="text-[10px] font-sports font-bold uppercase tracking-widest text-amber-400">Official Podium Count</div>
+              <h3 class="font-sports font-black text-sm sm:text-base text-white tracking-wide uppercase">
+                MEDAL TALLY
+              </h3>
+            </div>
+          </div>
+          <span class="text-[10px] font-mono text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-0.5 rounded-full font-bold">
+            Sports Meet '26
+          </span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead>
+              <tr class="text-xs font-sports uppercase tracking-wider text-slate-300 border-b border-white/10 pb-2.5">
+                <th class="py-2.5 pl-2 w-5/12 sm:w-4/12">House</th>
+                <th class="py-2.5 text-center text-amber-300 font-bold text-xs sm:text-sm w-2/12">🥇 Gold</th>
+                <th class="py-2.5 text-center text-slate-200 font-bold text-xs sm:text-sm w-2/12">🥈 Silver</th>
+                <th class="py-2.5 text-center text-amber-600 font-bold text-xs sm:text-sm w-2/12">🥉 Bronze</th>
+                <th class="py-2.5 pr-2 text-right text-amber-400 font-black text-xs sm:text-sm w-2/12 sm:w-2/12">Points</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/5 font-sports">
+              ${tally.map(([id, stats], idx) => {
+                const team = this.teams[id] || { name: id.toUpperCase() };
+                const dotColor = id === 'brahmos' ? 'bg-blue-400 shadow-[0_0_8px_#60a5fa]' : id === 'prithvi' ? 'bg-emerald-400 shadow-[0_0_8px_#34d399]' : id === 'trishul' ? 'bg-cyan-400 shadow-[0_0_8px_#22d3ee]' : 'bg-red-400 shadow-[0_0_8px_#f87171]';
+                const medalLead = idx === 0 && stats.points > 0 ? 'bg-amber-500/10' : '';
+                return `
+                  <tr class="hover:bg-white/5 transition-colors ${medalLead}">
+                    <td class="py-2.5 pl-2 flex items-center gap-2.5 font-black text-white uppercase tracking-wider text-xs sm:text-sm">
+                      <span class="w-2.5 h-2.5 rounded-full ${dotColor} shrink-0"></span>
+                      <img src="assets/team-logo-${id}.png?v=4" alt="${team.name}" class="w-7 h-7 sm:w-8 sm:h-8 object-contain drop-shadow shrink-0" />
+                      <span class="font-bold">${team.name}</span>
+                    </td>
+                    <td class="py-2.5 text-center font-bold text-amber-300 font-mono text-sm sm:text-base">${stats.gold}</td>
+                    <td class="py-2.5 text-center font-bold text-slate-200 font-mono text-sm sm:text-base">${stats.silver}</td>
+                    <td class="py-2.5 text-center font-bold text-amber-600 font-mono text-sm sm:text-base">${stats.bronze}</td>
+                    <td class="py-2.5 pr-2 text-right font-black text-amber-400 font-mono text-base sm:text-lg">${stats.points}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  /* ----------------- TV BROADCAST MODE (FEATURE #2 FOR TEACHMINT X TV) ----------------- */
+  advanceTvSlide() {
+    if (!this.isTvMode) return;
+    if (this.tvRosterAnimId) {
+      cancelAnimationFrame(this.tvRosterAnimId);
+      this.tvRosterAnimId = null;
+    }
+    if (this.tvRosterTimer) {
+      clearTimeout(this.tvRosterTimer);
+      this.tvRosterTimer = null;
+    }
+    const totalSlides = this.getTvSlideList().length;
+    this.tvSlideIndex = (this.tvSlideIndex + 1) % totalSlides;
+    if (this.tvSlideIndex === 6) {
+      this.tvGalleryPhotoIndex = (this.tvGalleryPhotoIndex + 1);
+    }
+    this.scheduleNextTvSlide();
+    this.render();
+  }
+
+  scheduleNextTvSlide() {
+    if (this.tvTimer) clearTimeout(this.tvTimer);
+    if (!this.isTvMode) return;
+
+    // Auto-advance slides:
+    // Slides 0 (Standings) & 1 (Matches): 30s
+    // Slides 2-5 (House Rosters): 45s safety limit (advances when roster scroll reaches bottom)
+    // Slide 6 (Stadium Moments): 20s
+    let duration = 30000;
+    if (this.tvSlideIndex < 2) {
+      duration = 30000;
+    } else if (this.tvSlideIndex >= 2 && this.tvSlideIndex <= 5) {
+      duration = 45000;
+    } else if (this.tvSlideIndex === 6) {
+      duration = 20000;
+    }
+
+    this.tvTimer = setTimeout(() => {
+      if (this.isTvMode) {
+        this.advanceTvSlide();
+      }
+    }, duration);
+  }
+
+  startTvRosterScroll() {
+    if (this.tvRosterAnimId) {
+      cancelAnimationFrame(this.tvRosterAnimId);
+      this.tvRosterAnimId = null;
+    }
+    if (this.tvRosterTimer) {
+      clearTimeout(this.tvRosterTimer);
+      this.tvRosterTimer = null;
+    }
+
+    const container = document.getElementById('tv-roster-scroll-container');
+    if (!container) return;
+
+    container.scrollTop = 0;
+    let lastTime = null;
+    const speed = 70; // 70 pixels/sec - steady, readable television credits roll
+
+    const step = (currentTime) => {
+      if (!this.isTvMode || this.tvSlideIndex < 2) return;
+      if (!lastTime) lastTime = currentTime;
+      const dt = (currentTime - lastTime) / 1000;
+      lastTime = currentTime;
+
+      container.scrollTop += speed * dt;
+
+      const maxScroll = container.scrollHeight - container.clientHeight;
+      if (container.scrollTop >= maxScroll - 4) {
+        // Roster has finished scrolling through all 60 students!
+        // Pause for 1.8 seconds so students see the bottom of the list, then advance to next slide!
+        this.tvRosterTimer = setTimeout(() => {
+          if (this.isTvMode) {
+            this.advanceTvSlide();
+          }
+        }, 1800);
+        return;
+      }
+
+      this.tvRosterAnimId = requestAnimationFrame(step);
+    };
+
+    // Pause for 1.2s at the top before starting smooth scroll
+    this.tvRosterTimer = setTimeout(() => {
+      lastTime = performance.now();
+      this.tvRosterAnimId = requestAnimationFrame(step);
+    }, 1200);
+  }
+
+  startTvBroadcastMode() {
+    this.isTvMode = true;
+    this.tvSlideIndex = 0;
+    this.scheduleNextTvSlide();
+
+    // 1. Enter Native Fullscreen
+    if (document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    } else if (document.documentElement.webkitRequestFullscreen) {
+      document.documentElement.webkitRequestFullscreen();
+    }
+
+    // 2. Request Screen Wake Lock (Layer 1)
+    this.requestWakeLock();
+
+    // 3. Start Universal Video Keep-Awake Loop for Smart TVs (Layer 2)
+    this.startTvKeepAwakeVideo();
+
+    this.render();
+  }
+
+  stopTvBroadcastMode() {
+    this.isTvMode = false;
+    if (this.tvTimer) clearTimeout(this.tvTimer);
+    if (this.tvRosterAnimId) {
+      cancelAnimationFrame(this.tvRosterAnimId);
+      this.tvRosterAnimId = null;
+    }
+    if (this.tvRosterTimer) {
+      clearTimeout(this.tvRosterTimer);
+      this.tvRosterTimer = null;
+    }
+
+    // Release Screen Wake Lock
+    this.releaseWakeLock();
+
+    // Stop keep-awake video
+    this.stopTvKeepAwakeVideo();
+
+    if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
+    this.render();
+  }
+
+  /* ----------------- SMART TV KEEP-AWAKE ENGINE (ZERO SLEEP / NO TIMEOUT) ----------------- */
+  async requestWakeLock() {
+    try {
+      if ('wakeLock' in navigator) {
+        this.wakeLock = await navigator.wakeLock.request('screen');
+        console.log('[IMPULSE TV] Screen Wake Lock active! Teachmint TV / device will NEVER sleep.');
+        this.wakeLock.addEventListener('release', () => {
+          console.log('[IMPULSE TV] Screen Wake Lock released.');
+          if (this.isTvMode && document.visibilityState === 'visible') {
+            this.requestWakeLock();
+          }
+        });
+      } else {
+        console.warn('[IMPULSE TV] navigator.wakeLock not natively supported, relying on video keep-awake loop.');
+      }
+    } catch (err) {
+      console.warn('[IMPULSE TV] WakeLock request warning:', err);
+    }
+  }
+
+  releaseWakeLock() {
+    if (this.wakeLock) {
+      try {
+        this.wakeLock.release();
+      } catch (e) {}
+      this.wakeLock = null;
+      console.log('[IMPULSE TV] Screen Wake Lock deactivated.');
+    }
+  }
+
+  startTvKeepAwakeVideo() {
+    try {
+      if (!this.tvKeepAwakeVideo) {
+        const vid = document.createElement('video');
+        vid.id = 'tv-keep-awake-video';
+        vid.setAttribute('playsinline', '');
+        vid.setAttribute('webkit-playsinline', '');
+        vid.setAttribute('aria-hidden', 'true');
+        vid.muted = true;
+        vid.loop = true;
+        vid.style.position = 'fixed';
+        vid.style.top = '-9999px';
+        vid.style.left = '-9999px';
+        vid.style.width = '1px';
+        vid.style.height = '1px';
+        vid.style.opacity = '0.001';
+        vid.style.pointerEvents = 'none';
+        // 1x1 black 1-second silent WebM loop (Standard digital signage keep-awake)
+        vid.src = 'data:video/webm;base64,GkXfo0AgQoaBAUL3gQFC8oEEQvOBCEKCQAR3ZWJtQoeBAkKFgQIYUkoAkPrgAQEEQoPBABAAAB0AABgAAB8AAACWAAAB1gAA/gAA/wAA';
+        document.body.appendChild(vid);
+        this.tvKeepAwakeVideo = vid;
+      }
+      const playPromise = this.tvKeepAwakeVideo.play();
+      if (playPromise && playPromise.catch) {
+        playPromise.catch(() => {});
+      }
+      console.log('[IMPULSE TV] Background keep-awake video active.');
+    } catch (e) {
+      console.warn('[IMPULSE TV] Video keep-awake error:', e);
+    }
+  }
+
+  stopTvKeepAwakeVideo() {
+    if (this.tvKeepAwakeVideo) {
+      try {
+        this.tvKeepAwakeVideo.pause();
+        this.tvKeepAwakeVideo.remove();
+      } catch (e) {}
+      this.tvKeepAwakeVideo = null;
+    }
+  }
+
+
+  
+  prevTvSlide() {
+    const list = this.getTvSlideList();
+    const currPos = list.findIndex(s => s.idx === this.tvSlideIndex);
+    const prevPos = (currPos - 1 + list.length) % list.length;
+    this.setTvSlide(list[prevPos].idx);
+  }
+
+  nextTvSlide() {
+    const list = this.getTvSlideList();
+    const currPos = list.findIndex(s => s.idx === this.tvSlideIndex);
+    const nextPos = (currPos + 1) % list.length;
+    this.setTvSlide(list[nextPos].idx);
+  }
+
+  setTvSlide(idx) {
+    if (this.tvRosterAnimId) {
+      cancelAnimationFrame(this.tvRosterAnimId);
+      this.tvRosterAnimId = null;
+    }
+    if (this.tvRosterTimer) {
+      clearTimeout(this.tvRosterTimer);
+      this.tvRosterTimer = null;
+    }
+    this.tvSlideIndex = idx;
+    this.scheduleNextTvSlide();
+    this.render();
+  }
+
+  renderTvBroadcastScreen() {
+    const ann = this.state.flashAnnouncement;
+
+    return `
+      <div class="fixed inset-0 z-50 bg-[#050814] text-white flex flex-col justify-between overflow-hidden select-none">
+        <div class="absolute inset-0 bg-cover bg-center opacity-30 pointer-events-none" style="background-image: url('assets/theme-bg.jpg?v=2');"></div>
+
+        <!-- TV TOP BAR -->
+        <div class="relative z-20 px-6 py-3.5 bg-black/75 border-b border-white/15 backdrop-blur-xl flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <img src="assets/rcp-seal-logo.png?v=34" alt="RCP" class="w-14 h-14 sm:w-16 sm:h-16 object-contain rounded-full shadow-xl bg-white/10 p-1 border border-white/20" />
+            <div>
+              <div class="font-sports font-black text-lg sm:text-xl text-white tracking-wider flex items-center gap-2">
+                <span>RCP IMPULSE ’26</span>
+                <span class="text-xs bg-red-600 text-white font-bold px-2 py-0.5 rounded-full animate-pulse">TV STADIUM BROADCAST</span>
+                
+              </div>
+              <div class="text-xs text-slate-300">Rathinam College of Physiotherapy • Annual Celebration & Sports Meet</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+
+            <button 
+              onclick="app.stopTvBroadcastMode()" 
+              class="px-4 py-2 bg-red-600/80 hover:bg-red-600 active:scale-95 text-white font-sports font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg flex items-center gap-1.5"
+            >
+              <span>✕ Exit</span>
+            </button>
+          </div>
+        </div>
+
+        ${ann && ann.active && ann.text ? `
+          <div class="relative z-20 bg-gradient-to-r from-red-700 via-amber-600 to-red-700 text-white px-6 sm:px-8 py-3.5 sm:py-5 shadow-2xl border-y-2 border-amber-300/80 flex items-center gap-4 sm:gap-6">
+            <span class="px-4 sm:px-5 py-2 rounded-full bg-black/90 border-2 border-amber-300 text-amber-300 font-sports font-black text-sm sm:text-base tracking-widest uppercase shrink-0 shadow-[0_0_16px_rgba(245,158,11,0.5)] flex items-center gap-2.5">
+              <span class="w-3.5 h-3.5 rounded-full bg-red-500 animate-ping shrink-0"></span>
+              <span>🚨 ${ann.sender || "OFFICIAL INSTRUCTION"}</span>
+            </span>
+            <div class="flex-1 overflow-hidden">
+              <marquee class="font-sports font-black text-xl sm:text-2xl md:text-3xl tracking-wider text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] block" scrollamount="8">
+                ${ann.text}
+              </marquee>
+            </div>
+          </div>
+        ` : ''}
+
+        <!-- TV SLIDE CONTENT WRAPPER -->
+        <div class="relative z-10 flex-1 flex items-center justify-center p-6 overflow-hidden">
+          ${this.renderTvSlideContent()}
+        </div>
+
+        <!-- TV BOTTOM BAR CONTROLS -->
+        <div class="relative z-20 px-6 py-3 bg-black/85 border-t border-white/15 backdrop-blur-xl flex items-center justify-between">
+          <div class="text-xs text-slate-400 font-sports font-bold uppercase tracking-widest hidden sm:block">
+            
+          </div>
+
+          <div class="flex items-center gap-1.5 sm:gap-2 mx-auto sm:mx-0 flex-wrap justify-center">
+            <button 
+              onclick="app.prevTvSlide()" 
+              title="Previous Slide"
+              class="px-3 py-1.5 rounded-lg text-xs font-sports font-bold tracking-wider uppercase bg-white/10 hover:bg-white/20 text-slate-300 transition-all active:scale-95 flex items-center gap-1"
+            >
+              <span>◀</span>
+              <span class="hidden sm:inline">Prev</span>
+            </button>
+            ${this.getTvSlideList().map(s => `
+              <button 
+                onclick="app.setTvSlide(${s.idx})" 
+                class="px-3 py-1.5 rounded-lg text-xs font-sports font-bold tracking-wider uppercase transition-all ${this.tvSlideIndex === s.idx ? 'bg-amber-500 text-slate-950 shadow-[0_0_12px_#f59e0b] scale-105' : 'bg-white/10 hover:bg-white/20 text-slate-300'}"
+              >
+                ${s.label}
+              </button>
+            `).join('')}
+            <button 
+              onclick="app.nextTvSlide()" 
+              title="Next Slide"
+              class="px-3 py-1.5 rounded-lg text-xs font-sports font-bold tracking-wider uppercase bg-white/10 hover:bg-white/20 text-slate-300 transition-all active:scale-95 flex items-center gap-1"
+            >
+              <span class="hidden sm:inline">Next</span>
+              <span>▶</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  renderTvSlideContent() {
+    switch (this.tvSlideIndex) {
+      case 0:
+        return this.renderTvSlideStandings();
+      case 1:
+        return this.renderTvSlideMatches();
+      case 2:
+        return this.renderTvSlideHouse('brahmos');
+      case 3:
+        return this.renderTvSlideHouse('prithvi');
+      case 4:
+        return this.renderTvSlideHouse('trishul');
+      case 5:
+        return this.renderTvSlideHouse('agni');
+      case 6:
+        return this.renderTvSlideGallery();
+      default:
+        return this.renderTvSlideStandings();
+    }
+  }
+
+  renderTvSlideStandings() {
+    const sorted = Object.entries(this.state.housesPoints).sort((a, b) => b[1] - a[1]);
+    const tally = this.calculateMedalTally();
+
+    return `
+      <div class="w-full max-w-6xl space-y-6 animate-in fade-in zoom-in-95 duration-500">
+        <div class="text-center">
+          <span class="inline-block px-4 py-1 rounded-full bg-amber-500/20 text-amber-300 font-sports font-extrabold text-xs uppercase tracking-widest border border-amber-500/40 mb-2">
+            OFFICIAL LIVE CHAMPIONSHIP
+          </span>
+          <h2 class="font-sports font-black text-3xl sm:text-4xl text-white tracking-wider">
+            HOUSE STANDINGS & MEDAL TALLY
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          ${sorted.map(([id, pts], index) => {
+            const team = this.teams[id];
+            const rankStyles = index === 0 ? 'border-amber-400 bg-amber-950/30 shadow-[0_0_25px_rgba(245,158,11,0.3)]' : 'border-white/15 bg-black/60';
+            const med = tally.find(item => item[0] === id)?.[1] || { gold: 0, silver: 0, bronze: 0 };
+
+            return `
+              <div class="glass-card rounded-2xl p-5 border ${rankStyles} text-center space-y-3 transform transition-all">
+                <div class="w-28 h-28 sm:w-36 sm:h-36 md:w-40 md:h-40 mx-auto relative pt-1">
+                  <img src="assets/team-logo-${id}.png?v=4" alt="${team.name}" class="w-full h-full object-contain filter drop-shadow-[0_8px_24px_rgba(0,0,0,0.85)]" />
+                </div>
+
+                <div>
+                  <div class="font-sports font-black text-xl text-white tracking-wider">${team.name}</div>
+                  <div class="text-xs text-amber-400 font-medium">${team.missile} Missile</div>
+                </div>
+
+                <div class="py-2 px-3 rounded-xl bg-black/60 border border-white/10">
+                  <div class="font-sports font-black text-3xl text-amber-400 leading-none">${pts}</div>
+                  <div class="text-[9px] text-slate-300 font-sports uppercase tracking-wider mt-1">TOTAL POINTS</div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-1 pt-1 text-center font-sports text-xs border-t border-white/10">
+                  <div><span class="block text-amber-300 font-bold">🥇 ${med.gold}</span><span class="text-[9px] text-slate-400">Gold</span></div>
+                  <div><span class="block text-slate-300 font-bold">🥈 ${med.silver}</span><span class="text-[9px] text-slate-400">Silv</span></div>
+                  <div><span class="block text-amber-600 font-bold">🥉 ${med.bronze}</span><span class="text-[9px] text-slate-400">Bron</span></div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  renderTvSlideMatches() {
+    const declaredLive = this.schedule.filter(m => 
+      m.status === 'Live' && 
+      m.liveScore && 
+      m.liveScore.teamA && 
+      m.liveScore.teamA !== 'tbd' && 
+      m.liveScore.teamB && 
+      m.liveScore.teamB !== 'tbd'
+    );
+
+    return `
+      <div class="w-full max-w-5xl space-y-6 animate-in fade-in zoom-in-95 duration-500">
+        <div class="text-center">
+          <span class="inline-block px-4 py-1 rounded-full bg-red-600/20 text-red-400 font-sports font-extrabold text-xs uppercase tracking-widest border border-red-500/40 mb-2">
+            STADIUM MATCH SCHEDULE
+          </span>
+          <h2 class="font-sports font-black text-3xl sm:text-4xl text-white tracking-wider">
+            LIVE & UPCOMING MATCHES
+          </h2>
+        </div>
+
+        ${declaredLive.length > 0 ? `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${declaredLive.map(m => `
+              <div class="glass-card rounded-2xl p-5 border border-red-500 bg-red-950/20 shadow-[0_0_20px_rgba(239,68,68,0.3)] space-y-3">
+                <div class="flex items-center justify-between pb-2 border-b border-white/10">
+                  <span class="text-xs text-amber-400 font-sports font-bold uppercase">DAY ${m.day} • ${m.date} (${m.time})</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-sports font-black uppercase bg-red-600 text-white animate-pulse">
+                    🔴 LIVE NOW
+                  </span>
+                </div>
+
+                <div class="font-sports font-black text-lg text-white">${m.name}</div>
+
+                <div class="grid grid-cols-5 items-center text-center py-2">
+                  <div class="col-span-2 space-y-1">
+                    <img src="assets/team-logo-${m.liveScore.teamA}.png?v=4" alt="${this.teams[m.liveScore.teamA]?.name || ''}" class="w-20 h-20 sm:w-24 sm:h-24 mx-auto object-contain filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]" />
+                    <div class="font-sports font-bold text-sm text-white">${this.teams[m.liveScore.teamA]?.name || ''}</div>
+                  </div>
+                  <div class="col-span-1">
+                    <div class="font-sports font-black text-2xl text-amber-400">${m.liveScore.scoreA || 0} - ${m.liveScore.scoreB || 0}</div>
+                  </div>
+                  <div class="col-span-2 space-y-1">
+                    <img src="assets/team-logo-${m.liveScore.teamB}.png?v=4" alt="${this.teams[m.liveScore.teamB]?.name || ''}" class="w-20 h-20 sm:w-24 sm:h-24 mx-auto object-contain filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]" />
+                    <div class="font-sports font-bold text-sm text-white">${this.teams[m.liveScore.teamB]?.name || ''}</div>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        ` : `
+          <div class="glass-card rounded-3xl p-8 sm:p-12 border border-amber-500/40 text-center max-w-2xl mx-auto space-y-5 bg-black/75 shadow-[0_0_40px_rgba(245,158,11,0.25)]">
+            <div class="w-48 sm:w-60 md:w-72 mx-auto">
+              <img 
+                src="assets/impulse-26-logo.png" 
+                alt="RCP IMPULSE '26" 
+                class="w-full h-auto object-contain mx-auto filter drop-shadow-[0_0_32px_rgba(245,158,11,0.7)]" 
+              />
+            </div>
+            <div class="space-y-2">
+              <div class="font-sports font-black text-2xl sm:text-3xl text-amber-400 tracking-wider">
+                FEATURED MATCH WILL BE ANNOUNCED BY THE ADMIN
+              </div>
+              <p class="text-sm text-slate-300 font-sports max-w-lg mx-auto leading-relaxed">
+                Competing Houses & Fixture Draw are Declared On-Spot by Physical Education Director.
+                Live stadium action & instant scores will broadcast here as soon as the match commences.
+              </p>
+            </div>
+            <div class="pt-2 flex items-center justify-center gap-2">
+              <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs font-sports font-bold">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                Awaiting On-Spot Fixture Call
+              </span>
+            </div>
+          </div>
+        `}
+      </div>
+    `;
+  }
+
+  renderTvSlideHouse(houseId) {
+    const t = this.teams[houseId];
+    if (!t) return '';
+    const points = this.state.housesPoints[houseId] || 0;
+    const allMembers = t.members || [];
+    const tally = this.calculateMedalTally();
+    const med = tally.find(item => item[0] === houseId)?.[1] || { gold: 0, silver: 0, bronze: 0 };
+
+    return `
+      <div class="w-full max-w-6xl h-full flex flex-col justify-center animate-in fade-in zoom-in-95 duration-500">
+        
+        <!-- TV HOUSE SPOTLIGHT 2-COLUMN STADIUM LAYOUT -->
+        <div class="grid grid-cols-12 gap-5 sm:gap-6 items-center">
+          
+          <!-- LEFT COLUMN: HOUSE EMBLEM & STATS (NO CAPTAIN PHOTOS, ONLY OFFICIAL TEAM LOGO) -->
+          <div class="col-span-12 md:col-span-5 glass-card rounded-3xl p-6 border border-${t.color}-500/40 bg-gradient-to-br from-slate-900/95 via-black/85 to-${t.color}-950/40 shadow-2xl text-center space-y-3.5">
+            
+            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-${t.color}-500/20 text-${t.color}-300 border border-${t.color}-500/40 font-sports font-black text-xs uppercase tracking-widest shadow">
+              <span>HOUSE SPOTLIGHT</span>
+            </div>
+
+            <!-- OFFICIAL 3D METALLIC TEAM EMBLEM -->
+            <div class="w-44 h-44 sm:w-56 sm:h-56 md:w-64 md:h-64 mx-auto relative group">
+              <div class="absolute inset-0 rounded-full filter blur-2xl opacity-40 bg-${t.color}-500 pointer-events-none"></div>
+              <img 
+                src="assets/team-logo-${houseId}.png?v=4" 
+                alt="${t.name} Logo" 
+                class="w-full h-full object-contain relative z-10 filter drop-shadow-[0_10px_32px_rgba(0,0,0,0.9)]" 
+              />
+            </div>
+
+            <div>
+              <h2 class="font-sports font-black text-3xl sm:text-4xl text-white tracking-wider uppercase">
+                ${t.name}
+              </h2>
+              <div class="text-sm font-sports font-bold text-amber-400 mt-0.5">
+                ${t.missile} Missile
+              </div>
+              <div class="text-xs font-sports italic text-slate-300 mt-1">
+                "${t.tagline}"
+              </div>
+            </div>
+
+            <!-- TOTAL POINTS & MEDALS -->
+            <div class="p-3 rounded-2xl bg-black/70 border border-white/10 space-y-2">
+              <div class="flex items-center justify-between px-2">
+                <span class="text-xs font-sports font-bold uppercase tracking-wider text-slate-400">Total Points</span>
+                <span class="font-sports font-black text-3xl text-amber-400">${points}</span>
+              </div>
+              
+              <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-center font-sports text-xs">
+                <div class="bg-amber-500/10 py-1 rounded-lg border border-amber-500/20">
+                  <span class="block text-amber-300 font-bold text-sm">🥇 ${med.gold}</span>
+                  <span class="text-[9px] text-slate-400 uppercase">Gold</span>
+                </div>
+                <div class="bg-slate-300/10 py-1 rounded-lg border border-slate-300/20">
+                  <span class="block text-slate-200 font-bold text-sm">🥈 ${med.silver}</span>
+                  <span class="text-[9px] text-slate-400 uppercase">Silver</span>
+                </div>
+                <div class="bg-amber-700/10 py-1 rounded-lg border border-amber-700/20">
+                  <span class="block text-amber-600 font-bold text-sm">🥉 ${med.bronze}</span>
+                  <span class="text-[9px] text-slate-400 uppercase">Bronze</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- LEADERSHIP TEXT ONLY (NO PHOTOS) -->
+            <div class="text-[11px] font-sports text-slate-300 bg-white/5 py-1.5 px-3 rounded-xl border border-white/10">
+              <span class="text-amber-400 font-bold">Captain:</span> ${t.captain?.name || 'Declared'} &bull; 
+              <span class="text-amber-400 font-bold">Vice-Captain:</span> ${t.viceCaptain?.name || 'Declared'}
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: OFFICIAL 60-STUDENT SQUAD ROSTER RUNNING LIST -->
+          <div class="col-span-12 md:col-span-7 glass-card rounded-3xl p-5 border border-white/15 bg-black/80 shadow-2xl space-y-2.5 flex flex-col justify-between">
+            
+            <div class="flex items-center justify-between pb-2 border-b border-white/15">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+                <h3 class="font-sports font-black text-sm sm:text-base text-white tracking-wider uppercase">
+                  Official Squad Roster (${allMembers.length} Students)
+                </h3>
+              </div>
+            </div>
+
+            <!-- Table Header -->
+            <div class="grid grid-cols-12 text-xs font-sports font-extrabold tracking-wider text-slate-400 uppercase pb-1 border-b border-white/10 px-3">
+              <span class="col-span-2">S.No</span>
+              <span class="col-span-7">Student Name</span>
+              <span class="col-span-3 text-right">Academic Year</span>
+            </div>
+
+            <!-- Running Names List with JavaScript Auto-Scroll -->
+            <div id="tv-roster-scroll-box" class="h-[380px] sm:h-[420px] md:h-[460px] lg:h-[500px] max-h-[58vh] overflow-y-hidden relative select-none pr-1">
+              <div class="space-y-1.5 pb-20">
+                ${allMembers.map((m, i) => `
+                  <div class="grid grid-cols-12 items-center py-2 px-3 rounded-xl transition-colors ${i % 2 === 0 ? 'bg-white/5' : 'bg-transparent'} border border-white/5 font-sports text-xs sm:text-sm">
+                    <span class="col-span-2 font-mono font-bold text-amber-400">#${m.sno || (i + 1)}</span>
+                    <span class="col-span-7 font-black text-white tracking-wide truncate">${m.name}</span>
+                    <span class="col-span-3 text-right font-medium text-slate-300 text-xs">${m.year || ''}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400 font-sports">
+              <span>Cycling through all 60 registered house athletes</span>
+              <span class="text-amber-400">Rathinam College of Physiotherapy</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    `;
+  }
+
+  renderCurrentView() {
+    switch (this.currentView) {
+      case 'team':
+        return this.renderTeamPageView();
+      case 'sports':
+        return this.renderSportsAndDashboardView();
+      case 'culturals':
+        return this.renderCulturalEventsView();
+      case 'scientific':
+        return this.renderScientificEventsView();
+      case 'gallery':
+        return this.renderGalleryView();
+      case 'admin':
+        return this.renderAdminView();
+      case 'home':
+      default:
+        return this.renderHomeView();
+    }
+  }
+
+  /* ----------------- 2. HOME VIEW ----------------- */
+  renderHomeView() {
+    return `
+      <div class="space-y-4 animate-in fade-in duration-300">
+        
+        <!-- 1. TOP OF PAGE: OFFICIAL COLLEGE BANNER LOGO -->
+        <div class="rounded-xl overflow-hidden shadow-lg border border-white/20 bg-white">
+          <img 
+            src="assets/rathinam-header-banner.jpg?v=35" 
+            alt="Rathinam College of Physiotherapy" 
+            class="w-full h-auto object-contain block mx-auto"
+          />
+        </div>
+
+        <!-- 2. PROUDLY ANNOUNCES (BELOW COLLEGE LOGO, BEFORE IMPULSE 26) -->
+        <div class="text-center pt-2">
+          <span class="inline-block bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-sports font-extrabold text-xs tracking-widest px-5 py-1.5 rounded-sm uppercase shadow-md transform -skew-x-6">
+            PROUDLY ANNOUNCES
+          </span>
+        </div>
+
+        <!-- 3. HERO SECTION: GLOSSY CHROME & GOLD IMPULSE '26 (TRANSPARENT, NO GREY BOX) -->
+        <div class="relative pt-1 text-center">
+          <div class="relative max-w-[380px] sm:max-w-md md:max-w-lg lg:max-w-xl mx-auto light-sweep-effect">
+            <div class="absolute top-[4%] right-[7%] text-amber-300 star-spark-point pointer-events-none z-10">
+              ${ICONS.sparkle}
+            </div>
+            <img 
+              src="assets/impulse-26-logo.png" 
+              alt="RCP IMPULSE '26" 
+              class="w-full h-auto object-contain mx-auto filter drop-shadow-[0_0_35px_rgba(245,158,11,0.65)]"
+            />
+          </div>
+
+          <!-- Tagline -->
+          <div class="mt-3 font-sports font-bold italic text-lg sm:text-xl md:text-2xl text-slate-200 tracking-wide">
+            Ignite the Spirit. Launch the Legacy.
+          </div>
+
+          <!-- Pill Strip: Sports | Culturals | Scientific Meet -->
+          <div class="mt-3.5 flex items-center justify-center gap-1.5 sm:gap-2 flex-wrap">
+            <button 
+              onclick="app.navigateTo('/sports')" 
+              class="flex items-center gap-2 bg-blue-950/80 hover:bg-blue-900 border border-blue-500/40 text-blue-300 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs sm:text-sm font-sports font-bold shadow-md transition-all active:scale-95"
+            >
+              <span class="text-amber-400 text-sm sm:text-base">${ICONS.trophy}</span>
+              <span>SPORTS</span>
+            </button>
+            <button 
+              onclick="app.navigateTo('/culturals')" 
+              class="flex items-center gap-2 bg-purple-950/80 hover:bg-purple-900 border border-purple-500/40 text-purple-300 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs sm:text-sm font-sports font-bold shadow-md transition-all active:scale-95"
+            >
+              <span class="text-sm sm:text-base">🎭</span>
+              <span>CULTURALS</span>
+            </button>
+            <button 
+              onclick="app.navigateTo('/scientific')" 
+              class="flex items-center gap-2 bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-500/40 text-emerald-300 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs sm:text-sm font-sports font-bold shadow-md transition-all active:scale-95"
+            >
+              <span class="text-sm sm:text-base">🤝</span>
+              <span>SCIENTIFIC MEET</span>
+            </button>
+          </div>
+
+          <!-- Subtitle line -->
+          <p class="mt-3 text-xs sm:text-sm text-slate-300 italic font-medium px-4">
+            Our annual celebration, Physiofest, now takes off with a new name!
+          </p>
+
+          <!-- Yellow Banner with Folded Ends -->
+          <div class="mt-3.5 yellow-ribbon-banner py-2.5 px-4 rounded-md font-sports font-extrabold text-xs sm:text-sm tracking-wider uppercase text-center text-slate-950 shadow-lg">
+            NOW 4 HOUSES. 4 MISSILES. 1 CHAMPION.
+          </div>
+        </div>
+
+        <!-- QUICK LEADERBOARD STRIP -->
+        <div class="glass-card rounded-2xl p-4 sm:p-5 border border-white/15 shadow-2xl relative overflow-hidden">
+          <div class="flex items-center justify-between mb-3 px-1">
+            <div class="flex items-center gap-2.5">
+              <span class="text-amber-400 text-base sm:text-lg">${ICONS.trophy}</span>
+              <h3 class="font-sports font-black text-sm sm:text-base uppercase tracking-wider text-slate-100">Live House Standings</h3>
+            </div>
+            <button 
+              onclick="app.navigateTo('/sports')" 
+              class="text-xs text-amber-400 hover:text-amber-300 font-sports font-bold tracking-wider bg-amber-500/10 hover:bg-amber-500/20 px-3 py-1 rounded-lg border border-amber-400/30 flex items-center gap-1.5 transition-all active:scale-95 shadow-sm"
+            >
+              <span>Full Board</span>
+              <span>→</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2 sm:gap-3.5 text-center">
+            ${this.renderMiniHouseBadges()}
+          </div>
+        </div>
+
+        <!-- OLYMPIC-STYLE MEDAL TALLY (FEATURE #4) -->
+        ${this.renderOlympicMedalTally()}
+
+        <!-- THE FOUR TEAMS CARDS -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between px-1">
+            <h2 class="font-sports font-bold text-sm tracking-wider uppercase text-slate-300 flex items-center gap-1.5">
+              <span>THE FOUR HOUSES</span>
+            </h2>
+            <span class="text-[10px] text-slate-400">Tap house to view full squad</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            ${this.renderTeamCard('brahmos')}
+            ${this.renderTeamCard('prithvi')}
+            ${this.renderTeamCard('trishul')}
+            ${this.renderTeamCard('agni')}
+          </div>
+        </div>
+
+        <!-- EVENTS AGENDA SECTION (3 Cards) -->
+        <div class="space-y-2.5 pt-2">
+          <h2 class="font-sports font-bold text-sm tracking-wider uppercase text-slate-300 px-1">
+            EVENTS AGENDA
+          </h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3.5">
+            <div 
+              onclick="app.navigateTo('/sports')" 
+              class="glass-card glass-card-hover rounded-2xl p-4 text-center cursor-pointer border border-blue-500/30 hover:border-blue-400/60 bg-gradient-to-b from-blue-950/40 to-slate-900/80 flex flex-col justify-between transition-all"
+            >
+              <div>
+                <div class="w-12 h-12 sm:w-14 sm:h-14 mx-auto rounded-full bg-blue-500/20 border border-blue-400/40 flex items-center justify-center text-blue-400 mb-2.5 text-xl sm:text-2xl shadow-inner">
+                  ${ICONS.trophy}
+                </div>
+                <div class="font-sports font-black text-sm sm:text-base text-slate-100 uppercase tracking-wide">Sports Meet</div>
+                <div class="text-xs text-amber-400 font-bold mt-1">30 Nov - 04 Dec</div>
+              </div>
+              <div class="mt-3 text-[10px] font-sports font-bold uppercase tracking-wider bg-blue-500/25 text-blue-300 py-1 px-2 rounded-lg border border-blue-500/40">Schedule & Live Action</div>
+            </div>
+
+            <div 
+              onclick="app.navigateTo('/culturals')" 
+              class="glass-card glass-card-hover rounded-2xl p-4 text-center cursor-pointer border border-purple-500/30 hover:border-purple-400/60 bg-gradient-to-b from-purple-950/40 to-slate-900/80 flex flex-col justify-between transition-all"
+            >
+              <div>
+                <div class="w-12 h-12 sm:w-14 sm:h-14 mx-auto rounded-full bg-purple-500/20 border border-purple-400/40 flex items-center justify-center text-purple-400 mb-2.5 text-xl sm:text-2xl shadow-inner">
+                  🎭
+                </div>
+                <div class="font-sports font-black text-sm sm:text-base text-slate-100 uppercase tracking-wide">Culturals</div>
+                <div class="text-xs text-purple-300 font-bold mt-1">Annual Gala</div>
+              </div>
+              <div class="mt-3 text-[10px] font-sports font-bold uppercase tracking-wider bg-purple-500/25 text-purple-300 py-1 px-2 rounded-lg border border-purple-500/40">Announcing Soon</div>
+            </div>
+
+            <div 
+              onclick="app.navigateTo('/scientific')" 
+              class="glass-card glass-card-hover rounded-2xl p-4 text-center cursor-pointer border border-emerald-500/30 hover:border-emerald-400/60 bg-gradient-to-b from-emerald-950/40 to-slate-900/80 flex flex-col justify-between transition-all"
+            >
+              <div>
+                <div class="w-12 h-12 sm:w-14 sm:h-14 mx-auto rounded-full bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400 mb-2.5 text-xl sm:text-2xl shadow-inner">
+                  🤝
+                </div>
+                <div class="font-sports font-black text-sm sm:text-base text-slate-100 uppercase tracking-wide">Scientific</div>
+                <div class="text-xs text-emerald-300 font-bold mt-1">Symposium</div>
+              </div>
+              <div class="mt-3 text-[10px] font-sports font-bold uppercase tracking-wider bg-emerald-500/25 text-emerald-300 py-1 px-2 rounded-lg border border-emerald-500/40">Announcing Soon</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROMINENT COUNTDOWN BANNER -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6 border border-amber-500/40 shadow-2xl relative overflow-hidden bg-gradient-to-br from-slate-900/90 via-[#070e28]/95 to-slate-950/90">
+          <div class="absolute -right-16 -top-16 w-44 h-44 rounded-full bg-amber-500/15 filter blur-3xl pointer-events-none"></div>
+          <div class="absolute -left-16 -bottom-16 w-44 h-44 rounded-full bg-blue-600/15 filter blur-3xl pointer-events-none"></div>
+
+          <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left relative z-10">
+            <div>
+              <div class="inline-flex items-center gap-2 bg-amber-500/20 border border-amber-400/40 px-3 py-1 rounded-full text-amber-300 text-xs sm:text-sm font-sports font-extrabold tracking-wider uppercase mb-1.5">
+                ${ICONS.calendar}
+                <span>SPORTS MEET: 30 NOV - 04 DEC 2026</span>
+              </div>
+              <div class="text-sm sm:text-base text-white font-sports font-black tracking-wide uppercase">
+                GEAR UP. THE COUNTDOWN BEGINS!
+              </div>
+              <div class="text-[11px] text-slate-400 mt-0.5">
+                Official sports meet commences at 9:30 AM IST
+              </div>
+            </div>
+            
+            <div id="live-countdown-display" class="w-full md:w-auto"></div>
+          </div>
+        </div>
+
+      </div>
+    `;
+  }
+
+  renderMiniHouseBadges() {
+    const sorted = Object.entries(this.state.housesPoints).sort((a, b) => b[1] - a[1]);
+
+    const teamBorderStyles = {
+      brahmos: 'border-blue-500/40 hover:border-blue-400 bg-blue-950/30',
+      prithvi: 'border-emerald-500/40 hover:border-emerald-400 bg-emerald-950/30',
+      trishul: 'border-purple-500/40 hover:border-purple-400 bg-purple-950/30',
+      agni: 'border-red-500/40 hover:border-red-400 bg-red-950/30'
+    };
+
+    return sorted.map(([id, pts], index) => {
+      const team = this.teams[id];
+      const isFirst = index === 0 && pts > 0;
+      const borderClass = teamBorderStyles[id] || 'border-white/10 bg-black/50';
+
+      return `
+        <div 
+          onclick="app.navigateTo('/team/${id}')"
+          class="p-2.5 sm:p-4 rounded-2xl ${borderClass} border cursor-pointer hover:bg-black/70 hover:scale-102 active:scale-95 transition-all flex flex-col items-center justify-center relative overflow-hidden group shadow-lg ${isFirst ? 'ring-2 ring-amber-400 shadow-[0_0_20px_rgba(251,191,36,0.35)]' : ''}"
+        >
+          <!-- Ambient Glow -->
+          <div class="absolute inset-0 rounded-full filter blur-xl opacity-20 bg-${team.color}-500 pointer-events-none"></div>
+
+          <div class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 relative flex items-center justify-center mb-2 transition-transform duration-300 group-hover:scale-110">
+            <img 
+              src="assets/team-logo-${id}.png?v=4" 
+              alt="${team.name}" 
+              class="w-full h-full object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.6)]" 
+            />
+          </div>
+
+          <div class="text-xs sm:text-sm font-sports font-black text-white tracking-wide truncate max-w-full uppercase">
+            ${team.name}
+          </div>
+          
+          <div class="mt-1 font-sports font-black text-lg sm:text-2xl md:text-3xl ${isFirst ? 'text-amber-400' : 'text-slate-100'} leading-none">
+            ${pts}
+          </div>
+          
+          <div class="text-[9px] sm:text-[10px] text-slate-300 font-bold uppercase tracking-wider mt-1">
+            PTS
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  renderTeamCard(teamId) {
+    const t = this.teams[teamId];
+    if (!t) return '';
+    const points = this.state.housesPoints[teamId] || 0;
+    const cardClass = `house-card-${teamId}`;
+
+    return `
+      <div 
+        onclick="app.navigateTo('/team/${teamId}')" 
+        class="${cardClass} glass-card-hover rounded-2xl p-3.5 cursor-pointer relative overflow-hidden transition-all duration-300 shadow-xl"
+      >
+        <div class="flex items-center justify-between gap-3">
+          <!-- House 3D Crest Logo -->
+          <div class="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 flex-shrink-0 flex items-center justify-center relative">
+            <div class="absolute inset-0 rounded-full filter blur-md opacity-40 bg-${t.color}-500 pointer-events-none"></div>
+            <img 
+              src="assets/team-logo-${teamId}.png?v=4" 
+              alt="${t.name} Crest" 
+              class="w-full h-full object-contain relative z-10 transform hover:scale-105 transition-transform duration-300 drop-shadow-[0_6px_18px_rgba(0,0,0,0.8)]" 
+            />
+          </div>
+
+          <!-- Team Details & Live Points -->
+          <div class="flex-1 text-right pl-2">
+            <div class="font-sports font-extrabold text-xl sm:text-2xl text-white tracking-wider">
+              ${t.name}
+            </div>
+            <div class="text-[11px] text-amber-400 font-semibold uppercase">
+              ${t.missile} Missile
+            </div>
+            
+            <div class="mt-2 inline-block bg-black/60 border border-white/20 px-3 py-1 rounded-xl text-right">
+              <span class="font-sports font-black text-lg text-amber-400">${points}</span>
+              <span class="text-[9px] text-slate-300 font-sports uppercase ml-1">PTS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tagline -->
+        <div class="mt-2.5 pt-2 border-t border-white/10 flex items-center justify-between text-xs">
+          <div class="text-slate-200 font-medium italic truncate max-w-[240px]">
+            "${t.tagline}"
+          </div>
+          <span class="text-white/70 font-bold">→</span>
+        </div>
+      </div>
+    `;
+  }
+
+  /* ----------------- 3. TEAM PAGE VIEW ----------------- */
+  renderTeamPageView() {
+    const t = this.teams[this.selectedTeamId];
+    if (!t) return this.renderHomeView();
+
+    const points = this.state.housesPoints[this.selectedTeamId] || 0;
+    const allMembers = t.members || [];
+
+    return `
+      <div class="space-y-4 animate-in fade-in duration-300">
+        
+        <div class="flex items-center justify-between">
+          <button 
+            onclick="app.navigateTo('/')" 
+            class="flex items-center gap-1.5 bg-white/10 hover:bg-white/15 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-200 transition-colors"
+          >
+            ${ICONS.arrowLeft}
+            <span>Back to Home</span>
+          </button>
+          
+          <div class="bg-black/60 border border-white/20 px-3 py-1 rounded-lg text-xs font-sports font-bold text-amber-400">
+            ${points} POINTS
+          </div>
+        </div>
+
+        <!-- TEAM CREST & TITLE HEADER -->
+        <div class="glass-card rounded-2xl p-4 flex items-center justify-between gap-3 border border-white/15">
+          <div class="flex items-center gap-3">
+            <div class="w-20 h-20 sm:w-28 sm:h-28 md:w-32 md:h-32 flex-shrink-0 relative">
+              <div class="absolute inset-0 rounded-full filter blur-md opacity-50 bg-${t.color}-500 pointer-events-none"></div>
+              <img 
+                src="assets/team-logo-${this.selectedTeamId}.png?v=4" 
+                alt="${t.name} Crest" 
+                class="w-full h-full object-contain relative z-10 drop-shadow-[0_6px_18px_rgba(0,0,0,0.8)]" 
+              />
+            </div>
+            <div>
+              <div class="font-sports font-extrabold text-2xl text-white tracking-wider leading-none">
+                ${t.name}
+              </div>
+              <div class="text-xs text-amber-400 font-semibold mt-1">
+                ${t.missile} Missile
+              </div>
+              <div class="text-[11px] text-slate-300 italic mt-0.5 max-w-[240px]">
+                "${t.tagline}"
+              </div>
+            </div>
+          </div>
+          <div class="bg-black/70 border border-white/20 px-3 py-2 rounded-xl text-center flex-shrink-0">
+            <div class="font-sports font-black text-xl text-amber-400">${points}</div>
+            <div class="text-[8px] text-slate-300 font-sports uppercase">POINTS</div>
+          </div>
+        </div>
+
+        <!-- OFFICIAL TEAM BANNER SLIDE -->
+        <div class="rounded-2xl overflow-hidden border border-white/20 shadow-2xl bg-black">
+          <img 
+            src="${(t.banner || 'assets/' + this.selectedTeamId + '-banner.jpg')}?v=4" 
+            alt="${t.name} Team" 
+            class="w-full h-auto object-contain block mx-auto"
+          />
+        </div>
+
+        <!-- TEAM MEMBERS FRAMED LIST BOX (READ-ONLY OFFICIAL ROSTER) -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="font-sports font-bold text-xs uppercase tracking-wider text-slate-300">
+              Official Squad Roster (${allMembers.length} Students)
+            </h3>
+            <span class="text-[10px] text-slate-400">Marquee Auto-Scroll</span>
+          </div>
+
+          <div class="glass-card rounded-2xl p-4 border border-white/15 relative overflow-hidden bg-slate-950/60 shadow-inner">
+            <div class="grid grid-cols-12 text-[10px] font-sports font-bold tracking-wider text-slate-400 uppercase pb-2 mb-2 border-b border-white/10 px-2">
+              <span class="col-span-2">S.No</span>
+              <span class="col-span-7">Student Name</span>
+              <span class="col-span-3 text-right">Year</span>
+            </div>
+
+            <div 
+              class="marquee-container h-80 overflow-hidden" 
+              ontouchstart="this.classList.add('is-paused')"
+              ontouchend="this.classList.remove('is-paused')"
+            >
+              <div class="marquee-content space-y-1.5">
+                ${this.renderMemberList(allMembers)}
+                ${this.renderMemberList(allMembers)}
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    `;
+  }
+
+  renderMemberList(members) {
+    if (!members || members.length === 0) {
+      return `<div class="p-4 text-center text-xs text-slate-400">Roster loading...</div>`;
+    }
+
+    return members.map(m => {
+      const isCaptain = m.name.includes('(C)');
+      const isVC = m.name.includes('(VC)');
+
+      let badge = '';
+      if (isCaptain) {
+        badge = `<span class="bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[9px] px-1 py-0.2 rounded font-bold ml-1.5">C</span>`;
+      } else if (isVC) {
+        badge = `<span class="bg-sky-500/20 text-sky-300 border border-sky-500/30 text-[9px] px-1 py-0.2 rounded font-bold ml-1.5">VC</span>`;
+      }
+
+      return `
+        <div class="grid grid-cols-12 text-xs items-center px-2 py-1.5 rounded-lg hover:bg-white/5 transition-colors">
+          <span class="col-span-2 text-slate-400 font-mono text-[11px]">${m.sno}</span>
+          <span class="col-span-7 font-medium text-slate-200 truncate flex items-center">
+            <span>${m.name.replace('(C)', '').replace('(VC)', '').trim()}</span>
+            ${badge}
+          </span>
+          <span class="col-span-3 text-right text-[10px] text-slate-400 font-sports uppercase">${m.year}</span>
+        </div>
+      `;
+    }).join('');
+  }
+
+  /* ----------------- 4. LIVE SPORTS DASHBOARD & SCHEDULE ----------------- */
+  renderSportsAndDashboardView() {
+    const activeMatch = this.schedule.find(m => m.status === 'Live');
+
+    return `
+      <div class="space-y-5 animate-in fade-in duration-300">
+        
+        <div class="flex items-center justify-between">
+          <button 
+            onclick="app.navigateTo('/')" 
+            class="flex items-center gap-1.5 bg-white/10 hover:bg-white/15 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-200 transition-colors"
+          >
+            ${ICONS.arrowLeft}
+            <span>Back</span>
+          </button>
+          
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-500 pulse-live-indicator"></span>
+            <span class="font-sports font-bold text-xs tracking-wider uppercase text-red-400">LIVE DASHBOARD</span>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 sm:p-5 border border-amber-500/30 shadow-2xl relative overflow-hidden">
+          <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
+            <div>
+              <div class="text-[10px] font-sports font-bold uppercase tracking-widest text-amber-400">
+                Official Points Table
+              </div>
+              <h2 class="font-sports font-black text-lg sm:text-xl text-white tracking-wide">
+                HOUSE CHAMPIONSHIP LEADERBOARD
+              </h2>
+            </div>
+            <div class="text-right">
+              <span class="text-[10px] bg-white/10 text-slate-300 px-2 py-0.5 rounded font-mono">
+                Starts at 0 pts
+              </span>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            ${this.renderLeaderboardBars()}
+          </div>
+        </div>
+
+        <!-- OLYMPIC MEDAL TALLY (FEATURE #4) -->
+        ${this.renderOlympicMedalTally()}
+
+        ${this.renderLiveMatchStrip(activeMatch)}
+
+        <div class="space-y-3">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="font-sports font-bold text-sm tracking-wider uppercase text-slate-200 flex items-center gap-1.5">
+              ${ICONS.calendar}
+              <span>SPORTS MEET SCHEDULE</span>
+            </h3>
+            <span class="text-[10px] text-slate-400">30 Nov - 04 Dec 2026</span>
+          </div>
+
+          <!-- QUICK FILTER: TODAY'S GAMES (FEATURE #6) + 5 DAYS -->
+          <div class="space-y-2">
+            <button 
+              onclick="app.selectDay(-1)" 
+              class="w-full py-2.5 px-3.5 rounded-xl transition-all flex items-center justify-between border ${
+                this.selectedDayIndex === -1 
+                  ? 'bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-sports font-black shadow-[0_0_16px_rgba(245,158,11,0.45)] border-amber-300' 
+                  : 'bg-white/5 hover:bg-white/10 text-amber-300 border-amber-400/30'
+              }"
+            >
+              <div class="flex items-center gap-2">
+                <span class="text-sm">🌟</span>
+                <span class="font-sports font-extrabold text-xs uppercase tracking-wider">Today's Games & Live Action</span>
+              </div>
+              <span class="text-[10px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-full ${this.selectedDayIndex === -1 ? 'bg-black/20 text-slate-950' : 'bg-amber-400/20 text-amber-300'}">
+                ${this.selectedDayIndex === -1 ? 'Active Filter' : 'Quick View'}
+              </span>
+            </button>
+
+            <div class="grid grid-cols-5 gap-1.5 p-1 bg-black/40 rounded-xl border border-white/10">
+              ${[1, 2, 3, 4, 5].map((dayNum, idx) => {
+                const isSelected = this.selectedDayIndex === idx;
+                const dateLabels = ['30 Nov', '01 Dec', '02 Dec', '03 Dec', '04 Dec'];
+                return `
+                  <button 
+                    onclick="app.selectDay(${idx})" 
+                    class="py-2 px-1 text-center rounded-lg transition-all ${
+                      isSelected 
+                        ? 'bg-amber-500 text-slate-950 font-sports font-extrabold shadow-md' 
+                        : 'hover:bg-white/5 text-slate-300 font-sports'
+                    }"
+                  >
+                    <div class="text-xs leading-none">DAY ${dayNum}</div>
+                    <div class="text-[9px] opacity-80 mt-1">${dateLabels[idx]}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            ${this.renderScheduleForSelectedDay()}
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="font-sports font-bold text-sm tracking-wider uppercase text-slate-200 flex items-center gap-1.5">
+              ${ICONS.trophy}
+              <span>COMPLETED MATCH RESULTS</span>
+            </h3>
+          </div>
+
+          <div class="space-y-2">
+            ${this.renderCompletedResultsList()}
+          </div>
+        </div>
+
+        <div class="space-y-2.5 pt-2">
+          <h3 class="font-sports font-bold text-sm tracking-wider uppercase text-slate-200 px-1">
+            HOUSE PERFORMANCE METRICS
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${['brahmos', 'prithvi', 'trishul', 'agni'].map(id => this.renderHouseStatCard(id)).join('')}
+          </div>
+        </div>
+
+      </div>
+    `;
+  }
+
+  selectDay(dayIndex) {
+    this.selectedDayIndex = dayIndex;
+    this.render();
+  }
+
+  renderLeaderboardBars() {
+    const sorted = Object.entries(this.state.housesPoints).sort((a, b) => b[1] - a[1]);
+    const maxPoints = Math.max(...Object.values(this.state.housesPoints), 1);
+
+    return sorted.map(([id, pts], index) => {
+      const team = this.teams[id];
+      const isLeader = index === 0 && pts > 0;
+      const widthPct = Math.max(12, Math.round((pts / maxPoints) * 100));
+
+      const rankLabels = ['1ST', '2ND', '3RD', '4TH'];
+      const rankColor = index === 0 ? 'text-amber-400' : index === 1 ? 'text-slate-300' : index === 2 ? 'text-amber-600' : 'text-slate-500';
+
+      return `
+        <div class="space-y-1.5 p-2 rounded-xl bg-black/30 border ${isLeader ? 'leader-card-active' : 'border-white/5'}">
+          <div class="flex items-center justify-between text-xs">
+            <div class="flex items-center gap-2">
+              <span class="font-sports font-black ${rankColor} text-base">${rankLabels[index]}</span>
+              <img src="assets/team-logo-${id}.png?v=4" alt="${team.name}" class="w-8 h-8 sm:w-10 sm:h-10 object-contain drop-shadow" />
+              <span class="font-sports font-bold text-white tracking-wide text-sm sm:text-base">${team.name}</span>
+              ${isLeader ? `<span class="text-amber-400 text-xs">${ICONS.crown}</span>` : ''}
+            </div>
+            <div class="font-sports font-extrabold text-sm ${isLeader ? 'text-amber-400' : 'text-slate-200'}">
+              ${pts} <span class="text-[9px] text-slate-400 font-normal">PTS</span>
+            </div>
+          </div>
+          
+          <div class="w-full bg-slate-900 rounded-full h-3.5 overflow-hidden p-0.5 border border-white/10">
+            <div 
+              class="h-full rounded-full transition-all duration-700 ease-out shadow-sm"
+              style="width: ${widthPct}%; background-color: ${team.primary};"
+            ></div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  renderLiveMatchStrip(activeMatch) {
+    const hasDeclaredTeams = Boolean(
+      activeMatch &&
+      activeMatch.status === 'Live' &&
+      activeMatch.liveScore && 
+      activeMatch.liveScore.teamA && 
+      activeMatch.liveScore.teamA !== 'tbd' &&
+      activeMatch.liveScore.teamB && 
+      activeMatch.liveScore.teamB !== 'tbd'
+    );
+    const isLive = Boolean(activeMatch && activeMatch.status === 'Live');
+
+    // When teams are not declared yet: Show IMPULSE Logo & Announcement (Enlarged High-Visibility)
+    if (!hasDeclaredTeams) {
+      return `
+        <div class="glass-card rounded-3xl p-5 sm:p-7 md:p-8 border border-amber-500/50 bg-gradient-to-r from-amber-950/45 via-slate-900/95 to-amber-950/45 shadow-2xl space-y-4">
+          <div class="flex items-center justify-between text-xs sm:text-sm pb-3 border-b border-white/15">
+            <div class="flex items-center gap-2.5">
+              <span class="w-3 h-3 rounded-full ${isLive ? 'bg-red-500 pulse-live-indicator' : 'bg-amber-400 animate-pulse'}"></span>
+              <span class="font-sports font-black ${isLive ? 'text-red-400' : 'text-amber-400'} tracking-wider uppercase text-xs sm:text-sm">
+                ${isLive ? '🔴 LIVE FEATURED MATCH' : 'FEATURED MATCH'}
+              </span>
+            </div>
+            <span class="text-xs sm:text-sm text-amber-300 font-sports font-extrabold tracking-wide">
+              ${activeMatch ? activeMatch.name : "SPORTS MEET '26"}
+            </span>
+          </div>
+
+          <div class="py-6 sm:py-8 px-4 sm:px-6 rounded-2xl bg-black/70 border border-amber-400/25 text-center space-y-4 shadow-inner">
+            <!-- 3D METALLIC IMPULSE '26 LOGO (Enlarged) -->
+            <div class="w-52 sm:w-64 md:w-80 mx-auto relative light-sweep-effect">
+              <img 
+                src="assets/impulse-26-logo.png" 
+                alt="RCP IMPULSE '26" 
+                class="w-full h-auto object-contain mx-auto filter drop-shadow-[0_0_35px_rgba(245,158,11,0.7)]" 
+              />
+            </div>
+
+            <div class="space-y-1.5 pt-1">
+              <div class="font-sports font-black text-base sm:text-lg md:text-xl text-white tracking-wide uppercase">
+                FEATURED MATCH WILL BE ANNOUNCED BY THE ADMIN
+              </div>
+              <p class="text-xs sm:text-sm text-amber-400 font-sports font-bold max-w-lg mx-auto">
+                Competing Houses & Fixture Draw Declared On-Spot by Physical Education Director
+              </p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    const teamA = this.teams[activeMatch.liveScore.teamA] || { name: activeMatch.liveScore.teamA.toUpperCase() };
+    const teamB = this.teams[activeMatch.liveScore.teamB] || { name: activeMatch.liveScore.teamB.toUpperCase() };
+    const scoreA = activeMatch.liveScore?.scoreA || 0;
+    const scoreB = activeMatch.liveScore?.scoreB || 0;
+
+    return `
+      <div class="glass-card rounded-3xl p-5 sm:p-7 border border-red-500/50 bg-gradient-to-r from-red-950/40 via-slate-900/90 to-red-950/40 shadow-2xl space-y-3">
+        <div class="flex items-center justify-between text-xs sm:text-sm pb-2.5 mb-2 border-b border-white/15">
+          <div class="flex items-center gap-2.5">
+            <span class="w-3 h-3 rounded-full ${isLive ? 'bg-red-500 pulse-live-indicator' : 'bg-amber-400'}"></span>
+            <span class="font-sports font-black ${isLive ? 'text-red-400' : 'text-amber-400'} tracking-wider uppercase text-xs sm:text-sm">
+              ${isLive ? '🔴 LIVE FEATURED MATCH' : 'FEATURED MATCH'}
+            </span>
+          </div>
+          <span class="text-xs sm:text-sm text-slate-200 font-sports font-bold">
+            ${activeMatch.name}
+          </span>
+        </div>
+
+        <div class="grid grid-cols-7 items-center text-center py-2 sm:py-3">
+          <div class="col-span-3 text-center">
+            <div class="w-18 h-18 sm:w-24 sm:h-24 md:w-28 md:h-28 mx-auto mb-2 flex items-center justify-center">
+              <img src="assets/team-logo-${activeMatch.liveScore.teamA}.png?v=4" alt="${teamA.name}" class="w-full h-full object-contain filter drop-shadow-[0_4px_16px_rgba(0,0,0,0.8)]" />
+            </div>
+            <div class="font-sports font-black text-sm sm:text-lg text-white truncate">${teamA.name}</div>
+          </div>
+
+          <div class="col-span-1 text-center">
+            <div class="font-sports font-black text-2xl sm:text-4xl text-amber-400">
+              ${scoreA} - ${scoreB}
+            </div>
+            <span class="text-xs sm:text-sm text-red-400 font-black uppercase animate-pulse">VS</span>
+          </div>
+
+          <div class="col-span-3 text-center">
+            <div class="w-18 h-18 sm:w-24 sm:h-24 md:w-28 md:h-28 mx-auto mb-2 flex items-center justify-center">
+              <img src="assets/team-logo-${activeMatch.liveScore.teamB}.png?v=4" alt="${teamB.name}" class="w-full h-full object-contain filter drop-shadow-[0_4px_16px_rgba(0,0,0,0.8)]" />
+            </div>
+            <div class="font-sports font-black text-sm sm:text-lg text-white truncate">${teamB.name}</div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  renderScheduleForSelectedDay() {
+    let matches = [];
+    const isTodayFilter = this.selectedDayIndex === -1;
+
+    if (isTodayFilter) {
+      // Find live matches and today's calendar matches
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, '0');
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const yyyy = now.getFullYear();
+      const todayStr = `${dd}.${mm}.${yyyy}`;
+
+      const liveMatches = this.schedule.filter(m => m.status === 'Live');
+      const todayDateMatches = this.schedule.filter(m => m.date === todayStr);
+
+      if (liveMatches.length > 0 || todayDateMatches.length > 0) {
+        // Unique union of live and today matches
+        const map = new Map();
+        [...liveMatches, ...todayDateMatches].forEach(m => map.set(m.id, m));
+        matches = Array.from(map.values());
+      } else {
+        // When viewing outside tournament dates, show Day 1 opening matches as featured
+        matches = this.schedule.filter(m => m.day === 1);
+      }
+    } else {
+      const targetDay = this.selectedDayIndex + 1;
+      matches = this.schedule.filter(m => m.day === targetDay);
+    }
+
+    if (matches.length === 0) {
+      return `<div class="p-6 text-center text-xs text-slate-400">No events scheduled.</div>`;
+    }
+
+    return `
+      ${isTodayFilter ? `
+        <div class="px-2 py-1 text-[11px] font-sports font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+          <span>Showing Live & Featured Schedule</span>
+        </div>
+      ` : ''}
+      ${matches.map(match => {
+        let statusBadge = '';
+        if (match.status === 'Live') {
+          statusBadge = `<span class="bg-red-500/20 text-red-400 border border-red-500/40 text-[10px] font-sports font-bold px-2 py-0.5 rounded-full flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping"></span>LIVE</span>`;
+        } else if (match.status === 'Completed') {
+          statusBadge = `<span class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-[10px] font-sports font-bold px-2 py-0.5 rounded-full">COMPLETED</span>`;
+        } else {
+          statusBadge = `<span class="bg-slate-700/50 text-slate-300 border border-slate-600/50 text-[10px] font-sports font-bold px-2 py-0.5 rounded-full">UPCOMING</span>`;
+        }
+
+        const sessionColor = match.session === 'FN' ? 'text-amber-400 bg-amber-400/10' : 'text-sky-400 bg-sky-400/10';
+
+        return `
+          <div class="glass-card rounded-xl p-3 border border-white/10 hover:border-white/20 transition-all">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-sports font-bold px-2 py-0.5 rounded ${sessionColor}">
+                  Day ${match.day} • ${match.session} (${match.time})
+                </span>
+                <span class="text-[10px] text-slate-400">${match.category}</span>
+              </div>
+              ${statusBadge}
+            </div>
+
+            <div class="font-sports font-bold text-sm text-white tracking-wide">
+              ${match.name}
+            </div>
+
+            ${match.status === 'Completed' && match.results && match.results.first ? `
+              <div class="mt-2 pt-2 border-t border-white/10 flex items-center gap-3 text-xs">
+                <span class="text-amber-400 font-bold">🥇 ${this.teams[match.results.first]?.name || '-'}</span>
+                ${match.results.second ? `<span class="text-slate-300 font-medium">🥈 ${this.teams[match.results.second]?.name || '-'}</span>` : ''}
+                ${match.results.third ? `<span class="text-amber-700 font-medium">🥉 ${this.teams[match.results.third]?.name || '-'}</span>` : ''}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('')}
+    `;
+  }
+
+  renderCompletedResultsList() {
+    const completed = this.schedule.filter(m => m.status === 'Completed' && m.results && m.results.first);
+
+    if (completed.length === 0) {
+      return `
+        <div class="glass-card rounded-xl p-6 text-center text-slate-400 border border-white/10">
+          <div class="text-2xl mb-1">🏁</div>
+          <div class="font-sports font-bold text-xs uppercase text-slate-300">No results declared yet</div>
+          <div class="text-[11px] text-slate-500 mt-1">Official podium results will appear here as matches finish.</div>
+        </div>
+      `;
+    }
+
+    return completed.map(m => {
+      const t1 = this.teams[m.results.first];
+      const t2 = this.teams[m.results.second];
+      const t3 = this.teams[m.results.third];
+
+      return `
+        <div class="glass-card rounded-xl p-3 border border-white/10">
+          <div class="flex items-center justify-between text-xs mb-1">
+            <span class="font-sports font-bold text-white">${m.name}</span>
+            <span class="text-[10px] text-slate-400">${m.date}</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 mt-2 pt-2 border-t border-white/10 text-center text-xs">
+            <div class="bg-amber-500/10 border border-amber-500/30 rounded-lg p-1.5">
+              <div class="text-base">🥇</div>
+              <div class="font-sports font-bold text-amber-400 text-xs truncate">${t1?.name || '-'}</div>
+              <div class="text-[9px] text-slate-400">1st Place</div>
+            </div>
+            <div class="bg-slate-300/10 border border-slate-300/30 rounded-lg p-1.5">
+              <div class="text-base">🥈</div>
+              <div class="font-sports font-bold text-slate-200 text-xs truncate">${t2?.name || '-'}</div>
+              <div class="text-[9px] text-slate-400">2nd Place</div>
+            </div>
+            <div class="bg-amber-800/10 border border-amber-800/30 rounded-lg p-1.5">
+              <div class="text-base">🥉</div>
+              <div class="font-sports font-bold text-amber-600 text-xs truncate">${t3?.name || '-'}</div>
+              <div class="text-[9px] text-slate-400">3rd Place</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  renderHouseStatCard(teamId) {
+    const t = this.teams[teamId];
+    const points = this.state.housesPoints[teamId] || 0;
+    const wins = this.schedule.filter(m => m.status === 'Completed' && m.results?.first === teamId).length;
+
+    return `
+      <div class="glass-card rounded-xl p-3.5 border border-white/10 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <img src="assets/team-logo-${teamId}.png?v=3" alt="${t.name}" class="w-10 h-10 object-contain drop-shadow" />
+          <div>
+            <div class="font-sports font-bold text-sm text-white">${t.name}</div>
+            <div class="text-[10px] text-slate-400">${wins} Games Won</div>
+          </div>
+        </div>
+
+        <div class="text-right">
+          <div class="font-sports font-black text-lg text-amber-400">${points}</div>
+          <div class="text-[9px] text-slate-400 uppercase">Points</div>
+        </div>
+      </div>
+    `;
+  }
+
+  /* ----------------- 5. CULTURAL EVENTS VIEW ----------------- */
+  renderCulturalEventsView() {
+    const data = this.state.culturalEvents || { heading: 'Dates will be announced soon' };
+
+    return `
+      <div class="space-y-5 animate-in fade-in duration-300">
+        <div class="flex items-center justify-between">
+          <button 
+            onclick="app.navigateTo('/')" 
+            class="flex items-center gap-1.5 bg-white/10 hover:bg-white/15 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-200 transition-colors"
+          >
+            ${ICONS.arrowLeft}
+            <span>Back to Home</span>
+          </button>
+          
+          <div class="font-sports font-bold text-xs tracking-wider text-purple-400 uppercase">
+            CULTURAL FEST
+          </div>
+        </div>
+
+        <div class="house-card-trishul rounded-2xl p-6 text-center border border-purple-500/40 shadow-2xl relative overflow-hidden">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-black/40 border border-white/20 flex items-center justify-center text-3xl mb-3 shadow-lg">
+            🎭
+          </div>
+          
+          <span class="inline-block text-[10px] font-sports font-bold uppercase tracking-widest bg-purple-500/20 text-purple-300 border border-purple-500/30 px-3 py-0.5 rounded-full mb-2">
+            RCP IMPULSE ’26 CULTURALS
+          </span>
+
+          <h1 class="font-sports font-black text-2xl sm:text-3xl text-white tracking-wide">
+            ${data.heading}
+          </h1>
+
+          <p class="text-xs sm:text-sm text-slate-200 mt-2 max-w-md mx-auto italic font-medium">
+            ${data.subtitle || "Stay tuned for the grand cultural extravaganza of RCP IMPULSE '26!"}
+          </p>
+
+          <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-center gap-2 text-xs text-amber-400 font-sports font-semibold">
+            <span>✨ Dance • Music • Drama • Literary Arts • Variety Show</span>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-xl p-4 border border-white/10 text-xs text-slate-300 space-y-2">
+          <h3 class="font-sports font-bold text-sm text-white uppercase tracking-wider">
+            Announcement Note
+          </h3>
+          <p>
+            Official dates, audition schedules, and event rulebooks will be published here directly by the Cultural Committee. Organizers can configure these details in the /admin portal.
+          </p>
+        </div>
+      </div>
+    `;
+  }
+
+  /* ----------------- 6. SCIENTIFIC EVENTS VIEW ----------------- */
+  renderScientificEventsView() {
+    const data = this.state.scientificEvents || { heading: 'Dates will be announced soon' };
+
+    return `
+      <div class="space-y-5 animate-in fade-in duration-300">
+        <div class="flex items-center justify-between">
+          <button 
+            onclick="app.navigateTo('/')" 
+            class="flex items-center gap-1.5 bg-white/10 hover:bg-white/15 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-200 transition-colors"
+          >
+            ${ICONS.arrowLeft}
+            <span>Back to Home</span>
+          </button>
+          
+          <div class="font-sports font-bold text-xs tracking-wider text-emerald-400 uppercase">
+            SCIENTIFIC MEET
+          </div>
+        </div>
+
+        <div class="house-card-prithvi rounded-2xl p-6 text-center border border-emerald-500/40 shadow-2xl relative overflow-hidden">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-black/40 border border-white/20 flex items-center justify-center text-3xl mb-3 shadow-lg">
+            🤝
+          </div>
+          
+          <span class="inline-block text-[10px] font-sports font-bold uppercase tracking-widest bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-3 py-0.5 rounded-full mb-2">
+            RCP IMPULSE ’26 SCIENTIFIC
+          </span>
+
+          <h1 class="font-sports font-black text-2xl sm:text-3xl text-white tracking-wide">
+            ${data.heading}
+          </h1>
+
+          <p class="text-xs sm:text-sm text-slate-200 mt-2 max-w-md mx-auto italic font-medium">
+            ${data.subtitle || 'Exciting paper presentations, case discussions, and clinical symposiums coming soon.'}
+          </p>
+
+          <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-center gap-2 text-xs text-amber-400 font-sports font-semibold">
+            <span>🔬 Research Papers • Poster Presentation • Clinical Case Series</span>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-xl p-4 border border-white/10 text-xs text-slate-300 space-y-2">
+          <h3 class="font-sports font-bold text-sm text-white uppercase tracking-wider">
+            Call for Papers
+          </h3>
+          <p>
+            Submission guidelines, abstract deadlines, and guest lecture keynote topics will be updated soon. Organizers can configure these details in the /admin portal.
+          </p>
+        </div>
+      </div>
+    `;
+  }
+
+  /* ----------------- 7. ADMIN PANEL VIEW ----------------- */
+  renderAdminView() {
+    if (!this.isAdminAuthenticated) {
+      return this.renderAdminLogin();
+    }
+
+    return `
+      <div class="space-y-5 animate-in fade-in duration-300">
+        
+        <div class="flex items-center justify-between pb-3 border-b border-white/10">
+          <div>
+            <h1 class="font-sports font-black text-xl text-white tracking-wide flex items-center gap-2">
+              <span>ADMIN SCORING & CMS</span>
+              <span class="text-[10px] bg-red-500/20 text-red-400 border border-red-500/40 px-2 py-0.5 rounded font-mono">SECURE</span>
+            </h1>
+            <p class="text-[11px] text-slate-400">Update scores, declare winners, configure points</p>
+          </div>
+          
+          <button 
+            onclick="app.logoutAdmin()" 
+            class="text-xs bg-white/10 hover:bg-white/15 px-3 py-1 rounded text-slate-300 font-semibold"
+          >
+            Logout
+          </button>
+        </div>
+
+        <!-- CLOUD REALTIME BROADCAST STATUS -->
+        <div class="glass-card rounded-2xl p-4 sm:p-5 border ${this.isCloudConnected ? 'border-emerald-500/50 bg-emerald-950/20 shadow-[0_0_25px_rgba(16,185,129,0.15)]' : 'border-amber-500/40 bg-amber-950/20'} space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-3 h-3 rounded-full ${this.isCloudConnected ? 'bg-emerald-400 animate-pulse shadow-[0_0_12px_#34d399]' : 'bg-amber-400'}"></span>
+              <h2 class="font-sports font-extrabold text-sm uppercase tracking-wider ${this.isCloudConnected ? 'text-emerald-300' : 'text-amber-300'}">
+                ${this.isCloudConnected ? 'REALTIME CLOUD BROADCAST IS ACTIVE 🚀' : 'REALTIME CLOUD SYNC (STANDBY)'}
+              </h2>
+            </div>
+            <span class="text-[10px] font-sports font-bold uppercase px-2.5 py-0.5 rounded ${this.isCloudConnected ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'}">
+              ${this.isCloudConnected ? 'BROADCASTING LIVE' : 'LOCAL MODE'}
+            </span>
+          </div>
+
+          <p class="text-xs text-slate-300 leading-relaxed">
+            ${this.isCloudConnected 
+              ? '✅ When you update scores or declare podium winners below, it immediately updates every student\'s phone and stage projector in real time without refreshing!' 
+              : '⚡ To broadcast your updates to all visitors live across phones and screens on Vercel, connect free Firebase Firestore below.'}
+          </p>
+
+          <div class="pt-1 flex flex-wrap items-center gap-2">
+            ${this.isCloudConnected ? `
+              <button 
+                onclick="app.broadcastStateToCloud()" 
+                class="px-3.5 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-sports font-black uppercase rounded-lg shadow transition-all active:scale-95 flex items-center gap-1.5"
+              >
+                <span>⚡ Push Current Scoreboard to Cloud</span>
+              </button>
+            ` : ''}
+            <button 
+              onclick="app.toggleCloudConfigModal()" 
+              class="px-3 py-2 bg-white/10 hover:bg-white/20 text-white text-xs font-sports font-semibold rounded-lg transition-all flex items-center gap-1.5"
+            >
+              <span>⚙️ Firebase Cloud Settings</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- MODAL FOR FIREBASE CLOUD CONFIG -->
+        <div id="cloud-config-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+          <div class="glass-card max-w-lg w-full rounded-2xl p-5 border border-white/25 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between pb-2 border-b border-white/10">
+              <h3 class="font-sports font-black text-sm text-amber-400 uppercase tracking-wider flex items-center gap-2">
+                <span>⚡ Firebase Realtime Cloud Setup</span>
+              </h3>
+              <button onclick="app.toggleCloudConfigModal()" class="text-slate-400 hover:text-white font-bold text-lg">&times;</button>
+            </div>
+
+            <div class="text-xs text-slate-300 space-y-2">
+              <p>Paste your Firebase Web App configuration below to activate live broadcasting to all phones and projectors:</p>
+              <textarea 
+                id="custom-firebase-input" 
+                rows="6" 
+                placeholder='{
+  "apiKey": "AIzaSy...",
+  "authDomain": "rcp-impulse-26.firebaseapp.com",
+  "projectId": "rcp-impulse-26",
+  "storageBucket": "rcp-impulse-26.appspot.com",
+  "messagingSenderId": "...",
+  "appId": "..."
+}'
+                class="w-full bg-slate-950 border border-white/20 rounded-xl p-3 text-xs font-mono text-emerald-400 focus:outline-none focus:border-amber-400"
+              ></textarea>
+            </div>
+
+            <div class="bg-black/40 border border-white/10 rounded-xl p-3 text-[11px] text-slate-400 space-y-1">
+              <div class="font-bold text-slate-200">How to get your free Firebase config in 2 minutes:</div>
+              <div>1. Go to <a href="https://console.firebase.google.com/" target="_blank" class="text-amber-400 underline">console.firebase.google.com</a> & create project.</div>
+              <div>2. Click <b>Firestore Database</b> &rarr; Create database in <b>Test Mode</b>.</div>
+              <div>3. In Project Settings &rarr; Add Web App (&lt;/&gt;) &rarr; Copy the config object and paste above.</div>
+            </div>
+
+            <div class="flex items-center justify-end gap-2 pt-2">
+              <button 
+                onclick="app.toggleCloudConfigModal()" 
+                class="px-3.5 py-1.5 text-xs text-slate-300 hover:text-white"
+              >
+                Cancel
+              </button>
+              <button 
+                onclick="app.saveCustomFirebaseConfig()" 
+                class="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-sports font-black uppercase rounded-lg shadow active:scale-95 transition-all"
+              >
+                Save & Connect Cloud
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 0. FLASH OFFICIAL ANNOUNCEMENT CONTROLLER (FOR SUDDEN INSTRUCTIONS & PRINCIPAL'S DESK) -->
+        <div class="glass-card rounded-2xl p-4 border border-red-500/40 shadow-xl space-y-3 bg-gradient-to-br from-slate-900/95 via-slate-900/90 to-red-950/30">
+          <div class="flex items-center justify-between">
+            <h2 class="font-sports font-extrabold text-sm text-red-400 uppercase tracking-wider flex items-center gap-1.5">
+              <span>🚨 Flash Official Announcement Controller</span>
+            </h2>
+            <span class="text-[10px] ${this.state.flashAnnouncement?.active ? 'bg-red-500 text-white font-bold animate-pulse shadow-[0_0_8px_#ef4444]' : 'bg-slate-800 text-slate-400'} px-2.5 py-0.5 rounded font-mono">
+              ${this.state.flashAnnouncement?.active ? 'LIVE ON ALL SCREENS 🔴' : 'OFFLINE'}
+            </span>
+          </div>
+
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Broadcast urgent instructions from Principal Sir, event venue changes, or emergency ground notices. Immediately shows at the top of every student's phone and the Teachmint X classroom TV!
+          </p>
+
+          <div class="space-y-2 pt-1">
+            <div>
+              <label class="block text-[10px] text-slate-400 font-medium mb-1">Announcement Authority / Header:</label>
+              <select id="admin-flash-sender" class="w-full bg-slate-900 border border-white/20 rounded p-2 text-xs text-white">
+                <option value="FROM THE PRINCIPAL'S DESK" ${(this.state.flashAnnouncement?.sender === "FROM THE PRINCIPAL'S DESK") ? 'selected' : ''}>FROM THE PRINCIPAL'S DESK</option>
+                <option value="PRINCIPAL SIR'S INSTRUCTION" ${(this.state.flashAnnouncement?.sender === "PRINCIPAL SIR'S INSTRUCTION") ? 'selected' : ''}>PRINCIPAL SIR'S INSTRUCTION</option>
+                <option value="FROM VICE PRINCIPAL INSTRUCTION" ${(this.state.flashAnnouncement?.sender === "FROM VICE PRINCIPAL INSTRUCTION") ? 'selected' : ''}>FROM VICE PRINCIPAL INSTRUCTION</option>
+                <option value="VICE PRINCIPAL'S INSTRUCTION" ${(this.state.flashAnnouncement?.sender === "VICE PRINCIPAL'S INSTRUCTION") ? 'selected' : ''}>VICE PRINCIPAL'S INSTRUCTION</option>
+                <option value="URGENT GROUND NOTICE" ${(this.state.flashAnnouncement?.sender === "URGENT GROUND NOTICE") ? 'selected' : ''}>URGENT GROUND NOTICE</option>
+                <option value="SPORTS COMMITTEE NOTICE" ${(this.state.flashAnnouncement?.sender === "SPORTS COMMITTEE NOTICE") ? 'selected' : ''}>SPORTS COMMITTEE NOTICE</option>
+                <option value="CULTURAL COMMITTEE" ${(this.state.flashAnnouncement?.sender === "CULTURAL COMMITTEE") ? 'selected' : ''}>CULTURAL COMMITTEE</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[10px] text-slate-400 font-medium mb-1">Instruction / Notice Message:</label>
+              <textarea 
+                id="admin-flash-text" 
+                rows="2" 
+                placeholder="E.g.: All students and house captains must assemble at the main ground immediately for Principal Sir's special address."
+                class="w-full bg-slate-900 border border-white/20 rounded-lg p-2.5 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-red-400"
+              >${this.state.flashAnnouncement?.text || ''}</textarea>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 pt-1">
+            <button 
+              type="button" 
+              onclick="app.publishFlashAnnouncement()" 
+              class="flex-1 py-2.5 bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 active:scale-98 text-white font-sports font-black text-xs uppercase tracking-wider rounded-lg shadow-lg transition-all flex items-center justify-center gap-1.5"
+            >
+              <span>📢 Broadcast Announcement Live</span>
+            </button>
+            <button 
+              type="button" 
+              onclick="app.clearFlashAnnouncement()" 
+              class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-sports font-bold text-xs uppercase rounded-lg border border-white/10 active:scale-98 transition-all"
+            >
+              Turn Off / Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- 1. DIRECT LIVE HOUSE STANDINGS POINTS CONTROLLER -->
+        <div class="glass-card rounded-2xl p-4 border border-amber-500/40 shadow-xl space-y-3 bg-gradient-to-br from-slate-900/90 via-slate-900/95 to-amber-950/30">
+          <div class="flex items-center justify-between">
+            <h2 class="font-sports font-extrabold text-sm text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
+              ${ICONS.trophy}
+              <span>Direct House Points Controller</span>
+            </h2>
+            <span class="text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded font-mono font-bold">
+              LIVE STANDINGS
+            </span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Directly set or adjust overall house standings points. Whenever you click <b>Broadcast House Points</b>, every visitor's phone, computer, and stage screen updates immediately!
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+            ${['brahmos', 'prithvi', 'trishul', 'agni'].map(houseId => {
+              const currentPts = this.state.housesPoints?.[houseId] || 0;
+              const teamInfo = this.teams?.[houseId] || { name: houseId.toUpperCase() };
+              const dotColor = houseId === 'brahmos' ? 'bg-blue-400 shadow-[0_0_8px_#60a5fa]' : houseId === 'prithvi' ? 'bg-emerald-400 shadow-[0_0_8px_#34d399]' : houseId === 'trishul' ? 'bg-cyan-400 shadow-[0_0_8px_#22d3ee]' : 'bg-red-400 shadow-[0_0_8px_#f87171]';
+              return `
+                <div class="p-3 rounded-xl bg-black/50 border border-white/10 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="font-sports font-black text-xs text-white uppercase tracking-wider flex items-center gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-full ${dotColor}"></span>
+                      ${teamInfo.name}
+                    </span>
+                    <span class="text-[11px] font-mono text-amber-400 font-bold">Current: ${currentPts} pts</span>
+                  </div>
+
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="app.adjustHousePoints('${houseId}', -5)" class="px-2 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-mono font-semibold">-5</button>
+                    <button type="button" onclick="app.adjustHousePoints('${houseId}', -1)" class="px-2 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-mono font-semibold">-1</button>
+                    <input 
+                      id="admin-house-pts-${houseId}" 
+                      type="number" 
+                      min="0" 
+                      value="${currentPts}" 
+                      class="flex-1 bg-slate-900 border border-white/20 rounded p-1.5 text-center text-sm font-bold text-white focus:outline-none focus:border-amber-400 font-mono"
+                    />
+                    <button type="button" onclick="app.adjustHousePoints('${houseId}', 1)" class="px-2 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-emerald-400 text-xs font-mono font-bold">+1</button>
+                    <button type="button" onclick="app.adjustHousePoints('${houseId}', 5)" class="px-2 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-emerald-400 text-xs font-mono font-bold">+5</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <button 
+            type="button" 
+            onclick="app.saveDirectHousePoints()" 
+            class="w-full py-2.5 bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 active:scale-98 font-sports font-black text-slate-950 text-xs sm:text-sm uppercase tracking-wider rounded-lg shadow-lg transition-all flex items-center justify-center gap-2"
+          >
+            <span>💾 Broadcast Updated House Points Live</span>
+          </button>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 border border-amber-500/30 space-y-3">
+          <h2 class="font-sports font-bold text-sm text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
+            ${ICONS.trophy}
+            <span>Match Result & Live Score Controller</span>
+          </h2>
+
+          <form id="admin-match-form" onsubmit="app.handleAdminMatchSubmit(event)" class="space-y-3">
+            <div>
+              <label class="block text-[11px] text-slate-300 font-medium mb-1">Select Scheduled Match:</label>
+              <select id="admin-match-select" onchange="app.handleAdminMatchSelect(this.value)" class="w-full bg-slate-900 border border-white/20 rounded-lg p-2 text-xs text-white">
+                ${this.schedule.map(m => `
+                  <option value="${m.id}">${m.date} (${m.time}) — ${m.name} [${m.status}]</option>
+                `).join('')}
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[11px] text-slate-300 font-medium mb-1">Match Status:</label>
+              <div class="grid grid-cols-3 gap-2">
+                <label class="flex items-center justify-center p-2 rounded-lg bg-slate-900 border border-white/15 text-xs cursor-pointer">
+                  <input type="radio" name="matchStatus" value="Upcoming" class="mr-1.5" checked /> Upcoming
+                </label>
+                <label class="flex items-center justify-center p-2 rounded-lg bg-slate-900 border border-white/15 text-xs text-red-400 font-bold cursor-pointer">
+                  <input type="radio" name="matchStatus" value="Live" class="mr-1.5" /> 🔴 Live
+                </label>
+                <label class="flex items-center justify-center p-2 rounded-lg bg-slate-900 border border-white/15 text-xs text-emerald-400 font-bold cursor-pointer">
+                  <input type="radio" name="matchStatus" value="Completed" class="mr-1.5" /> Completed
+                </label>
+              </div>
+            </div>
+
+            <div class="p-3.5 bg-black/50 rounded-xl border border-amber-500/30 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-sports font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
+                  <span>⚡ On-Spot Fixture & Live Score</span>
+                </span>
+                <span class="text-[10px] text-amber-300 font-semibold bg-amber-500/20 px-2 py-0.5 rounded border border-amber-400/30">
+                  Declared by Sports Committee
+                </span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="text-[10px] text-slate-300 font-semibold block mb-1">Team A House:</label>
+                  <select id="admin-teamA" class="w-full bg-slate-900 border border-white/20 rounded-lg p-2 text-xs text-white">
+                    <option value="tbd">-- Awaiting Fixture Draw (TBD) --</option>
+                    <option value="brahmos">🦅 Brahmos (Blue)</option>
+                    <option value="prithvi">🛡️ Prithvi (Green)</option>
+                    <option value="trishul">🔱 Trishul (Purple)</option>
+                    <option value="agni">🔥 Agni (Red)</option>
+                  </select>
+                  <div class="mt-1 flex items-center gap-1">
+                    <span class="text-[10px] text-slate-400">Score:</span>
+                    <input id="admin-scoreA" type="number" min="0" value="0" class="w-full bg-slate-900 border border-white/20 rounded p-1 text-xs text-white text-center font-bold" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="text-[10px] text-slate-300 font-semibold block mb-1">Team B House:</label>
+                  <select id="admin-teamB" class="w-full bg-slate-900 border border-white/20 rounded-lg p-2 text-xs text-white">
+                    <option value="tbd">-- Awaiting Fixture Draw (TBD) --</option>
+                    <option value="agni">🔥 Agni (Red)</option>
+                    <option value="brahmos">🦅 Brahmos (Blue)</option>
+                    <option value="prithvi">🛡️ Prithvi (Green)</option>
+                    <option value="trishul">🔱 Trishul (Purple)</option>
+                  </select>
+                  <div class="mt-1 flex items-center gap-1">
+                    <span class="text-[10px] text-slate-400">Score:</span>
+                    <input id="admin-scoreB" type="number" min="0" value="0" class="w-full bg-slate-900 border border-white/20 rounded p-1 text-xs text-white text-center font-bold" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick Helper Buttons -->
+              <div class="flex items-center gap-2 pt-1">
+                <button 
+                  type="button" 
+                  onclick="app.quickSetMatchLive()" 
+                  class="flex-1 py-1.5 px-2 bg-red-600/80 hover:bg-red-600 text-white rounded-lg text-[10px] font-sports font-bold uppercase tracking-wider transition-colors shadow"
+                >
+                  🔴 Set As Live Featured
+                </button>
+                <button 
+                  type="button" 
+                  onclick="app.quickResetMatchFixture()" 
+                  class="flex-1 py-1.5 px-2 bg-white/10 hover:bg-white/15 text-slate-300 rounded-lg text-[10px] font-sports font-bold uppercase tracking-wider transition-colors border border-white/10"
+                >
+                  🔄 Reset Fixture Draw
+                </button>
+              </div>
+            </div>
+
+            <div class="p-3 bg-black/40 rounded-xl border border-white/10 space-y-2">
+              <div class="text-[11px] font-sports font-bold text-amber-400 uppercase">Declare Podium Finishers</div>
+              
+              <div class="grid grid-cols-3 gap-2">
+                <div>
+                  <label class="text-[10px] text-amber-400 font-bold block mb-0.5">🥇 1st Place (+${this.state.pointsSettings?.first || 5} pts):</label>
+                  <select id="admin-pos-first" class="w-full bg-slate-900 border border-amber-500/40 rounded p-1.5 text-xs text-white font-semibold">
+                    <option value="">None</option>
+                    <option value="brahmos">Brahmos</option>
+                    <option value="prithvi">Prithvi</option>
+                    <option value="trishul">Trishul</option>
+                    <option value="agni">Agni</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="text-[10px] text-slate-300 font-bold block mb-0.5">🥈 2nd Place (+${this.state.pointsSettings?.second || 3} pts):</label>
+                  <select id="admin-pos-second" class="w-full bg-slate-900 border border-slate-400/40 rounded p-1.5 text-xs text-white font-semibold">
+                    <option value="">None</option>
+                    <option value="brahmos">Brahmos</option>
+                    <option value="prithvi">Prithvi</option>
+                    <option value="trishul">Trishul</option>
+                    <option value="agni">Agni</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="text-[10px] text-amber-700 font-bold block mb-0.5">🥉 3rd Place (+${this.state.pointsSettings?.third || 1} pts):</label>
+                  <select id="admin-pos-third" class="w-full bg-slate-900 border border-amber-800/40 rounded p-1.5 text-xs text-white font-semibold">
+                    <option value="">None</option>
+                    <option value="brahmos">Brahmos</option>
+                    <option value="prithvi">Prithvi</option>
+                    <option value="trishul">Trishul</option>
+                    <option value="agni">Agni</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <button 
+              type="submit" 
+              class="w-full py-2.5 bg-amber-500 hover:bg-amber-400 active:scale-98 font-sports font-black text-slate-950 text-xs sm:text-sm uppercase tracking-wider rounded-lg shadow-lg transition-all"
+            >
+              Save & Broadcast Live Match Update
+            </button>
+          </form>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 border border-white/10 space-y-3">
+          <h2 class="font-sports font-bold text-sm text-white uppercase tracking-wider flex items-center gap-1.5">
+            ${ICONS.settings}
+            <span>Points Rule Configuration</span>
+          </h2>
+
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="text-[10px] text-slate-400 block mb-1">1st Place Points:</label>
+              <input id="admin-pts-first" type="number" min="0" value="${this.state.pointsSettings?.first || 5}" class="w-full bg-slate-900 border border-white/20 rounded p-2 text-xs text-white text-center font-bold" />
+            </div>
+            <div>
+              <label class="text-[10px] text-slate-400 block mb-1">2nd Place Points:</label>
+              <input id="admin-pts-second" type="number" min="0" value="${this.state.pointsSettings?.second || 3}" class="w-full bg-slate-900 border border-white/20 rounded p-2 text-xs text-white text-center font-bold" />
+            </div>
+            <div>
+              <label class="text-[10px] text-slate-400 block mb-1">3rd Place Points:</label>
+              <input id="admin-pts-third" type="number" min="0" value="${this.state.pointsSettings?.third || 1}" class="w-full bg-slate-900 border border-white/20 rounded p-2 text-xs text-white text-center font-bold" />
+            </div>
+          </div>
+
+          <button 
+            onclick="app.updatePointsSettings()" 
+            class="w-full py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-lg border border-white/10"
+          >
+            Update Point Values
+          </button>
+        </div>
+
+        ${this.renderAdminAgendaController()}
+
+        ${this.renderAdminGalleryController()}
+
+        ${this.renderAdminAudioController()}
+
+        <div class="glass-card rounded-2xl p-4 border border-red-500/30 space-y-2 bg-red-950/20">
+          <div class="text-xs font-sports font-bold text-red-400 uppercase">Emergency Controls</div>
+          <p class="text-[11px] text-slate-400">
+            Reset all matches, declared results, and house total scores back to zero.
+          </p>
+          <button 
+            onclick="app.confirmResetAllScores()" 
+            class="w-full py-2.5 bg-red-600 hover:bg-red-500 text-white font-sports font-bold text-xs uppercase tracking-wider rounded-lg shadow transition-all"
+          >
+            Reset All Scores to Zero
+          </button>
+        </div>
+
+      </div>
+    `;
+  }
+
+  renderAdminLogin() {
+    return `
+      <div class="max-w-sm mx-auto glass-card rounded-2xl p-6 border border-white/15 text-center space-y-4 my-8">
+        <div class="w-12 h-12 mx-auto rounded-full bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400">
+          ${ICONS.settings}
+        </div>
+        
+        <div>
+          <h2 class="font-sports font-black text-xl text-white tracking-wide">ORGANIZER LOGIN</h2>
+          <p class="text-xs text-slate-400 mt-1">Enter organizer passcode to manage live scores</p>
+        </div>
+
+        <form onsubmit="app.handleAdminLogin(event)" class="space-y-3">
+          <input 
+            type="password" 
+            id="admin-passcode" 
+            placeholder="Passcode" 
+            class="w-full bg-slate-900 border border-white/20 rounded-xl p-3 text-center text-sm text-white tracking-widest placeholder:text-slate-500 focus:outline-none focus:border-amber-400"
+            required
+          />
+          <button 
+            type="submit" 
+            class="w-full py-3 bg-amber-500 hover:bg-amber-400 active:scale-98 font-sports font-black text-slate-950 text-sm uppercase tracking-wider rounded-xl shadow-lg transition-all"
+          >
+            Enter Dashboard
+          </button>
+        </form>
+      </div>
+    `;
+  }
+
+  handleAdminLogin(e) {
+    e.preventDefault();
+    const input = document.getElementById('admin-passcode');
+    if (!input) return;
+
+    if (input.value.trim() === DEFAULT_PASSCODE) {
+      this.isAdminAuthenticated = true;
+      this.render();
+    } else {
+      alert('Incorrect passcode. Please try again.');
+    }
+  }
+
+  logoutAdmin() {
+    this.isAdminAuthenticated = false;
+    this.navigateTo('/');
+  }
+
+  toggleCloudConfigModal() {
+    const modal = document.getElementById('cloud-config-modal');
+    if (modal) {
+      modal.classList.toggle('hidden');
+    }
+  }
+
+  saveCustomFirebaseConfig() {
+    const raw = document.getElementById('custom-firebase-input')?.value.trim();
+    if (!raw) {
+      alert('Please paste your Firebase Web App configuration object.');
+      return;
+    }
+    try {
+      let parsed;
+      if (raw.startsWith('{')) {
+        parsed = JSON.parse(raw);
+      } else {
+        const clean = raw.replace(/(['"])?([a-zA-Z0-9_]+)(['"])?:/g, '"$2": ');
+        parsed = JSON.parse(clean);
+      }
+
+      if (!parsed.projectId || !parsed.apiKey) {
+        alert('Missing projectId or apiKey in the configuration.');
+        return;
+      }
+
+      localStorage.setItem('rcp_custom_firebase_config', JSON.stringify(parsed));
+      alert('Firebase configuration saved successfully! Connecting to Realtime Cloud...');
+      this.initRealtimeCloudSync();
+      this.toggleCloudConfigModal();
+      this.render();
+    } catch (err) {
+      alert('Could not parse configuration format. Please ensure it is valid JSON, e.g. { "apiKey": "...", "projectId": "..." }');
+    }
+  }
+
+  handleAdminMatchSelect(matchId) {
+    const match = this.schedule.find(m => m.id === matchId);
+    if (!match) return;
+
+    const radios = document.getElementsByName('matchStatus');
+    for (const r of radios) {
+      r.checked = r.value === match.status;
+    }
+
+    const teamAEl = document.getElementById('admin-teamA');
+    const teamBEl = document.getElementById('admin-teamB');
+    const scoreAEl = document.getElementById('admin-scoreA');
+    const scoreBEl = document.getElementById('admin-scoreB');
+
+    if (teamAEl && match.liveScore) {
+      teamAEl.value = match.liveScore.teamA || 'tbd';
+    }
+    if (teamBEl && match.liveScore) {
+      teamBEl.value = match.liveScore.teamB || 'tbd';
+    }
+    if (scoreAEl && match.liveScore) {
+      scoreAEl.value = match.liveScore.scoreA || 0;
+    }
+    if (scoreBEl && match.liveScore) {
+      scoreBEl.value = match.liveScore.scoreB || 0;
+    }
+
+    if (match.results) {
+      if (document.getElementById('admin-pos-first')) document.getElementById('admin-pos-first').value = match.results.first || '';
+      if (document.getElementById('admin-pos-second')) document.getElementById('admin-pos-second').value = match.results.second || '';
+      if (document.getElementById('admin-pos-third')) document.getElementById('admin-pos-third').value = match.results.third || '';
+    }
+  }
+
+  quickSetMatchLive() {
+    const radios = document.getElementsByName('matchStatus');
+    for (const r of radios) {
+      r.checked = r.value === 'Live';
+    }
+  }
+
+  quickResetMatchFixture() {
+    const teamAEl = document.getElementById('admin-teamA');
+    const teamBEl = document.getElementById('admin-teamB');
+    const scoreAEl = document.getElementById('admin-scoreA');
+    const scoreBEl = document.getElementById('admin-scoreB');
+    if (teamAEl) teamAEl.value = 'tbd';
+    if (teamBEl) teamBEl.value = 'tbd';
+    if (scoreAEl) scoreAEl.value = 0;
+    if (scoreBEl) scoreBEl.value = 0;
+    const radios = document.getElementsByName('matchStatus');
+    for (const r of radios) {
+      r.checked = r.value === 'Upcoming';
+    }
+  }
+
+  handleAdminMatchSubmit(e) {
+    e.preventDefault();
+    const select = document.getElementById('admin-match-select');
+    if (!select) return;
+
+    const matchId = select.value;
+    const match = this.schedule.find(m => m.id === matchId);
+    if (!match) return;
+
+    const radios = document.getElementsByName('matchStatus');
+    let selectedStatus = 'Upcoming';
+    for (const r of radios) {
+      if (r.checked) selectedStatus = r.value;
+    }
+
+    // If setting to Live, demote any other live matches so this one is cleanly spotlighted
+    if (selectedStatus === 'Live') {
+      this.schedule.forEach(m => {
+        if (m.id !== matchId && m.status === 'Live') {
+          m.status = 'Upcoming';
+        }
+      });
+    }
+
+    match.status = selectedStatus;
+
+    const teamAVal = document.getElementById('admin-teamA')?.value || 'tbd';
+    const teamBVal = document.getElementById('admin-teamB')?.value || 'tbd';
+
+    match.liveScore = {
+      teamA: (teamAVal === 'tbd' || !teamAVal) ? null : teamAVal,
+      teamB: (teamBVal === 'tbd' || !teamBVal) ? null : teamBVal,
+      scoreA: Number(document.getElementById('admin-scoreA')?.value || 0),
+      scoreB: Number(document.getElementById('admin-scoreB')?.value || 0)
+    };
+
+    const first = document.getElementById('admin-pos-first')?.value || null;
+    const second = document.getElementById('admin-pos-second')?.value || null;
+    const third = document.getElementById('admin-pos-third')?.value || null;
+
+    match.results = { first, second, third };
+
+    if (selectedStatus === 'Completed') {
+      const pSettings = this.state.pointsSettings || { first: 5, second: 3, third: 1 };
+      if (!this.state.housesPoints) this.state.housesPoints = { brahmos: 0, prithvi: 0, trishul: 0, agni: 0 };
+      if (first && this.state.housesPoints[first] !== undefined) this.state.housesPoints[first] += Number(pSettings.first || 5);
+      if (second && this.state.housesPoints[second] !== undefined) this.state.housesPoints[second] += Number(pSettings.second || 3);
+      if (third && this.state.housesPoints[third] !== undefined) this.state.housesPoints[third] += Number(pSettings.third || 1);
+    }
+
+    this.saveState();
+    alert(`Match "${match.name}" fixture & scores successfully saved! Live portal updated.`);
+    this.render();
+  }
+
+  adjustHousePoints(houseId, delta) {
+    const input = document.getElementById(`admin-house-pts-${houseId}`);
+    if (input) {
+      const val = Math.max(0, (parseInt(input.value) || 0) + delta);
+      input.value = val;
+    }
+  }
+
+  saveDirectHousePoints() {
+    if (!this.state.housesPoints) {
+      this.state.housesPoints = { brahmos: 0, prithvi: 0, trishul: 0, agni: 0 };
+    }
+    ['brahmos', 'prithvi', 'trishul', 'agni'].forEach(houseId => {
+      const input = document.getElementById(`admin-house-pts-${houseId}`);
+      if (input) {
+        this.state.housesPoints[houseId] = Math.max(0, parseInt(input.value) || 0);
+      }
+    });
+
+    this.saveState();
+    alert('House points updated and broadcasted live to all devices!');
+    this.render();
+  }
+
+  publishFlashAnnouncement() {
+    const sender = document.getElementById('admin-flash-sender')?.value || "FROM THE PRINCIPAL'S DESK";
+    const text = document.getElementById('admin-flash-text')?.value?.trim();
+
+    if (!text) {
+      alert('Please enter an announcement or instruction before publishing.');
+      return;
+    }
+
+    if (!this.state.flashAnnouncement) {
+      this.state.flashAnnouncement = {};
+    }
+
+    const newTs = Date.now();
+    this.state.flashAnnouncement = {
+      active: true,
+      sender: sender,
+      text: text,
+      timestamp: newTs
+    };
+
+    // Trigger local alert chime immediately for preview
+    this.checkAndPlayAnnouncementChime();
+
+    this.saveState();
+    alert('📢 Flash announcement published live! Alert chime will sound ONCE on all student phones & TV screens.');
+    this.render();
+  }
+
+  clearFlashAnnouncement() {
+    if (!this.state.flashAnnouncement) {
+      this.state.flashAnnouncement = {};
+    }
+
+    this.state.flashAnnouncement = {
+      active: false,
+      sender: '',
+      text: '',
+      timestamp: Date.now()
+    };
+
+    this.saveState();
+    alert('Flash announcement turned off.');
+    this.render();
+  }
+
+  updatePointsSettings() {
+    const f = Number(document.getElementById('admin-pts-first').value || 5);
+    const s = Number(document.getElementById('admin-pts-second').value || 3);
+    const t = Number(document.getElementById('admin-pts-third').value || 1);
+
+    this.state.pointsSettings = { first: f, second: s, third: t };
+    this.recalculateTotalPoints();
+    this.saveState();
+    alert('Points values updated! Leaderboard re-calculated.');
+    this.render();
+  }
+
+  
+  /* ----------------- CULTURALS & SCIENTIFIC AGENDA CMS (ADMIN) ----------------- */
+  setAdminAgendaTab(tab) {
+    this.adminAgendaTab = tab;
+    this.render();
+  }
+
+  renderAdminAgendaController() {
+    const isSci = this.adminAgendaTab === 'scientific';
+    const meetKey = isSci ? 'scientificEvents' : 'culturalEvents';
+    const meetData = this.state[meetKey] || {
+      heading: isSci ? "RCP IMPULSE '26 SCIENTIFIC SYMPOSIUM" : "RCP IMPULSE '26 CULTURALS",
+      subtitle: isSci ? "Innovations in Physiotherapy" : "Annual Cultural Fest",
+      dates: isSci ? "01.12.2026 - 02.12.2026" : "02.12.2026 - 03.12.2026",
+      chiefGuest: { name: "", designation: "", organization: "", topic: "" },
+      events: []
+    };
+    const cg = meetData.chiefGuest || {};
+    const events = meetData.events || [];
+
+    return `
+      <div class="glass-card rounded-2xl p-4 sm:p-5 border border-purple-500/30 space-y-4 bg-gradient-to-br from-slate-900/95 via-slate-900/90 to-purple-950/20">
+        <!-- Header & Switcher Tabs -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/10">
+          <div>
+            <div class="text-[10px] font-sports font-bold uppercase tracking-widest text-amber-400">
+              Interactive CMS & Schedule Controller
+            </div>
+            <h2 class="font-sports font-black text-sm sm:text-base text-white tracking-wide uppercase flex items-center gap-2">
+              <span>🗓️</span>
+              <span>CULTURALS & SCIENTIFIC AGENDA MANAGER</span>
+            </h2>
+          </div>
+
+          <div class="flex items-center gap-1.5 bg-black/40 p-1 rounded-xl border border-white/10 self-start sm:self-auto">
+            <button 
+              type="button"
+              onclick="app.setAdminAgendaTab('scientific')" 
+              class="px-3 py-1.5 rounded-lg text-xs font-sports font-bold transition-all flex items-center gap-1.5 ${isSci ? 'bg-emerald-600 text-white shadow-md' : 'text-slate-400 hover:text-white'}"
+            >
+              <span>🤝</span>
+              <span>Scientific Meet</span>
+            </button>
+            <button 
+              type="button"
+              onclick="app.setAdminAgendaTab('culturals')" 
+              class="px-3 py-1.5 rounded-lg text-xs font-sports font-bold transition-all flex items-center gap-1.5 ${!isSci ? 'bg-purple-600 text-white shadow-md' : 'text-slate-400 hover:text-white'}"
+            >
+              <span>🎭</span>
+              <span>Culturals Fest</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 1. CHIEF GUEST & DIGNITARY SETTINGS -->
+        <div class="p-4 rounded-xl ${isSci ? 'bg-emerald-950/20 border border-emerald-500/30' : 'bg-purple-950/20 border border-purple-500/30'} space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-sports font-black text-xs sm:text-sm uppercase tracking-wide text-amber-300 flex items-center gap-2">
+              <span>👑</span>
+              <span>${isSci ? 'Scientific Keynote Speaker & Chief Guest' : 'Culturals Chief Guest & Dignitary'}</span>
+            </h3>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded ${cg.name ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold' : 'bg-white/5 text-slate-400'}">
+              ${cg.name ? 'CONFIGURED' : 'UNANNOUNCED'}
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-sports">
+            <div>
+              <label class="text-[10px] text-slate-300 block mb-1">Chief Guest Full Name & Qualifications:</label>
+              <input 
+                id="admin-cg-name" 
+                type="text" 
+                placeholder="e.g. Dr. S. Radhakrishnan, MPT (Neuro), Ph.D." 
+                value="${cg.name || ''}" 
+                class="w-full bg-slate-900/90 border border-white/20 rounded-lg p-2 text-white placeholder:text-slate-500 focus:border-amber-400 focus:outline-none" 
+              />
+            </div>
+            <div>
+              <label class="text-[10px] text-slate-300 block mb-1">Designation / Role:</label>
+              <input 
+                id="admin-cg-desig" 
+                type="text" 
+                placeholder="e.g. Dean & Professor, Faculty of Physiotherapy" 
+                value="${cg.designation || ''}" 
+                class="w-full bg-slate-900/90 border border-white/20 rounded-lg p-2 text-white placeholder:text-slate-500 focus:border-amber-400 focus:outline-none" 
+              />
+            </div>
+            <div>
+              <label class="text-[10px] text-slate-300 block mb-1">Organization / Hospital / College:</label>
+              <input 
+                id="admin-cg-org" 
+                type="text" 
+                placeholder="e.g. Government Medical College & Hospital" 
+                value="${cg.organization || ''}" 
+                class="w-full bg-slate-900/90 border border-white/20 rounded-lg p-2 text-white placeholder:text-slate-500 focus:border-amber-400 focus:outline-none" 
+              />
+            </div>
+            <div>
+              <label class="text-[10px] text-slate-300 block mb-1">Keynote Topic / Welcome Address Title:</label>
+              <input 
+                id="admin-cg-topic" 
+                type="text" 
+                placeholder="e.g. Advanced Robotics in Neuro-Rehab" 
+                value="${cg.topic || ''}" 
+                class="w-full bg-slate-900/90 border border-white/20 rounded-lg p-2 text-white placeholder:text-slate-500 focus:border-amber-400 focus:outline-none" 
+              />
+            </div>
+          </div>
+
+          <button 
+            type="button"
+            onclick="app.saveChiefGuest('${meetKey}')" 
+            class="w-full py-2 bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-sports font-black text-xs uppercase tracking-wider rounded-lg shadow transition-all active:scale-95"
+          >
+            💾 Save Chief Guest / Dignitary Details
+          </button>
+        </div>
+
+        <!-- 2. ADD NEW AGENDA EVENT FORM -->
+        <div class="p-4 rounded-xl bg-slate-900/90 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between pb-2 border-b border-white/10">
+            <h3 class="font-sports font-black text-xs sm:text-sm uppercase tracking-wide text-white flex items-center gap-2">
+              <span>➕</span>
+              <span>Add Event to ${isSci ? 'Scientific Agenda' : 'Culturals Agenda'}</span>
+            </h3>
+            <span class="text-[10px] text-slate-400 font-mono">Real-time Sync</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-sports">
+            <div class="sm:col-span-2">
+              <label class="text-[10px] text-slate-300 block mb-1">Event / Session Title:</label>
+              <input 
+                id="admin-ev-name" 
+                type="text" 
+                placeholder="e.g. ${isSci ? 'Paper Presentation - Cardiorespiratory Rehab' : 'Inter-House Solo & Group Western Dance'}" 
+                class="w-full bg-slate-950 border border-white/20 rounded-lg p-2 text-white placeholder:text-slate-500 focus:border-amber-400 focus:outline-none" 
+              />
+            </div>
+            <div>
+              <label class="text-[10px] text-slate-300 block mb-1">Category / Genre:</label>
+              <input 
+                id="admin-ev-cat" 
+                type="text" 
+                placeholder="e.g. ${isSci ? 'Oral Presentation' : 'Dance'}" 
+                value="${isSci ? 'Oral Presentation' : 'Dance'}"
+                class="w-full bg-slate-950 border border-white/20 rounded-lg p-2 text-white placeholder:text-slate-500 focus:border-amber-400 focus:outline-none" 
+              />
+            </div>
+            <div>
+              <label class="text-[10px] text-slate-300 block mb-1">Date (DD.MM.YYYY):</label>
+              <input 
+                id="admin-ev-date" 
+                type="text" 
+                value="${isSci ? '01.12.2026' : '02.12.2026'}" 
+                class="w-full bg-slate-950 border border-white/20 rounded-lg p-2 text-white focus:border-amber-400 focus:outline-none" 
+              />
+            </div>
+            <div>
+              <label class="text-[10px] text-slate-300 block mb-1">Day Number:</label>
+              <select id="admin-ev-day" class="w-full bg-slate-950 border border-white/20 rounded-lg p-2 text-white focus:border-amber-400 focus:outline-none">
+                <option value="1">Day 1</option>
+                <option value="2">Day 2</option>
+                <option value="3">Day 3</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[10px] text-slate-300 block mb-1">Time:</label>
+              <input 
+                id="admin-ev-time" 
+                type="text" 
+                placeholder="e.g. 10:30 AM" 
+                value="10:00 AM" 
+                class="w-full bg-slate-950 border border-white/20 rounded-lg p-2 text-white focus:border-amber-400 focus:outline-none" 
+              />
+            </div>
+            <div>
+              <label class="text-[10px] text-slate-300 block mb-1">Session:</label>
+              <select id="admin-ev-session" class="w-full bg-slate-950 border border-white/20 rounded-lg p-2 text-white focus:border-amber-400 focus:outline-none">
+                <option value="FN">Forenoon (FN)</option>
+                <option value="AN">Afternoon (AN)</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[10px] text-slate-300 block mb-1">Venue / Hall:</label>
+              <input 
+                id="admin-ev-venue" 
+                type="text" 
+                placeholder="e.g. Main Auditorium / Seminar Hall 1" 
+                value="${isSci ? 'Convention Hall' : 'Main Auditorium'}" 
+                class="w-full bg-slate-950 border border-white/20 rounded-lg p-2 text-white focus:border-amber-400 focus:outline-none" 
+              />
+            </div>
+            <div>
+              <label class="text-[10px] text-slate-300 block mb-1">Speaker / Judge / Incharge:</label>
+              <input 
+                id="admin-ev-incharge" 
+                type="text" 
+                placeholder="e.g. Faculty Panel / Chief Guest" 
+                value="${isSci ? 'Scientific Committee' : 'Cultural Committee'}" 
+                class="w-full bg-slate-950 border border-white/20 rounded-lg p-2 text-white focus:border-amber-400 focus:outline-none" 
+              />
+            </div>
+          </div>
+
+          <button 
+            type="button"
+            onclick="app.addAgendaEvent('${meetKey}')" 
+            class="w-full py-2.5 ${isSci ? 'bg-emerald-600 hover:bg-emerald-500' : 'bg-purple-600 hover:bg-purple-500'} text-white font-sports font-black text-xs uppercase tracking-wider rounded-lg shadow transition-all active:scale-95"
+          >
+            ➕ Add Event to ${isSci ? 'Scientific Schedule' : 'Culturals Schedule'}
+          </button>
+        </div>
+
+        <!-- 3. CURRENT SCHEDULED EVENTS LIST (EDIT / DELETE / STATUS TOGGLE) -->
+        <div class="space-y-2 pt-1">
+          <div class="flex items-center justify-between pb-1">
+            <h3 class="font-sports font-bold text-xs uppercase tracking-wider text-slate-300">
+              Current Scheduled Events (${events.length})
+            </h3>
+            <span class="text-[10px] text-slate-400">Click status to toggle Live / Completed</span>
+          </div>
+
+          ${events.length === 0 ? `
+            <div class="p-4 rounded-xl bg-white/5 border border-white/5 text-center text-xs text-slate-400">
+              No events scheduled yet for this meet. Use the form above to add your first event.
+            </div>
+          ` : `
+            <div class="space-y-2 max-h-96 overflow-y-auto pr-1">
+              ${events.map(ev => {
+                const isLive = ev.status === 'Live Now' || ev.status === 'Live';
+                const isCompleted = ev.status === 'Completed';
+                const statusColor = isLive ? 'bg-red-500 text-white font-bold' : isCompleted ? 'bg-slate-700 text-slate-300' : 'bg-emerald-600/30 text-emerald-300 border border-emerald-500/40';
+
+                return `
+                  <div class="p-3 rounded-xl bg-slate-950/80 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                    <div class="space-y-0.5 flex-1">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-white/10 text-slate-200">
+                          Day ${ev.day || 1} • ${ev.time || 'TBA'} (${ev.session || 'FN'})
+                        </span>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-sports font-bold bg-amber-500/20 text-amber-300">
+                          ${ev.category || 'General'}
+                        </span>
+                        <span class="text-[11px] text-slate-400">📍 ${ev.venue || 'Campus'}</span>
+                      </div>
+                      <div class="font-sports font-bold text-white text-sm pt-0.5">
+                        ${ev.name}
+                      </div>
+                      ${ev.incharge ? `<div class="text-[11px] text-slate-400">🎙️ ${ev.incharge}</div>` : ''}
+                    </div>
+
+                    <div class="flex items-center gap-2 self-end sm:self-auto shrink-0">
+                      <button 
+                        type="button"
+                        onclick="app.toggleAgendaEventStatus('${meetKey}', '${ev.id}')" 
+                        title="Click to toggle status"
+                        class="px-2.5 py-1 rounded-full text-[10px] font-sports font-bold uppercase transition-all ${statusColor} shadow-sm active:scale-95"
+                      >
+                        ${isLive ? '🔴 LIVE NOW' : isCompleted ? '✓ COMPLETED' : '🟢 UPCOMING'}
+                      </button>
+
+                      <button 
+                        type="button"
+                        onclick="app.deleteAgendaEvent('${meetKey}', '${ev.id}')" 
+                        title="Delete Event"
+                        class="w-7 h-7 rounded-lg bg-red-600/20 hover:bg-red-600 text-red-300 hover:text-white border border-red-500/30 flex items-center justify-center transition-colors"
+                      >
+                        🗑️
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      </div>
+    `;
+  }
+
+  saveChiefGuest(meetKey) {
+    if (!this.state[meetKey]) this.state[meetKey] = { events: [] };
+    if (!this.state[meetKey].chiefGuest) this.state[meetKey].chiefGuest = {};
+
+    const name = document.getElementById('admin-cg-name')?.value.trim() || '';
+    const desig = document.getElementById('admin-cg-desig')?.value.trim() || '';
+    const org = document.getElementById('admin-cg-org')?.value.trim() || '';
+    const topic = document.getElementById('admin-cg-topic')?.value.trim() || '';
+
+    this.state[meetKey].chiefGuest = {
+      name,
+      designation: desig,
+      organization: org,
+      topic,
+      badge: meetKey === 'scientificEvents' ? 'Keynote Speaker & Chief Guest' : 'Chief Guest & Special Invitee'
+    };
+
+    this.saveLiveState();
+    alert('✅ Chief Guest details saved and synchronized successfully!');
+    this.render();
+  }
+
+  addAgendaEvent(meetKey) {
+    if (!this.state[meetKey]) this.state[meetKey] = { events: [] };
+    if (!this.state[meetKey].events) this.state[meetKey].events = [];
+
+    const name = document.getElementById('admin-ev-name')?.value.trim();
+    if (!name) {
+      alert('Please enter an event or session title.');
+      return;
+    }
+
+    const cat = document.getElementById('admin-ev-cat')?.value.trim() || 'General';
+    const date = document.getElementById('admin-ev-date')?.value.trim() || '01.12.2026';
+    const day = Number(document.getElementById('admin-ev-day')?.value || 1);
+    const time = document.getElementById('admin-ev-time')?.value.trim() || '10:00 AM';
+    const session = document.getElementById('admin-ev-session')?.value || 'FN';
+    const venue = document.getElementById('admin-ev-venue')?.value.trim() || 'Main Auditorium';
+    const incharge = document.getElementById('admin-ev-incharge')?.value.trim() || '';
+
+    const newEvent = {
+      id: `${meetKey === 'scientificEvents' ? 'sci' : 'cult'}-${Date.now().toString().slice(-4)}`,
+      day,
+      date,
+      session,
+      sessionLabel: session === 'FN' ? 'Forenoon' : 'Afternoon',
+      time,
+      name,
+      category: cat,
+      venue,
+      incharge,
+      status: 'Upcoming'
+    };
+
+    this.state[meetKey].events.push(newEvent);
+    this.saveLiveState();
+    alert(`✅ Event "${name}" added to ${meetKey === 'scientificEvents' ? 'Scientific Meet' : 'Culturals'} agenda!`);
+    this.render();
+  }
+
+  deleteAgendaEvent(meetKey, eventId) {
+    if (!this.state[meetKey] || !this.state[meetKey].events) return;
+    const ev = this.state[meetKey].events.find(e => e.id === eventId);
+    if (!ev) return;
+
+    if (confirm(`Are you sure you want to delete "${ev.name}" from the agenda?`)) {
+      this.state[meetKey].events = this.state[meetKey].events.filter(e => e.id !== eventId);
+      this.saveLiveState();
+      this.render();
+    }
+  }
+
+  toggleAgendaEventStatus(meetKey, eventId) {
+    if (!this.state[meetKey] || !this.state[meetKey].events) return;
+    const ev = this.state[meetKey].events.find(e => e.id === eventId);
+    if (!ev) return;
+
+    // Cycle Upcoming -> Live Now -> Completed -> Upcoming
+    if (ev.status === 'Upcoming') {
+      ev.status = 'Live Now';
+    } else if (ev.status === 'Live Now' || ev.status === 'Live') {
+      ev.status = 'Completed';
+    } else {
+      ev.status = 'Upcoming';
+    }
+
+    this.saveLiveState();
+    this.render();
+  }
+
+  updateEventAnnouncements() {
+    const cHead = document.getElementById('admin-cultural-heading').value;
+    const sHead = document.getElementById('admin-scientific-heading').value;
+
+    this.state.culturalEvents.heading = cHead;
+    this.state.scientificEvents.heading = sHead;
+
+    this.saveState();
+    alert('Event headings updated.');
+    this.render();
+  }
+
+  confirmResetAllScores() {
+    const confirmed = confirm('WARNING: Are you sure you want to reset all house scores and match results to 0?');
+    if (confirmed) {
+      this.schedule.forEach(m => {
+        m.status = 'Upcoming';
+        m.results = { first: null, second: null, third: null };
+        if (m.liveScore) {
+          m.liveScore.scoreA = 0;
+          m.liveScore.scoreB = 0;
+        }
+      });
+      this.state.housesPoints = { brahmos: 0, prithvi: 0, trishul: 0, agni: 0 };
+      this.saveState();
+      alert('All scores reset to zero.');
+      this.render();
+    }
+  }
+
+  renderBottomClinicFooter() {
+    return `
+      <footer class="mt-8 border-t border-white/10 bg-[#030611] px-4 py-6 text-center text-xs text-slate-400 space-y-3">
+        <div class="max-w-xl sm:max-w-2xl md:max-w-4xl mx-auto space-y-2">
+          
+          <div class="font-sports font-black text-sm text-white tracking-widest uppercase">
+            RATHINAM PHYSIOTHERAPY CLINIC
+          </div>
+          <div class="text-[11px] text-amber-400 font-medium">
+            SPECIALISED RECOVERY FROM PAIN AND MOVEMENT PROBLEMS
+          </div>
+          
+          <div class="flex items-center justify-center gap-3 pt-1 flex-wrap">
+            <a href="tel:9585920011" class="inline-flex items-center gap-1.5 bg-white/5 border border-white/15 px-3 py-1 rounded-full text-slate-200 hover:text-white transition-colors">
+              ${ICONS.phone}
+              <span>For Appointments: <strong>95859 20011</strong></span>
+            </a>
+            <span class="inline-flex items-center gap-1.5 text-slate-400 text-[11px]">
+              ${ICONS.clock}
+              <span>CONSULTATION HOURS: 09:00 am - 05:00 pm</span>
+            </span>
+          </div>
+
+          <div class="pt-3 border-t border-white/5 text-[10px] text-slate-500">
+            RCP IMPULSE ’26 • Rathinam College of Physiotherapy, Coimbatore • All Rights Reserved
+          </div>
+        </div>
+      </footer>
+    `;
+  }
+
+  renderMobileBottomNavigation() {
+    const isAct = (v) => this.currentView === v;
+    return `
+      <!-- Mobile Bottom Navigation Bar (Ergonomic Thumb Bar with Safe-Area) -->
+      <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#050814]/92 backdrop-blur-2xl border-t border-amber-500/20 shadow-[0_-8px_30px_rgba(0,0,0,0.85)] pt-1.5 pb-[max(env(safe-area-inset-bottom,0px),0.5rem)] px-1.5">
+        <div class="w-full grid grid-cols-5 text-center font-sports">
+          <!-- Home -->
+          <button 
+            onclick="app.navigateTo('/')" 
+            class="py-1 px-0.5 transition-all flex flex-col items-center justify-center relative ${isAct('home') ? 'text-amber-400 font-black' : 'text-slate-400 hover:text-slate-200'}"
+          >
+            <div class="w-5 h-5 mb-0.5 flex items-center justify-center ${isAct('home') ? 'filter drop-shadow-[0_0_8px_#f59e0b]' : ''}">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="${isAct('home') ? '2.5' : '1.8'}" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+              </svg>
+            </div>
+            <span class="text-[10px] tracking-wider uppercase">Home</span>
+            ${isAct('home') ? '<span class="w-1 h-1 rounded-full bg-amber-400 shadow-[0_0_6px_#f59e0b] mt-0.5"></span>' : '<span class="w-1 h-1 mt-0.5"></span>'}
+          </button>
+          
+          <!-- Sports -->
+          <button 
+            onclick="app.navigateTo('/sports')" 
+            class="py-1 px-0.5 transition-all flex flex-col items-center justify-center relative ${isAct('sports') ? 'text-amber-400 font-black' : 'text-slate-400 hover:text-slate-200'}"
+          >
+            <div class="w-5 h-5 mb-0.5 flex items-center justify-center ${isAct('sports') ? 'filter drop-shadow-[0_0_8px_#f59e0b]' : ''}">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="${isAct('sports') ? '2.5' : '1.8'}" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                <path d="M4 22h16"></path>
+                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+              </svg>
+            </div>
+            <span class="text-[10px] tracking-wider uppercase">Sports</span>
+            ${isAct('sports') ? '<span class="w-1 h-1 rounded-full bg-amber-400 shadow-[0_0_6px_#f59e0b] mt-0.5"></span>' : '<span class="w-1 h-1 mt-0.5"></span>'}
+          </button>
+          
+          <!-- Culturals -->
+          <button 
+            onclick="app.navigateTo('/culturals')" 
+            class="py-1 px-0.5 transition-all flex flex-col items-center justify-center relative ${isAct('culturals') ? 'text-amber-400 font-black' : 'text-slate-400 hover:text-slate-200'}"
+          >
+            <div class="w-5 h-5 mb-0.5 flex items-center justify-center ${isAct('culturals') ? 'filter drop-shadow-[0_0_8px_#f59e0b]' : ''}">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="${isAct('culturals') ? '2.5' : '1.8'}" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2l2.5 8.5L23 11l-8.5 2.5L12 22l-2.5-8.5L1 11l8.5-2.5z"></path>
+              </svg>
+            </div>
+            <span class="text-[10px] tracking-wider uppercase">Cultural</span>
+            ${isAct('culturals') ? '<span class="w-1 h-1 rounded-full bg-amber-400 shadow-[0_0_6px_#f59e0b] mt-0.5"></span>' : '<span class="w-1 h-1 mt-0.5"></span>'}
+          </button>
+          
+          <!-- Scientific -->
+          <button 
+            onclick="app.navigateTo('/scientific')" 
+            class="py-1 px-0.5 transition-all flex flex-col items-center justify-center relative ${isAct('scientific') ? 'text-amber-400 font-black' : 'text-slate-400 hover:text-slate-200'}"
+          >
+            <div class="w-5 h-5 mb-0.5 flex items-center justify-center ${isAct('scientific') ? 'filter drop-shadow-[0_0_8px_#f59e0b]' : ''}">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="${isAct('scientific') ? '2.5' : '1.8'}" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"></path>
+                <path d="M8.5 2h7"></path>
+                <path d="M7 16h10"></path>
+              </svg>
+            </div>
+            <span class="text-[10px] tracking-wider uppercase">Science</span>
+            ${isAct('scientific') ? '<span class="w-1 h-1 rounded-full bg-amber-400 shadow-[0_0_6px_#f59e0b] mt-0.5"></span>' : '<span class="w-1 h-1 mt-0.5"></span>'}
+          </button>
+
+          <!-- Admin -->
+          <button 
+            onclick="app.navigateTo('/admin')" 
+            class="py-1 px-0.5 transition-all flex flex-col items-center justify-center relative ${isAct('admin') ? 'text-amber-400 font-black' : 'text-slate-400 hover:text-slate-200'}"
+          >
+            <div class="w-5 h-5 mb-0.5 flex items-center justify-center ${isAct('admin') ? 'filter drop-shadow-[0_0_8px_#f59e0b]' : ''}">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="${isAct('admin') ? '2.5' : '1.8'}" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </div>
+            <span class="text-[10px] tracking-wider uppercase">Admin</span>
+            ${isAct('admin') ? '<span class="w-1 h-1 rounded-full bg-amber-400 shadow-[0_0_6px_#f59e0b] mt-0.5"></span>' : '<span class="w-1 h-1 mt-0.5"></span>'}
+          </button>
+        </div>
+      </nav>
+    `;
+  }
+
+
+  /* ----------------- 8. OFFICIAL PHOTO GALLERY & TV HIGHLIGHTS ----------------- */
+  getTvPhotos() {
+    if (!this.state || !this.state.gallery || !this.state.gallery.tvAccess) return [];
+    return (this.state.gallery.photos || []).filter(p => p.published && p.showInTv);
+  }
+
+  getTvSlideList() {
+    const list = [
+      { idx: 0, label: '🏆 Standings & Medals' },
+      { idx: 1, label: '📅 Today Matches' },
+      { idx: 2, label: '🦅 Brahmos' },
+      { idx: 3, label: '🛡️ Prithvi' },
+      { idx: 4, label: '🔱 Trishul' },
+      { idx: 5, label: '🔥 Agni' }
+    ];
+    if (this.getTvPhotos().length > 0) {
+      list.push({ idx: 6, label: '📸 Event Moments' });
+    }
+    return list;
+  }
+
+  renderTvSlideGallery() {
+    const photos = this.getTvPhotos();
+    if (!photos || photos.length === 0) return '';
+    const photo = photos[this.tvGalleryPhotoIndex % photos.length];
+    return `
+      <div class="w-full max-w-5xl h-full flex flex-col justify-center items-center animate-in fade-in zoom-in-95 duration-500">
+        <div class="relative w-full h-[66vh] max-h-[620px] rounded-3xl overflow-hidden border-2 border-amber-500/50 shadow-[0_0_60px_rgba(0,0,0,0.95)] bg-black/90 flex items-center justify-center group">
+          <img 
+            src="${photo.url}" 
+            alt="${photo.event}" 
+            class="w-full h-full object-contain filter drop-shadow-2xl" 
+          />
+
+          <!-- Downside Event Highlight Banner (Requested: mention event downside) -->
+          <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black via-black/85 to-transparent p-6 sm:p-8 pt-16 text-left">
+            <div class="flex items-center gap-2.5 mb-2">
+              <span class="px-3.5 py-1 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-sports font-black text-xs uppercase tracking-wider shadow">
+                📸 STADIUM MOMENTS
+              </span>
+              <span class="px-3 py-1 rounded-full bg-white/20 text-white font-sports font-bold text-xs uppercase tracking-wider backdrop-blur-md">
+                ${photo.category || 'Sports'}
+              </span>
+            </div>
+            <h2 class="font-sports font-black text-2xl sm:text-4xl text-white tracking-wide uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
+              ${photo.event}
+            </h2>
+            ${photo.caption ? `<p class="text-sm sm:text-base text-amber-200/90 font-medium mt-1 font-sports">${photo.caption}</p>` : ''}
+            <div class="text-xs text-slate-400 font-sports mt-2">
+              Rathinam College of Physiotherapy &bull; Official Meet Gallery
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  setGalleryFilter(cat) {
+    this.galleryCategoryFilter = cat;
+    this.render();
+  }
+
+  openLightbox(photoId) {
+    const g = this.state.gallery || { photos: [] };
+    const p = (g.photos || []).find(item => item.id === photoId);
+    if (!p) return;
+    this.activeLightboxPhoto = p;
+    this.render();
+  }
+
+  closeLightbox() {
+    this.activeLightboxPhoto = null;
+    this.render();
+  }
+
+  renderLightboxModal() {
+    const p = this.activeLightboxPhoto;
+    if (!p) return '';
+    return `
+      <div class="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex flex-col justify-between p-4 sm:p-6 animate-in fade-in duration-200">
+        <!-- Top Bar -->
+        <div class="flex items-center justify-between z-10">
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-sports font-bold uppercase tracking-wider">
+              ${p.category || 'Event Moment'}
+            </span>
+            ${p.showInTv ? '<span class="text-xs font-sports text-red-400 font-bold bg-red-950/60 px-2.5 py-0.5 rounded-full border border-red-500/30">📺 TV Carousel</span>' : ''}
+          </div>
+          <button 
+            onclick="app.closeLightbox()" 
+            class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-xl flex items-center justify-center transition-all"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Image Center -->
+        <div class="flex-1 flex items-center justify-center overflow-hidden my-4">
+          <img 
+            src="${p.url}" 
+            alt="${p.event}" 
+            class="max-w-full max-h-[75vh] object-contain rounded-2xl shadow-2xl filter drop-shadow-[0_0_30px_rgba(0,0,0,0.9)]" 
+          />
+        </div>
+
+        <!-- Downside Event Info -->
+        <div class="max-w-3xl mx-auto w-full text-center space-y-1.5 z-10 bg-black/70 p-4 rounded-2xl border border-white/10 backdrop-blur-md">
+          <h2 class="font-sports font-black text-xl sm:text-2xl text-white uppercase tracking-wider">
+            ${p.event}
+          </h2>
+          ${p.caption ? `<p class="text-xs sm:text-sm text-slate-300 font-medium">${p.caption}</p>` : ''}
+          <div class="text-[11px] text-amber-400 font-sports">
+            Rathinam College of Physiotherapy &bull; RCP IMPULSE '26
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  renderGalleryView() {
+    const g = this.state.gallery || { published: false, tvAccess: false, photos: [] };
+    const photos = (g.photos || []).filter(p => p.published || this.isAdminAuthenticated);
+    const filter = this.galleryCategoryFilter || 'ALL';
+
+    const filteredPhotos = filter === 'ALL' 
+      ? photos 
+      : photos.filter(p => (p.category || '').toUpperCase() === filter.toUpperCase());
+
+    return `
+      <div class="space-y-6 animate-in fade-in duration-300 pb-12">
+        <!-- HEADER -->
+        <div class="text-center space-y-2 pt-2">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-sports font-black uppercase tracking-widest shadow">
+            <span>📸 CAPTURED MOMENTS</span>
+          </div>
+          <h1 class="font-sports font-black text-2xl sm:text-3xl md:text-4xl text-white tracking-wide uppercase">
+            Official Event Photo Gallery
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-300 font-medium max-w-xl mx-auto">
+            Live captures, sports clashes & event moments from RCP IMPULSE '26.
+          </p>
+        </div>
+
+        ${!g.published && !this.isAdminAuthenticated ? `
+          <!-- UNPUBLISHED / ACCESS NOT GIVEN STATE -->
+          <div class="glass-card rounded-3xl p-8 sm:p-12 border border-white/15 bg-black/60 shadow-2xl text-center space-y-4 max-w-xl mx-auto">
+            <div class="w-16 h-16 mx-auto rounded-full bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-3xl">
+              📸
+            </div>
+            <h3 class="font-sports font-black text-lg sm:text-xl text-white uppercase tracking-wider">
+              Photo Gallery Opening Soon
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Official event photos will be published here by the media team as matches and cultural performances conclude. Stay tuned!
+            </p>
+            <button 
+              onclick="app.navigateTo('/')" 
+              class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-sports font-black text-xs uppercase tracking-wider transition-all shadow-lg active:scale-95"
+            >
+              Back to Home
+            </button>
+          </div>
+        ` : `
+          <!-- CATEGORY FILTERS -->
+          <div class="flex items-center justify-center flex-wrap gap-2 pt-1">
+            ${['ALL', 'Sports', 'Culturals', 'Scientific'].map(cat => `
+              <button 
+                onclick="app.setGalleryFilter('${cat}')" 
+                class="px-3.5 py-1.5 rounded-xl text-xs font-sports font-bold tracking-wider uppercase transition-all ${filter.toUpperCase() === cat.toUpperCase() ? 'bg-amber-500 text-slate-950 shadow-[0_0_12px_#f59e0b]' : 'bg-white/10 hover:bg-white/20 text-slate-300'}"
+              >
+                ${cat}
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- PHOTO GRID -->
+          ${filteredPhotos.length === 0 ? `
+            <div class="text-center py-16 text-slate-400 font-sports text-sm">
+              No photos published in this category yet.
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              ${filteredPhotos.map((p) => `
+                <div 
+                  class="glass-card rounded-2xl overflow-hidden border border-white/15 bg-black/80 shadow-xl group hover:border-amber-400/50 transition-all cursor-pointer flex flex-col justify-between"
+                  onclick="app.openLightbox('${p.id}')"
+                >
+                  <!-- Photo Container -->
+                  <div class="relative w-full h-56 sm:h-64 overflow-hidden bg-slate-950 flex items-center justify-center">
+                    <img 
+                      src="${p.url}" 
+                      alt="${p.event}" 
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                      loading="lazy" 
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/25 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+                    
+                    <!-- Top Category Badge -->
+                    <div class="absolute top-3 left-3">
+                      <span class="px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/20 text-amber-300 font-sports font-bold text-[10px] tracking-wider uppercase">
+                        ${p.category || 'General'}
+                      </span>
+                    </div>
+
+                    ${p.showInTv ? `
+                      <div class="absolute top-3 right-3">
+                        <span class="px-2 py-0.5 rounded-full bg-red-600/90 text-white font-sports font-bold text-[9px] tracking-wider uppercase flex items-center gap-1 shadow">
+                          <span>📺 TV ACTIVE</span>
+                        </span>
+                      </div>
+                    ` : ''}
+                  </div>
+
+                  <!-- Downside Event Section (Mention event downside as requested) -->
+                  <div class="p-4 bg-gradient-to-b from-black/80 to-slate-950 border-t border-white/10 space-y-1">
+                    <h3 class="font-sports font-black text-sm sm:text-base text-white tracking-wide uppercase line-clamp-1 group-hover:text-amber-400 transition-colors">
+                      ${p.event}
+                    </h3>
+                    ${p.caption ? `
+                      <p class="text-xs text-slate-300 font-medium line-clamp-2 leading-relaxed">
+                        ${p.caption}
+                      </p>
+                    ` : ''}
+                    <div class="pt-2 flex items-center justify-between text-[10px] text-slate-400 font-sports">
+                      <span>Rathinam Physiotherapy</span>
+                      <span class="text-amber-400 font-bold group-hover:underline">Tap to Zoom 🔍</span>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        `}
+
+        <!-- LIGHTBOX MODAL -->
+        ${this.activeLightboxPhoto ? this.renderLightboxModal() : ''}
+      </div>
+    `;
+  }
+
+  renderAdminGalleryController() {
+    const g = this.state.gallery || { published: false, tvAccess: false, photos: [] };
+    const photos = g.photos || [];
+
+    return `
+      <div class="glass-card rounded-2xl p-4 sm:p-5 border border-amber-500/30 bg-black/70 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2 pb-2 border-b border-white/10">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">📸</span>
+            <h2 class="font-sports font-black text-sm sm:text-base text-white uppercase tracking-wider">
+              Live Event Photo Gallery & TV Highlights Controller
+            </h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-sports font-bold text-slate-300">Total Photos: ${photos.length}</span>
+          </div>
+        </div>
+
+        <!-- Master Toggles -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <!-- Public Portal Access -->
+          <div class="p-3.5 rounded-xl border ${g.published ? 'border-emerald-500/50 bg-emerald-950/20' : 'border-red-500/40 bg-red-950/20'} flex items-center justify-between">
+            <div>
+              <div class="font-sports font-black text-xs uppercase text-white flex items-center gap-2">
+                <span>Public Portal Gallery</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-mono ${g.published ? 'bg-emerald-500 text-slate-950 font-bold' : 'bg-red-500 text-white'}">
+                  ${g.published ? 'PUBLISHED' : 'LOCKED'}
+                </span>
+              </div>
+              <div class="text-[11px] text-slate-300 mt-0.5">
+                ${g.published ? 'Visitors can view photo gallery' : 'Hidden from public visitors'}
+              </div>
+            </div>
+            <button 
+              onclick="app.toggleGalleryPublish()" 
+              class="px-3 py-1.5 rounded-lg text-xs font-sports font-bold transition-all shadow ${g.published ? 'bg-red-600 hover:bg-red-500 text-white' : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black'}"
+            >
+              ${g.published ? 'Hide Gallery' : 'Publish Gallery'}
+            </button>
+          </div>
+
+          <!-- TV Stadium Access -->
+          <div class="p-3.5 rounded-xl border ${g.tvAccess ? 'border-amber-500/50 bg-amber-950/20' : 'border-slate-700 bg-slate-900/50'} flex items-center justify-between">
+            <div>
+              <div class="font-sports font-black text-xs uppercase text-white flex items-center gap-2">
+                <span>TV Stadium Broadcast</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-mono ${g.tvAccess ? 'bg-amber-400 text-slate-950 font-bold' : 'bg-slate-700 text-slate-300'}">
+                  ${g.tvAccess ? 'TV ACTIVE' : 'TV OFF'}
+                </span>
+              </div>
+              <div class="text-[11px] text-slate-300 mt-0.5">
+                ${g.tvAccess ? 'Cycling photos on Teachmint X TV' : 'Excluded from TV carousel'}
+              </div>
+            </div>
+            <button 
+              onclick="app.toggleGalleryTvAccess()" 
+              class="px-3 py-1.5 rounded-lg text-xs font-sports font-bold transition-all shadow ${g.tvAccess ? 'bg-slate-700 hover:bg-slate-600 text-white' : 'bg-amber-500 hover:bg-amber-400 text-slate-950 font-black'}"
+            >
+              ${g.tvAccess ? 'Disable on TV' : 'Enable on TV'}
+            </button>
+          </div>
+        </div>
+
+        <!-- ADD NEW PHOTO FORM -->
+        <div class="p-4 rounded-xl border border-white/15 bg-white/5 space-y-3">
+          <div class="font-sports font-black text-xs sm:text-sm text-amber-400 uppercase tracking-wider flex items-center gap-2">
+            <span>➕ Upload & Add New Event Photo</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-sports font-bold uppercase tracking-wider text-slate-300 mb-1">
+                Event Name (Mentioned on downside of photo) *
+              </label>
+              <input 
+                id="gallery-event-input" 
+                type="text" 
+                placeholder="e.g. Volleyball Finals (Brahmos vs Trishul)" 
+                class="w-full bg-slate-950 border border-white/20 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" 
+              />
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-sports font-bold uppercase tracking-wider text-slate-300 mb-1">
+                Event Category *
+              </label>
+              <select 
+                id="gallery-category-select" 
+                class="w-full bg-slate-950 border border-white/20 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400"
+              >
+                <option value="Sports">🏆 Sports Meet</option>
+                <option value="Culturals">🎭 Cultural Fest</option>
+                <option value="Scientific">🤝 Scientific Meet</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-sports font-bold uppercase tracking-wider text-slate-300 mb-1">
+              Photo Caption / Moment Description
+            </label>
+            <input 
+              id="gallery-caption-input" 
+              type="text" 
+              placeholder="e.g. Match point winning moment in set 3!" 
+              class="w-full bg-slate-950 border border-white/20 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" 
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+            <div>
+              <label class="block text-[11px] font-sports font-bold uppercase tracking-wider text-slate-300 mb-1">
+                Choose Photo from Phone / Computer *
+              </label>
+              <input 
+                id="gallery-file-input" 
+                type="file" 
+                accept="image/*" 
+                onchange="app.handleGalleryFilePreview(event)"
+                class="w-full text-xs text-slate-400 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-sports file:font-bold file:bg-amber-500 file:text-slate-950 hover:file:bg-amber-400 cursor-pointer" 
+              />
+              
+              <!-- Instant Smart Compression & Preview Box -->
+              <div id="gallery-compression-status" class="hidden mt-2 p-2.5 rounded-xl border border-emerald-500/40 bg-emerald-950/30 flex items-center gap-3 animate-in fade-in duration-200">
+                <img id="gallery-preview-img" class="w-14 h-14 object-cover rounded-lg border border-white/20 shrink-0 bg-black" src="" alt="Preview" />
+                <div class="text-xs min-w-0">
+                  <div class="font-sports font-black text-emerald-300 flex items-center gap-1.5">
+                    <span>⚡ SMART 4G COMPRESSION ACTIVE</span>
+                  </div>
+                  <div id="gallery-compression-info" class="text-[11px] text-slate-300 mt-0.5 font-mono">
+                    Optimizing photo...
+                  </div>
+                </div>
+              </div>
+              <div class="text-[10px] text-slate-400 mt-1">OR paste external Image URL below:</div>
+              <input 
+                id="gallery-url-input" 
+                type="text" 
+                placeholder="https://example.com/photo.jpg or assets/photo.jpg" 
+                class="w-full mt-1 bg-slate-950 border border-white/20 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-amber-400" 
+              />
+            </div>
+
+            <div class="space-y-2">
+              <label class="flex items-center gap-2 cursor-pointer bg-black/40 p-2 rounded-xl border border-white/10">
+                <input id="gallery-show-tv-checkbox" type="checkbox" checked class="w-4 h-4 text-amber-500 rounded bg-slate-900 border-white/20" />
+                <span class="text-xs font-sports font-bold text-slate-200">Include in TV Stadium Broadcast Slides</span>
+              </label>
+
+              <button 
+                onclick="app.submitNewGalleryPhoto()" 
+                class="w-full py-2.5 bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-sports font-black text-xs uppercase tracking-wider rounded-xl shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2"
+              >
+                <span>➕ Add Photo to Live Gallery</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- UPLOADED PHOTOS MANAGEMENT LIST -->
+        <div class="space-y-2 pt-2">
+          <div class="font-sports font-black text-xs text-white uppercase tracking-wider">
+            Uploaded Photos (${photos.length})
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+            ${photos.map((p) => `
+              <div class="p-2.5 rounded-xl border border-white/15 bg-black/60 flex gap-3 items-center">
+                <img src="${p.url}" alt="${p.event}" class="w-16 h-16 object-cover rounded-lg border border-white/10 shrink-0" />
+                <div class="flex-1 min-w-0">
+                  <div class="font-sports font-black text-xs text-white truncate">${p.event}</div>
+                  <div class="text-[10px] text-amber-300 font-sports">${p.category || 'General'}</div>
+                  <div class="text-[10px] text-slate-400 truncate">${p.caption || ''}</div>
+                  <div class="flex items-center gap-2 mt-1.5">
+                    <button 
+                      onclick="app.togglePhotoTvAccess('${p.id}')" 
+                      class="text-[9px] px-2 py-0.5 rounded font-sports font-bold ${p.showInTv ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-400'}"
+                    >
+                      ${p.showInTv ? '📺 TV ON' : '📺 TV OFF'}
+                    </button>
+                    <button 
+                      onclick="app.deleteGalleryPhoto('${p.id}')" 
+                      class="text-[9px] px-2 py-0.5 rounded bg-red-600/80 hover:bg-red-600 text-white font-sports font-bold"
+                    >
+                      🗑️ Delete
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+      </div>
+    `;
+  }
+
+  toggleGalleryPublish() {
+    if (!this.state.gallery) {
+      this.state.gallery = { published: true, tvAccess: true, photos: [] };
+    }
+    this.state.gallery.published = !this.state.gallery.published;
+    this.saveState();
+    this.render();
+  }
+
+  toggleGalleryTvAccess() {
+    if (!this.state.gallery) {
+      this.state.gallery = { published: true, tvAccess: true, photos: [] };
+    }
+    this.state.gallery.tvAccess = !this.state.gallery.tvAccess;
+    this.saveState();
+    this.render();
+  }
+
+  togglePhotoTvAccess(photoId) {
+    if (!this.state.gallery || !this.state.gallery.photos) return;
+    const p = this.state.gallery.photos.find(item => item.id === photoId);
+    if (p) {
+      p.showInTv = !p.showInTv;
+      this.saveState();
+      this.render();
+    }
+  }
+
+  deleteGalleryPhoto(photoId) {
+    if (!confirm('Are you sure you want to delete this photo from the gallery?')) return;
+    if (!this.state.gallery || !this.state.gallery.photos) return;
+    this.state.gallery.photos = this.state.gallery.photos.filter(item => item.id !== photoId);
+    this.saveState();
+    this.render();
+  }
+
+  /* ----------------- CLIENT-SIDE CANVAS PHOTO COMPRESSION (GROUND 4G OPTIMIZER) ----------------- */
+  compressImageFile(file, maxWidth = 1280, maxHeight = 1280, quality = 0.82) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = reject;
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onerror = reject;
+        img.onload = () => {
+          let width = img.width;
+          let height = img.height;
+
+          if (width > height) {
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+          } else {
+            if (height > maxHeight) {
+              width = Math.round((width * maxHeight) / height);
+              height = maxHeight;
+            }
+          }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(img, 0, 0, width, height);
+
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', quality);
+          resolve({
+            dataUrl: compressedDataUrl,
+            originalSize: file.size,
+            compressedSize: Math.round((compressedDataUrl.length * 3) / 4),
+            width,
+            height
+          });
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async handleGalleryFilePreview(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+
+    const statusBox = document.getElementById('gallery-compression-status');
+    const previewImg = document.getElementById('gallery-preview-img');
+    const infoText = document.getElementById('gallery-compression-info');
+
+    if (statusBox) statusBox.classList.remove('hidden');
+    if (infoText) infoText.innerHTML = '⚡ Compressing photo for high-speed ground 4G...';
+
+    try {
+      const result = await this.compressImageFile(file);
+      this.stagedCompressedImage = result.dataUrl;
+
+      if (previewImg) previewImg.src = result.dataUrl;
+      const origMb = (result.originalSize / (1024 * 1024)).toFixed(2);
+      const compKb = (result.compressedSize / 1024).toFixed(0);
+      const ratio = Math.max(0, Math.round((1 - result.compressedSize / result.originalSize) * 100));
+
+      if (infoText) {
+        infoText.innerHTML = `Original: <span class="text-amber-300">${origMb} MB</span> ➔ Compressed: <span class="text-emerald-300 font-bold">${compKb} KB</span> (${ratio}% smaller! High-Speed HD for Mobile & TV)`;
+      }
+    } catch (err) {
+      console.warn('Compression preview error:', err);
+    }
+  }
+
+  async submitNewGalleryPhoto() {
+    const eventInput = document.getElementById('gallery-event-input');
+    const catSelect = document.getElementById('gallery-category-select');
+    const capInput = document.getElementById('gallery-caption-input');
+    const fileInput = document.getElementById('gallery-file-input');
+    const urlInput = document.getElementById('gallery-url-input');
+    const tvCheckbox = document.getElementById('gallery-show-tv-checkbox');
+
+    const eventName = eventInput ? eventInput.value.trim() : '';
+    const category = catSelect ? catSelect.value : 'Sports';
+    const caption = capInput ? capInput.value.trim() : '';
+    const showInTv = tvCheckbox ? tvCheckbox.checked : true;
+    const directUrl = urlInput ? urlInput.value.trim() : '';
+
+    if (!eventName) {
+      alert('Please enter the Event Name (this is displayed on the downside of the photo)!');
+      return;
+    }
+
+    const savePhoto = (imgUrl) => {
+      if (!this.state.gallery) {
+        this.state.gallery = { published: true, tvAccess: true, photos: [] };
+      }
+      if (!this.state.audioMaster) {
+        this.state.audioMaster = { isPlaying: false, volume: 80, updatedAt: Date.now() };
+      }
+      this.applyRemoteAudioState();
+      this.checkAndPlayAnnouncementChime(true);
+      if (!this.state.gallery.photos) {
+        this.state.gallery.photos = [];
+      }
+
+      const newPhoto = {
+        id: 'photo-' + Date.now(),
+        event: eventName,
+        category: category,
+        caption: caption,
+        url: imgUrl,
+        published: true,
+        showInTv: showInTv,
+        timestamp: Date.now()
+      };
+
+      this.state.gallery.photos.unshift(newPhoto);
+      this.stagedCompressedImage = null;
+      this.saveState();
+      this.render();
+      alert('✅ Photo successfully optimized and added to the live gallery!');
+    };
+
+    if (this.stagedCompressedImage) {
+      // Use pre-compressed high-speed image
+      savePhoto(this.stagedCompressedImage);
+    } else if (fileInput && fileInput.files && fileInput.files[0]) {
+      // Compress on the fly before saving
+      try {
+        const res = await this.compressImageFile(fileInput.files[0]);
+        savePhoto(res.dataUrl);
+      } catch (err) {
+        alert('Could not process photo file: ' + err.message);
+      }
+    } else if (directUrl) {
+      savePhoto(directUrl);
+    } else {
+      alert('Please select an image file to upload OR paste an image URL!');
+    }
+  }
+
+
+  /* ----------------- 9. CENTRAL STADIUM AUDIO & REMOTE VOLUME CONTROLLER ----------------- */
+  applyRemoteAudioState() {
+    if (!this.state || !this.state.audioMaster) return;
+    const { isPlaying, volume } = this.state.audioMaster;
+
+    if (!this.audio) {
+      this.audio = new Audio('assets/theme-song.mp3');
+      this.audio.loop = true;
+    }
+
+    // Apply synchronized volume (0.0 to 1.0)
+    const targetVol = Math.max(0, Math.min(100, volume !== undefined ? volume : 80)) / 100;
+    this.audio.volume = targetVol;
+
+    // Apply synchronized play / pause
+    if (isPlaying) {
+      if (this.audio.paused) {
+        this.audio.play().then(() => {
+          this.isPlayingAudio = true;
+          this.updateAudioButtonState();
+        }).catch(() => {
+          // Awaiting user gesture on some browsers
+        });
+      } else {
+        this.isPlayingAudio = true;
+        this.updateAudioButtonState();
+      }
+    } else {
+      if (!this.audio.paused) {
+        this.audio.pause();
+      }
+      this.isPlayingAudio = false;
+      this.updateAudioButtonState();
+    }
+  }
+
+  setMasterAudioPlay(playState) {
+    if (!this.state.audioMaster) {
+      this.state.audioMaster = { isPlaying: false, volume: 80, updatedAt: Date.now() };
+    }
+    this.state.audioMaster.isPlaying = playState;
+    this.state.audioMaster.updatedAt = Date.now();
+    
+    // Apply locally immediately
+    this.applyRemoteAudioState();
+    
+    // Broadcast to all other devices & save
+    this.saveState();
+    this.render();
+  }
+
+  setMasterVolume(newVolume) {
+    const vol = parseInt(newVolume, 10);
+    if (isNaN(vol)) return;
+
+    if (!this.state.audioMaster) {
+      this.state.audioMaster = { isPlaying: false, volume: 80, updatedAt: Date.now() };
+    }
+    this.state.audioMaster.volume = vol;
+    this.state.audioMaster.updatedAt = Date.now();
+
+    // Apply locally immediately
+    if (this.audio) {
+      this.audio.volume = Math.max(0, Math.min(100, vol)) / 100;
+    }
+
+    // Update volume label in admin
+    const lbl = document.getElementById('master-vol-percent-label');
+    if (lbl) lbl.innerText = vol + '%';
+
+    // Debounced broadcast to avoid spamming network while dragging slider
+    if (this.volumeSyncTimeout) clearTimeout(this.volumeSyncTimeout);
+    this.volumeSyncTimeout = setTimeout(() => {
+      this.saveState();
+      console.log(`[AUDIO MASTER] Broadcasted new stadium volume (${vol}%) to all devices!`);
+    }, 250);
+  }
+
+  renderAdminAudioController() {
+    const am = this.state.audioMaster || { isPlaying: false, volume: 80 };
+    const vol = am.volume !== undefined ? am.volume : 80;
+    const isPlaying = !!am.isPlaying;
+
+    let volLabel = 'Normal (Comfortable)';
+    if (vol === 0) volLabel = 'Muted';
+    else if (vol <= 30) volLabel = 'Soft Background';
+    else if (vol <= 70) volLabel = 'Auditorium Level';
+    else if (vol <= 95) volLabel = 'Stadium Loud';
+    else volLabel = 'MAX STADIUM POWER 📢';
+
+    return `
+      <div class="glass-card rounded-2xl p-4 sm:p-5 border border-amber-500/40 bg-gradient-to-br from-amber-950/30 via-black/85 to-slate-950 shadow-2xl space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2 pb-2.5 border-b border-white/10">
+          <div class="flex items-center gap-2.5">
+            <span class="w-3.5 h-3.5 rounded-full ${isPlaying ? 'bg-emerald-400 animate-ping shadow-[0_0_12px_#34d399]' : 'bg-amber-400'}"></span>
+            <div>
+              <h2 class="font-sports font-black text-sm sm:text-base text-white uppercase tracking-wider flex items-center gap-2">
+                <span>🎵 Central Stadium Audio & Master Volume Controller</span>
+              </h2>
+              <p class="text-[11px] text-slate-300">
+                Control celebration music and volume across all student phones, Teachmint TV, and stage speakers simultaneously!
+              </p>
+            </div>
+          </div>
+          <span class="text-[10px] font-mono px-2.5 py-0.5 rounded font-bold uppercase ${isPlaying ? 'bg-emerald-500 text-slate-950' : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'}">
+            ${isPlaying ? 'BROADCASTING SOUND LIVE 🔊' : 'AUDIO PAUSED ⏸️'}
+          </span>
+        </div>
+
+        <!-- Master Play / Pause Buttons -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button 
+            onclick="app.setMasterAudioPlay(true)" 
+            class="py-3 px-4 rounded-xl font-sports font-black text-xs uppercase tracking-wider transition-all shadow-lg flex items-center justify-center gap-2 ${isPlaying ? 'bg-emerald-500 text-slate-950 shadow-[0_0_20px_rgba(16,185,129,0.4)] ring-2 ring-emerald-300 scale-[1.01]' : 'bg-emerald-600/60 hover:bg-emerald-500 text-white'}"
+          >
+            <span>▶️ Play Music on All Devices</span>
+          </button>
+
+          <button 
+            onclick="app.setMasterAudioPlay(false)" 
+            class="py-3 px-4 rounded-xl font-sports font-black text-xs uppercase tracking-wider transition-all shadow-lg flex items-center justify-center gap-2 ${!isPlaying ? 'bg-amber-500 text-slate-950 shadow-[0_0_20px_rgba(245,158,11,0.4)] ring-2 ring-amber-300 scale-[1.01]' : 'bg-white/10 hover:bg-white/20 text-slate-300'}"
+          >
+            <span>⏸️ Pause Music on All Devices</span>
+          </button>
+        </div>
+
+        <!-- Master Volume Range Slider -->
+        <div class="p-4 rounded-xl border border-white/10 bg-black/60 space-y-2.5">
+          <div class="flex items-center justify-between text-xs font-sports font-bold">
+            <span class="text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
+              <span>🔊 Master Stadium Volume Control</span>
+            </span>
+            <div class="flex items-center gap-2">
+              <span class="text-amber-400 font-mono text-base font-black" id="master-vol-percent-label">${vol}%</span>
+              <span class="text-[11px] text-slate-400 font-normal">(${volLabel})</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span class="text-sm">🔈</span>
+            <input 
+              type="range" 
+              min="0" 
+              max="100" 
+              value="${vol}" 
+              oninput="app.setMasterVolume(this.value)" 
+              class="w-full h-2.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-amber-400 focus:outline-none" 
+            />
+            <span class="text-base">📢</span>
+          </div>
+
+          <!-- Quick Volume Presets -->
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-1.5">
+            <span class="text-[10px] font-sports font-bold text-slate-400 uppercase">Presets:</span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${[
+                { label: 'Mute', val: 0 },
+                { label: 'Soft (25%)', val: 25 },
+                { label: 'Normal (50%)', val: 50 },
+                { label: 'Loud (80%)', val: 80 },
+                { label: 'MAX (100%)', val: 100 }
+              ].map(p => `
+                <button 
+                  onclick="app.setMasterVolume(${p.val}); app.render();" 
+                  class="px-2.5 py-1 rounded-lg text-[10px] font-sports font-bold uppercase transition-all ${vol === p.val ? 'bg-amber-500 text-slate-950 font-black shadow' : 'bg-white/10 hover:bg-white/20 text-slate-300'}"
+                >
+                  ${p.label}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="text-[11px] text-slate-400 font-sports flex items-center justify-between px-1">
+          <span>Official Track: <b>RCP Impulse '26 Celebration Anthem</b></span>
+          <span class="text-emerald-400">⚡ Live Sync Active</span>
+        </div>
+      </div>
+    `;
+  }
+
+
+  /* ----------------- 10. ANNOUNCEMENT ALERT CHIME (STRICTLY ONCE PER NOTICE) ----------------- */
+  checkAndPlayAnnouncementChime(isInitial = false) {
+    const ann = this.state?.flashAnnouncement;
+    if (!ann || !ann.active || !ann.text || !ann.timestamp) return;
+
+    // If initial page load and the notice was posted over 2 minutes ago, don't blast sound on entry
+    if (isInitial && (Date.now() - ann.timestamp > 120000)) {
+      this.lastHandledAnnouncementTime = ann.timestamp;
+      try {
+        localStorage.setItem('rcp_last_handled_announcement', String(ann.timestamp));
+      } catch (e) {}
+      return;
+    }
+
+    // STRICT ONCE-ONLY TRIGGER: only chime if timestamp is strictly newer than last played
+    if (ann.timestamp > this.lastHandledAnnouncementTime) {
+      this.lastHandledAnnouncementTime = ann.timestamp;
+      try {
+        localStorage.setItem('rcp_last_handled_announcement', String(ann.timestamp));
+      } catch (e) {}
+
+      try {
+        if (!this.announcementAudio) {
+          this.announcementAudio = new Audio('assets/announcement-chime.mp3');
+        }
+        this.announcementAudio.currentTime = 0;
+        this.announcementAudio.volume = 1.0;
+        
+        // Play the chime audio exactly once
+        this.announcementAudio.play().then(() => {
+          console.log('[IMPULSE ALERT] Played official announcement alert sound!');
+        }).catch((err) => {
+          console.warn('[IMPULSE ALERT] Sound play waiting for user tap/interaction:', err);
+        });
+      } catch (err) {
+        console.warn('Announcement chime error:', err);
+      }
+    }
+  }
+
+  
+  /* ----------------- IOS & ANDROID BULLETPROOF AUDIO UNLOCKER ----------------- */
+  setupGlobalAudioUnlocker() {
+    const unlockHandler = () => {
+      this.unlockAudioContext();
+      window.removeEventListener('touchstart', unlockHandler);
+      window.removeEventListener('touchend', unlockHandler);
+      window.removeEventListener('click', unlockHandler);
+      window.removeEventListener('keydown', unlockHandler);
+    };
+
+    window.addEventListener('touchstart', unlockHandler, { passive: true, once: true });
+    window.addEventListener('touchend', unlockHandler, { passive: true, once: true });
+    window.addEventListener('click', unlockHandler, { passive: true, once: true });
+    window.addEventListener('keydown', unlockHandler, { passive: true, once: true });
+  }
+
+  unlockAudioContext() {
+    if (this.isAudioUnlocked) return;
+    this.isAudioUnlocked = true;
+    console.log('[IMPULSE Audio] User gesture detected — unlocking audio on iOS & Android');
+
+    // 1. Prime announcement chime with silent playback
+    if (this.announcementAudio) {
+      try {
+        const prevVol = this.announcementAudio.volume;
+        this.announcementAudio.volume = 0;
+        const playPromise = this.announcementAudio.play();
+        if (playPromise && playPromise.then) {
+          playPromise.then(() => {
+            this.announcementAudio.pause();
+            this.announcementAudio.currentTime = 0;
+            this.announcementAudio.volume = prevVol > 0 ? prevVol : 1.0;
+            console.log('[IMPULSE Audio] Announcement chime unlocked and ready for async triggers!');
+            
+            // If an announcement was waiting while locked, play it now!
+            if (this.pendingAnnouncementChime) {
+              this.pendingAnnouncementChime = false;
+              this.playAnnouncementChimeNow();
+            }
+          }).catch((err) => {
+            console.warn('[IMPULSE Audio] Announcement chime priming:', err);
+          });
+        }
+      } catch (e) {}
+    }
+
+    // 2. Resume Web Audio API context if suspended
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) {
+        if (!this.audioCtx) this.audioCtx = new AudioCtx();
+        if (this.audioCtx.state === 'suspended') {
+          this.audioCtx.resume();
+        }
+      }
+    } catch (e) {}
+
+    // 3. Remove pending sound prompt banner if visible
+    const banner = document.getElementById('sound-arming-banner');
+    if (banner) {
+      banner.classList.add('opacity-0', 'translate-y-4');
+      setTimeout(() => banner.remove(), 400);
+    }
+
+    // 4. If remote stadium music is marked active, start it
+    this.applyRemoteAudioState();
+  }
+
+  playAnnouncementChimeNow() {
+    try {
+      if (!this.announcementAudio) {
+        this.announcementAudio = new Audio('assets/announcement-chime.mp3');
+      }
+      this.announcementAudio.currentTime = 0;
+      this.announcementAudio.volume = 1.0;
+      const playPromise = this.announcementAudio.play();
+      if (playPromise && playPromise.then) {
+        playPromise.then(() => {
+          console.log('[IMPULSE ALERT] Official announcement chime played successfully!');
+        }).catch((err) => {
+          console.warn('[IMPULSE ALERT] Audio play was blocked by browser policy:', err);
+          this.pendingAnnouncementChime = true;
+          this.showSoundArmingPrompt();
+        });
+      }
+    } catch (err) {
+      console.warn('Announcement chime error:', err);
+    }
+  }
+
+  showSoundArmingPrompt() {
+    if (document.getElementById('sound-arming-banner')) return;
+    const banner = document.createElement('div');
+    banner.id = 'sound-arming-banner';
+    banner.className = 'fixed bottom-20 left-4 right-4 sm:left-auto sm:right-6 sm:w-80 z-50 bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 p-3.5 rounded-2xl shadow-[0_10px_35px_rgba(245,158,11,0.5)] border border-yellow-200 flex items-center justify-between gap-3 cursor-pointer transition-all duration-500 animate-bounce';
+    banner.innerHTML = `
+      <div class="flex items-center gap-2.5">
+        <span class="text-xl">🔔</span>
+        <div>
+          <div class="font-sports font-black text-xs uppercase tracking-wider">NEW ANNOUNCEMENT!</div>
+          <div class="text-[11px] font-semibold text-slate-900 leading-tight">Tap here to hear announcement chime</div>
+        </div>
+      </div>
+      <span class="text-xs font-bold bg-slate-950 text-amber-400 px-2.5 py-1 rounded-full uppercase">Tap</span>
+    `;
+    banner.onclick = () => {
+      this.unlockAudioContext();
+    };
+    document.body.appendChild(banner);
+  }
+
+  bindEvents() {
+    const splash = document.getElementById('splash-screen');
+    if (splash) {
+      splash.onclick = () => {
+        if (this.splashPhase === 1) {
+          // Trigger Fullscreen, start song, and open portal
+          this.startCelebrationAndOpen();
+        } else {
+          this.dismissSplash();
+        }
+      };
+    }
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => {
+    window.app = new ImpulseApp();
+  });
+} else {
+  window.app = new ImpulseApp();
+}

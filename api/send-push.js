@@ -9,7 +9,7 @@ import { URL } from 'url';
 
 const VAPID_PUBLIC_KEY = 'BPom_ehY5EsA1K6RXTv0BOsnvwNbQSaq4PRVyW7u7Sxwvm-oplsn6T9zqSLuOFtZijdE-JHpoh4cNM-Xi47bOeA';
 const VAPID_PRIVATE_KEY = 'NtN4GhapZJwiUDWudZO60SPk_SpJIrWUK8HLMWPQD64';
-const VAPID_SUBJECT = 'https://impulse26.vercel.app';
+const VAPID_SUBJECT = 'mailto:principal@rathinamcollege.edu.in';
 
 function base64UrlToBuffer(b64url) {
   let b64 = b64url.replace(/-/g, '+').replace(/_/g, '/');
@@ -19,6 +19,32 @@ function base64UrlToBuffer(b64url) {
 
 function bufferToBase64Url(buf) {
   return buf.toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+// Convert OpenSSL / Node DER signature to IEEE P1363 (64 bytes: R(32) || S(32)) required by RFC 7515 & Google FCM
+function derToRaw(derSig) {
+  if (derSig.length === 64) return derSig;
+  let offset = 2;
+  if (derSig[1] & 0x80) offset += (derSig[1] & 0x7f);
+
+  offset++; // 0x02
+  let rLen = derSig[offset++];
+  let r = derSig.subarray(offset, offset + rLen);
+  offset += rLen;
+
+  offset++; // 0x02
+  let sLen = derSig[offset++];
+  let s = derSig.subarray(offset, offset + sLen);
+
+  if (r.length === 33 && r[0] === 0) r = r.subarray(1);
+  if (s.length === 33 && s[0] === 0) s = s.subarray(1);
+
+  const rawR = Buffer.alloc(32);
+  r.copy(rawR, 32 - r.length);
+  const rawS = Buffer.alloc(32);
+  s.copy(rawS, 32 - s.length);
+
+  return Buffer.concat([rawR, rawS]);
 }
 
 // Convert VAPID raw private key (32 bytes) to PKCS#8 DER for Node crypto.sign
@@ -35,21 +61,19 @@ function getVapidPrivateKeyObject() {
 }
 
 function createVapidJwt(audience) {
-  const header = { typ: 'JWT', alg: 'ES256' };
+  const header = JSON.stringify({ typ: 'JWT', alg: 'ES256' });
   const exp = Math.floor(Date.now() / 1000) + 12 * 3600;
-  const payload = { aud: audience, exp: exp, sub: VAPID_SUBJECT };
+  const payload = JSON.stringify({ aud: audience, exp: exp, sub: VAPID_SUBJECT });
 
-  const encHeader = bufferToBase64Url(Buffer.from(JSON.stringify(header)));
-  const encPayload = bufferToBase64Url(Buffer.from(JSON.stringify(payload)));
+  const encHeader = bufferToBase64Url(Buffer.from(header));
+  const encPayload = bufferToBase64Url(Buffer.from(payload));
   const signingInput = `${encHeader}.${encPayload}`;
 
   const privKey = getVapidPrivateKeyObject();
-  const sig = crypto.sign('SHA256', Buffer.from(signingInput), {
-    key: privKey,
-    dssSignature: 'ieee-p1363'
-  });
+  const derSig = crypto.sign('SHA256', Buffer.from(signingInput), privKey);
+  const rawSig = derToRaw(derSig);
 
-  return `${signingInput}.${bufferToBase64Url(sig)}`;
+  return `${signingInput}.${bufferToBase64Url(rawSig)}`;
 }
 
 // RFC 8291 Content Encryption for Web Push (aes128gcm)

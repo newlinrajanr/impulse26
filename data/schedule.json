@@ -1,0 +1,274 @@
+[
+  {
+    "id": "sp-01",
+    "day": 1,
+    "date": "30.11.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "Kabaddi (Men)",
+    "category": "Men",
+    "status": "Upcoming",
+    "liveScore": null,
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null
+    }
+  },
+  {
+    "id": "sp-02",
+    "day": 1,
+    "date": "30.11.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "Throwball (Women)",
+    "category": "Women",
+    "status": "Upcoming",
+    "liveScore": null,
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null
+    }
+  },
+  {
+    "id": "sp-03",
+    "day": 1,
+    "date": "30.11.2026",
+    "session": "AN",
+    "sessionLabel": "Afternoon",
+    "time": "1:45 PM",
+    "name": "Kabaddi (Women)",
+    "category": "Women",
+    "status": "Upcoming",
+    "liveScore": null,
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null
+    }
+  },
+  {
+    "id": "sp-04",
+    "day": 1,
+    "date": "30.11.2026",
+    "session": "AN",
+    "sessionLabel": "Afternoon",
+    "time": "1:45 PM",
+    "name": "Volleyball (Men)",
+    "category": "Men",
+    "status": "Upcoming",
+    "liveScore": null,
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null
+    }
+  },
+  {
+    "id": "sp-05",
+    "day": 2,
+    "date": "01.12.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "Chess (Men)",
+    "category": "Men",
+    "status": "Upcoming",
+    "liveScore": null,
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null
+    }
+  },
+  {
+    "id": "sp-06",
+    "day": 2,
+    "date": "01.12.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "Carrom (Women)",
+    "category": "Women",
+    "status": "Upcoming",
+    "liveScore": null,
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null
+    }
+  },
+  {
+    "id": "sp-07",
+    "day": 2,
+    "date": "01.12.2026",
+    "session": "AN",
+    "sessionLabel": "Afternoon",
+    "time": "1:45 PM",
+    "name": "Carrom (Men)",
+    "category": "Men",
+    "status": "Upcoming",
+    "liveScore": null,
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null
+    }
+  },
+  {
+    "id": "sp-08",
+    "day": 2,
+    "date": "01.12.2026",
+    "session": "AN",
+    "sessionLabel": "Afternoon",
+    "time": "1:45 PM",
+    "name": "Chess (Women)",
+    "category": "Women",
+    "status": "Upcoming",
+    "liveScore": null,
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null
+    }
+  },
+  {
+    "id": "sp-09",
+    "day": 3,
+    "date": "02.12.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "Football 5's (Men)",
+    "category": "Men",
+    "status": "Upcoming",
+    "liveScore": null,
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null
+    }
+  },
+  {
+    "id": "sp-10",
+    "day": 3,
+    "date": "02.12.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "Badminton (Men)",
+    "category": "Men",
+    "status": "Upcoming",
+    "liveScore": null,
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null
+    }
+  },
+  {
+    "id": "sp-11",
+    "day": 3,
+    "date": "02.12.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "Badminton (Women)",
+    "category": "Women",
+    "status": "Upcoming",
+    "liveScore": null,
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null
+    }
+  },
+  {
+    "id": "sp-12",
+    "day": 3,
+    "date": "02.12.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "Badminton (Mixed)",
+    "category": "Mixed",
+    "status": "Upcoming",
+    "liveScore": null,
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null
+    }
+  },
+  {
+    "id": "sp-13",
+    "day": 3,
+    "date": "02.12.2026",
+    "session": "AN",
+    "sessionLabel": "Afternoon",
+    "time": "1:45 PM",
+    "name": "Cricket (Men)",
+    "category": "Men",
+    "status": "Upcoming",
+    "liveScore": null,
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null
+    }
+  },
+  {
+    "id": "sp-14",
+    "day": 4,
+    "date": "03.12.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "Tennikoit (Women)",
+    "category": "Women",
+    "status": "Upcoming",
+    "liveScore": null,
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null
+    }
+  },
+  {
+    "id": "sp-15",
+    "day": 4,
+    "date": "03.12.2026",
+    "session": "AN",
+    "sessionLabel": "Afternoon",
+    "time": "1:45 PM",
+    "name": "Kho-Kho (Women)",
+    "category": "Women",
+    "status": "Upcoming",
+    "liveScore": null,
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null
+    }
+  },
+  {
+    "id": "sp-16",
+    "day": 5,
+    "date": "04.12.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "Athletics (Men and Women)",
+    "category": "Athletics",
+    "status": "Upcoming",
+    "liveScore": null,
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null
+    }
+  }
+]

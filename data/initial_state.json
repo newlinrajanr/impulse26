@@ -1,0 +1,177 @@
+{
+  "pointsSettings": {
+    "first": 5,
+    "second": 3,
+    "third": 1
+  },
+  "culturalEvents": {
+    "heading": "RCP IMPULSE '26 CULTURALS",
+    "subtitle": "Grand Annual Cultural Extravaganza & Talent Fest",
+    "dates": "02.12.2026 - 03.12.2026",
+    "chiefGuest": {
+      "name": "",
+      "designation": "",
+      "organization": "",
+      "badge": "Chief Guest & Special Invitee",
+      "topic": ""
+    },
+    "events": [
+      {
+        "id": "cult-01",
+        "day": 2,
+        "date": "02.12.2026",
+        "session": "AN",
+        "sessionLabel": "Afternoon",
+        "time": "02:00 PM",
+        "name": "Grand Cultural Inauguration & Prayer Dance",
+        "category": "Ceremony",
+        "venue": "Main Auditorium",
+        "incharge": "Cultural Committee",
+        "status": "Upcoming"
+      },
+      {
+        "id": "cult-02",
+        "day": 2,
+        "date": "02.12.2026",
+        "session": "AN",
+        "sessionLabel": "Afternoon",
+        "time": "03:15 PM",
+        "name": "Solo & Duet Singing (Classical & Western)",
+        "category": "Music",
+        "venue": "Main Auditorium",
+        "incharge": "Music Club",
+        "status": "Upcoming"
+      },
+      {
+        "id": "cult-03",
+        "day": 3,
+        "date": "03.12.2026",
+        "session": "FN",
+        "sessionLabel": "Forenoon",
+        "time": "10:00 AM",
+        "name": "Inter-House Thematic Group Dance Battle",
+        "category": "Dance",
+        "venue": "Open Stage",
+        "incharge": "Choreography Panel",
+        "status": "Upcoming"
+      },
+      {
+        "id": "cult-04",
+        "day": 3,
+        "date": "03.12.2026",
+        "session": "AN",
+        "sessionLabel": "Afternoon",
+        "time": "02:30 PM",
+        "name": "Grand Variety Show, Mime & Awards Night",
+        "category": "Variety",
+        "venue": "Main Auditorium",
+        "incharge": "Student Council",
+        "status": "Upcoming"
+      }
+    ]
+  },
+  "scientificEvents": {
+    "heading": "RCP IMPULSE '26 SCIENTIFIC SYMPOSIUM",
+    "subtitle": "Innovations & Evidence-Based Practice in Physiotherapy",
+    "dates": "01.12.2026 - 02.12.2026",
+    "chiefGuest": {
+      "name": "",
+      "designation": "",
+      "organization": "",
+      "badge": "Keynote Speaker & Chief Guest",
+      "topic": ""
+    },
+    "events": [
+      {
+        "id": "sci-01",
+        "day": 1,
+        "date": "01.12.2026",
+        "session": "FN",
+        "sessionLabel": "Forenoon",
+        "time": "09:30 AM",
+        "name": "Inaugural Keynote Address: Robotic Gait & AI in Neuro-Rehab",
+        "category": "Keynote Lecture",
+        "venue": "Convention Hall",
+        "incharge": "Scientific Committee",
+        "status": "Upcoming"
+      },
+      {
+        "id": "sci-02",
+        "day": 1,
+        "date": "01.12.2026",
+        "session": "FN",
+        "sessionLabel": "Forenoon",
+        "time": "11:00 AM",
+        "name": "Scientific Paper Presentations (Cardiopulmonary & Ortho)",
+        "category": "Oral Presentation",
+        "venue": "Seminar Hall 1",
+        "incharge": "Faculty Jury Panel",
+        "status": "Upcoming"
+      },
+      {
+        "id": "sci-03",
+        "day": 1,
+        "date": "01.12.2026",
+        "session": "AN",
+        "sessionLabel": "Afternoon",
+        "time": "02:00 PM",
+        "name": "Sports Physiotherapy & Biomechanics Poster Showcase",
+        "category": "Poster Contest",
+        "venue": "Convention Foyer",
+        "incharge": "Scientific Committee",
+        "status": "Upcoming"
+      },
+      {
+        "id": "sci-04",
+        "day": 2,
+        "date": "02.12.2026",
+        "session": "FN",
+        "sessionLabel": "Forenoon",
+        "time": "10:00 AM",
+        "name": "Clinical Case Series & Hands-on Rehab Symposium",
+        "category": "Symposium",
+        "venue": "Convention Hall",
+        "incharge": "Senior Consultants",
+        "status": "Upcoming"
+      }
+    ]
+  },
+  "housesPoints": {
+    "brahmos": 0,
+    "prithvi": 0,
+    "trishul": 0,
+    "agni": 0
+  },
+  "pointsHistory": {
+    "brahmos": [
+      0
+    ],
+    "prithvi": [
+      0
+    ],
+    "trishul": [
+      0
+    ],
+    "agni": [
+      0
+    ]
+  },
+  "results": [],
+  "liveMatch": null,
+  "flashAnnouncement": {
+    "active": false,
+    "sender": "FROM THE PRINCIPAL'S DESK",
+    "text": "",
+    "timestamp": 0
+  },
+  "gallery": {
+    "published": true,
+    "tvAccess": true,
+    "photos": []
+  },
+  "audioMaster": {
+    "isPlaying": false,
+    "volume": 80,
+    "updatedAt": 1732800000000
+  }
+}

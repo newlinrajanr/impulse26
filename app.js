@@ -2726,57 +2726,9 @@ class ImpulseApp {
             </button>
           </nav>
 
-          <!-- Top Action Buttons (Mobile Touch-Swipable Row + Desktop/TV Expanded) -->
+          <!-- Top Action Buttons (Arranged: Instagram, Facebook, TV Mode, Gallery, Music, Admin) -->
           <div class="flex items-center gap-1.5 sm:gap-2 md:gap-2.5 lg:gap-3 overflow-x-auto no-scrollbar scroll-smooth py-1 max-w-[calc(100vw-165px)] sm:max-w-none shrink-0">
-            <!-- Audio Music Toggle Button -->
-            <button 
-              id="audio-toggle-btn"
-              onclick="app.toggleAudio()" 
-              title="Music On/Off"
-              class="nav-action-btn w-8 h-8 sm:w-9 sm:h-9 md:w-11 md:h-11 lg:w-12 lg:h-12 shrink-0 rounded-full ${this.isPlayingAudio ? 'bg-amber-500 text-slate-950 font-bold shadow-[0_0_14px_#f59e0b]' : 'bg-white/5 hover:bg-white/10 text-slate-300'} border border-white/10 flex items-center justify-center transition-all"
-            >
-              ${this.isPlayingAudio ? ICONS.music : ICONS.musicMute}
-            </button>
-
-            <!-- Push Notifications Bell Button (Mobile & Desktop) -->
-            <button 
-              onclick="app.enablePushNotifications()" 
-              title="Turn On Mobile Notifications"
-              class="nav-action-btn w-8 h-8 sm:w-9 sm:h-9 md:w-11 md:h-11 lg:w-12 lg:h-12 shrink-0 rounded-full bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 flex items-center justify-center transition-all active:scale-95"
-            >
-              <span class="text-xs sm:text-sm md:text-base lg:text-lg">🔔</span>
-            </button>
-
-            <!-- Replay Intro -->
-            <button 
-              onclick="app.replaySplash()" 
-              title="Cinematic Intro"
-              class="nav-action-btn w-8 h-8 sm:w-9 sm:h-9 md:w-11 md:h-11 lg:w-12 lg:h-12 shrink-0 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-300 transition-colors"
-            >
-              ${ICONS.sparkle}
-            </button>
-
-            <!-- TV Broadcast Mode Button for Teachmint X TV (Icon Only) -->
-            <button 
-              onclick="app.startTvBroadcastMode()" 
-              title="Teachmint X TV Mode"
-              class="nav-action-btn w-8 h-8 sm:w-9 sm:h-9 md:w-11 md:h-11 lg:w-12 lg:h-12 shrink-0 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 flex items-center justify-center shadow-md active:scale-95 transition-all"
-            >
-              ${ICONS.tv}
-            </button>
-
-            <!-- Gallery Button (Visible if Published or Admin) -->
-            ${(this.state?.gallery?.published || this.isAdminAuthenticated) ? `
-              <button 
-                onclick="app.navigateTo('/gallery')" 
-                title="Event Photo Gallery"
-                class="nav-action-btn w-8 h-8 sm:w-9 sm:h-9 md:w-11 md:h-11 lg:w-12 lg:h-12 shrink-0 rounded-full ${this.currentView === 'gallery' ? 'bg-amber-500 text-slate-950 font-bold shadow-[0_0_14px_#f59e0b]' : 'bg-white/5 hover:bg-white/10 text-slate-300'} border border-white/10 flex items-center justify-center transition-all"
-              >
-                ${ICONS.gallery}
-              </button>
-            ` : ''}
-
-            <!-- Official Instagram Account (Opens @rathinam_physio directly in new tab) -->
+            <!-- 1. Official Instagram Account (Opens @rathinam_physio directly in new tab) -->
             <a 
               href="https://www.instagram.com/rathinam_physio?cnvx=cHlhdmt1OWl0NDI0" 
               target="_blank" 
@@ -2787,7 +2739,7 @@ class ImpulseApp {
               ${ICONS.instagram}
             </a>
 
-            <!-- Official Facebook Account (Opens Facebook directly in new tab) -->
+            <!-- 2. Official Facebook Account (Opens Facebook directly in new tab) -->
             <a 
               href="https://www.facebook.com/profile.php?id=61597082188070" 
               target="_blank" 
@@ -2798,16 +2750,37 @@ class ImpulseApp {
               ${ICONS.facebook}
             </a>
 
-            <!-- Share Button -->
+            <!-- 3. TV Broadcast Mode Button for Teachmint X TV (Icon Only) -->
             <button 
-              onclick="app.shareWebsite()" 
-              title="Share Portal"
-              class="nav-action-btn w-8 h-8 sm:w-9 sm:h-9 md:w-11 md:h-11 lg:w-12 lg:h-12 shrink-0 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-300 transition-colors"
+              onclick="app.startTvBroadcastMode()" 
+              title="Teachmint X TV Mode"
+              class="nav-action-btn w-8 h-8 sm:w-9 sm:h-9 md:w-11 md:h-11 lg:w-12 lg:h-12 shrink-0 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 flex items-center justify-center shadow-md active:scale-95 transition-all"
             >
-              ${ICONS.share}
+              ${ICONS.tv}
             </button>
 
-            <!-- Admin Button -->
+            <!-- 4. Gallery Button (Visible if Published or Admin) -->
+            ${(this.state?.gallery?.published || this.isAdminAuthenticated) ? `
+              <button 
+                onclick="app.navigateTo('/gallery')" 
+                title="Event Photo Gallery"
+                class="nav-action-btn w-8 h-8 sm:w-9 sm:h-9 md:w-11 md:h-11 lg:w-12 lg:h-12 shrink-0 rounded-full ${this.currentView === 'gallery' ? 'bg-amber-500 text-slate-950 font-bold shadow-[0_0_14px_#f59e0b]' : 'bg-white/5 hover:bg-white/10 text-slate-300'} border border-white/10 flex items-center justify-center transition-all"
+              >
+                ${ICONS.gallery}
+              </button>
+            ` : ''}
+
+            <!-- 5. Audio Music Toggle Button -->
+            <button 
+              id="audio-toggle-btn"
+              onclick="app.toggleAudio()" 
+              title="Music On/Off"
+              class="nav-action-btn w-8 h-8 sm:w-9 sm:h-9 md:w-11 md:h-11 lg:w-12 lg:h-12 shrink-0 rounded-full ${this.isPlayingAudio ? 'bg-amber-500 text-slate-950 font-bold shadow-[0_0_14px_#f59e0b]' : 'bg-white/5 hover:bg-white/10 text-slate-300'} border border-white/10 flex items-center justify-center transition-all"
+            >
+              ${this.isPlayingAudio ? ICONS.music : ICONS.musicMute}
+            </button>
+
+            <!-- 6. Admin Button -->
             <button 
               onclick="app.navigateTo('/admin')" 
               title="Admin Panel"

@@ -5574,8 +5574,8 @@ class ImpulseApp {
               <span class="px-3.5 py-1 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-sports font-black text-xs uppercase tracking-wider shadow">
                 📸 STADIUM MOMENTS
               </span>
-              <span class="px-3 py-1 rounded-full bg-white/20 text-white font-sports font-bold text-xs uppercase tracking-wider backdrop-blur-md">
-                ${photo.category || 'Sports'}
+              <span class="px-3 py-1 rounded-full font-sports font-bold text-xs uppercase tracking-wider backdrop-blur-md ${photo.category && photo.category.toLowerCase().includes('media') ? 'bg-sky-400 text-slate-950 font-black' : 'bg-white/20 text-white'}">
+                ${photo.category && photo.category.toLowerCase().includes('media') ? '📢 MEDIA ANNOUNCEMENT' : (photo.category || 'Sports')}
               </span>
             </div>
             <h2 class="font-sports font-black text-2xl sm:text-4xl text-white tracking-wide uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
@@ -5660,7 +5660,11 @@ class ImpulseApp {
 
     const filteredPhotos = filter === 'ALL' 
       ? photos 
-      : photos.filter(p => (p.category || '').toUpperCase() === filter.toUpperCase());
+      : photos.filter(p => {
+          const cat = (p.category || '').toUpperCase();
+          const target = filter.toUpperCase();
+          return cat === target || (target.includes('MEDIA') && cat.includes('MEDIA'));
+        });
 
     return `
       <div class="space-y-6 animate-in fade-in duration-300 pb-12">
@@ -5699,12 +5703,18 @@ class ImpulseApp {
         ` : `
           <!-- CATEGORY FILTERS -->
           <div class="flex items-center justify-center flex-wrap gap-2 pt-1">
-            ${['ALL', 'Sports', 'Culturals', 'Scientific'].map(cat => `
+            ${[
+              { id: 'ALL', label: 'All Photos' },
+              { id: 'Sports', label: '🏆 Sports' },
+              { id: 'Culturals', label: '🎭 Culturals' },
+              { id: 'Scientific', label: '🤝 Scientific' },
+              { id: 'Media Announcement', label: '📢 Media Announcement' }
+            ].map(cat => `
               <button 
-                onclick="app.setGalleryFilter('${cat}')" 
-                class="px-3.5 py-1.5 rounded-xl text-xs font-sports font-bold tracking-wider uppercase transition-all ${filter.toUpperCase() === cat.toUpperCase() ? 'bg-amber-500 text-slate-950 shadow-[0_0_12px_#f59e0b]' : 'bg-white/10 hover:bg-white/20 text-slate-300'}"
+                onclick="app.setGalleryFilter('${cat.id}')" 
+                class="px-3.5 py-1.5 rounded-xl text-xs font-sports font-bold tracking-wider uppercase transition-all ${filter.toUpperCase() === cat.id.toUpperCase() ? 'bg-amber-500 text-slate-950 shadow-[0_0_12px_#f59e0b]' : 'bg-white/10 hover:bg-white/20 text-slate-300'}"
               >
-                ${cat}
+                ${cat.label}
               </button>
             `).join('')}
           </div>
@@ -5733,8 +5743,8 @@ class ImpulseApp {
                     
                     <!-- Top Category Badge -->
                     <div class="absolute top-3 left-3">
-                      <span class="px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/20 text-amber-300 font-sports font-bold text-[10px] tracking-wider uppercase">
-                        ${p.category || 'General'}
+                      <span class="px-2.5 py-1 rounded-full backdrop-blur-md border font-sports font-bold text-[10px] tracking-wider uppercase ${p.category && p.category.toLowerCase().includes('media') ? 'bg-sky-500/90 text-slate-950 border-sky-300 font-black' : 'bg-black/75 text-amber-300 border-white/20'}">
+                        ${p.category && p.category.toLowerCase().includes('media') ? '📢 MEDIA ANNOUNCEMENT' : (p.category || 'General')}
                       </span>
                     </div>
 
@@ -5867,6 +5877,7 @@ class ImpulseApp {
                 <option value="Sports">🏆 Sports Meet</option>
                 <option value="Culturals">🎭 Cultural Fest</option>
                 <option value="Scientific">🤝 Scientific Meet</option>
+                <option value="Media Announcement">📢 Media Announcement</option>
               </select>
             </div>
           </div>

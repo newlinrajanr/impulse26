@@ -1847,9 +1847,10 @@ class ImpulseApp {
     this.audioCtx = null;
     try {
       this.audio = new Audio('assets/theme-song.mp3');
-      this.audio.loop = true;
+      this.audio.loop = false;
       this.audio.preload = 'auto';
-      this.audio.volume = 0.15; // Default volume: 15%
+      this.audio.volume = 0.25; // Default low background volume: 25%
+      this.audio.onended = () => { this.isPlayingAudio = false; this.updateAudioButtonState(); if (this.state && this.state.audioMaster) this.state.audioMaster.isPlaying = false; };
     } catch (e) {
       this.audio = null;
     }
@@ -2356,11 +2357,12 @@ class ImpulseApp {
     try {
       if (!this.audio) {
         this.audio = new Audio('assets/theme-song.mp3');
-        this.audio.loop = true;
+        this.audio.loop = false;
       }
-      this.audio.volume = 0.15; // Set volume to 15% when pressing RCP logo to enter
+      this.audio.volume = 0.25; // Low background volume: 25% (even if device volume is full)
+      this.audio.onended = () => { this.isPlayingAudio = false; this.updateAudioButtonState(); if (this.state && this.state.audioMaster) this.state.audioMaster.isPlaying = false; };
       if (this.state && this.state.audioMaster) {
-        this.state.audioMaster.volume = 15;
+        this.state.audioMaster.volume = 25;
       }
       this.audio.play().then(() => {
         this.isPlayingAudio = true;
@@ -2425,7 +2427,7 @@ class ImpulseApp {
 
     if (!this.audio) {
       this.audio = new Audio('assets/theme-song.mp3');
-      this.audio.loop = true;
+      this.audio.loop = false;
     }
 
     if (this.isPlayingAudio) {
@@ -6479,11 +6481,11 @@ class ImpulseApp {
 
     if (!this.audio) {
       this.audio = new Audio('assets/theme-song.mp3');
-      this.audio.loop = true;
+      this.audio.loop = false;
     }
 
     // Apply synchronized volume (0.0 to 1.0)
-    const targetVol = Math.max(0, Math.min(100, volume !== undefined ? volume : 15)) / 100;
+    const targetVol = Math.max(0, Math.min(100, volume !== undefined ? volume : 25)) / 100;
     this.audio.volume = targetVol;
 
     // Apply synchronized play / pause
@@ -6551,7 +6553,7 @@ class ImpulseApp {
   }
 
   renderAdminAudioController() {
-    const am = this.state.audioMaster || { isPlaying: false, volume: 15 };
+    const am = this.state.audioMaster || { isPlaying: false, volume: 25 };
     const vol = am.volume !== undefined ? am.volume : 15;
     const isPlaying = !!am.isPlaying;
 

@@ -1784,5 +1784,10 @@
       "logo": "assets/team-logo-agni.png"
     }
   },
-  "timestamp": 1795894746681
+  "timestamp": 1795894746681,
+  "audioMaster": {
+    "isPlaying": false,
+    "volume": 25,
+    "updatedAt": 1732800000000
+  }
 }

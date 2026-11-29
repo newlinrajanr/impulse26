@@ -1,7 +1,7 @@
 // Service Worker for RCP IMPULSE '26 PWA
-// Enables 1-click App Installation on Mobile Phones (Android/iOS) and Smart TVs (Teachmint X)
+// Enables 1-click App Installation and True Background Push Notifications on Mobile (Android & iOS 16.4+) and TV
 
-const CACHE_NAME = 'rcp-impulse-v5';
+const CACHE_NAME = 'rcp-impulse-v6';
 const STATIC_ASSETS = [
   './',
   'index.html',
@@ -57,5 +57,74 @@ self.addEventListener('fetch', (event) => {
         return response;
       })
       .catch(() => caches.match(event.request))
+  );
+});
+
+// ==========================================
+// BACKGROUND WEB PUSH NOTIFICATIONS
+// Wakes up phone even when the app is completely closed
+// ==========================================
+self.addEventListener('push', (event) => {
+  let data = {
+    title: "RCP IMPULSE '26",
+    body: "New official announcement published on the live portal!",
+    icon: "/assets/icon-192.png",
+    badge: "/assets/icon-192.png",
+    url: "/#/"
+  };
+
+  if (event.data) {
+    try {
+      const parsed = event.data.json();
+      data = Object.assign(data, parsed);
+    } catch (e) {
+      data.body = event.data.text() || data.body;
+    }
+  }
+
+  const notificationOptions = {
+    body: data.body,
+    icon: data.icon || '/assets/icon-192.png',
+    badge: data.badge || '/assets/icon-192.png',
+    vibrate: [300, 100, 300, 100, 400],
+    tag: 'rcp-impulse-announcement-' + (data.timestamp || Date.now()),
+    renotify: true,
+    requireInteraction: true,
+    data: {
+      url: data.url || '/#/',
+      timestamp: data.timestamp || Date.now()
+    },
+    actions: [
+      { action: 'open', title: '👀 View Announcement' },
+      { action: 'close', title: 'Dismiss' }
+    ]
+  };
+
+  event.waitUntil(
+    self.registration.showNotification(data.title, notificationOptions)
+  );
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  if (event.action === 'close') return;
+
+  const targetUrl = (event.notification.data && event.notification.data.url) || '/#/';
+
+  event.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+      for (const client of clientList) {
+        if ('focus' in client) {
+          if (client.url.includes(targetUrl) || targetUrl === '/#/') {
+            return client.focus();
+          }
+          client.navigate(targetUrl);
+          return client.focus();
+        }
+      }
+      if (clients.openWindow) {
+        return clients.openWindow(targetUrl);
+      }
+    })
   );
 });

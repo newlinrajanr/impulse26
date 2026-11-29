@@ -2447,6 +2447,7 @@ class ImpulseApp {
       </main>
       ${this.renderBottomClinicFooter()}
       ${this.renderMobileBottomNavigation()}
+      ${this.renderPushPromptBanner()}
     `;
 
     this.bindEvents();
@@ -2594,6 +2595,14 @@ class ImpulseApp {
               ${this.isPlayingAudio ? ICONS.music : ICONS.musicMute}
             </button>
 
+            <!-- Push Notifications Bell Button (Mobile & Desktop) -->
+            <button 
+              onclick="app.enablePushNotifications()" 
+              title="Turn On Mobile Notifications"
+              class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 flex items-center justify-center transition-all active:scale-95 shrink-0"
+            >
+              <span class="text-sm">🔔</span>
+            </button>
             <!-- Replay Intro -->
             <button 
               onclick="app.replaySplash()" 
@@ -4469,13 +4478,13 @@ class ImpulseApp {
             </div>
           </div>
 
-          <div class="flex items-center gap-2 pt-1">
+          <div class="flex flex-wrap items-center gap-2 pt-1">
             <button 
               type="button" 
               onclick="app.publishFlashAnnouncement()" 
-              class="flex-1 py-2.5 bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 active:scale-98 text-white font-sports font-black text-xs uppercase tracking-wider rounded-lg shadow-lg transition-all flex items-center justify-center gap-1.5"
+              class="flex-1 min-w-[200px] py-2.5 bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 active:scale-98 text-white font-sports font-black text-xs uppercase tracking-wider rounded-lg shadow-lg transition-all flex items-center justify-center gap-1.5"
             >
-              <span>📢 Broadcast Announcement Live</span>
+              <span>📢 Broadcast Announcement Live (In-App + Phone Push)</span>
             </button>
             <button 
               type="button" 
@@ -4483,6 +4492,14 @@ class ImpulseApp {
               class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-sports font-bold text-xs uppercase rounded-lg border border-white/10 active:scale-98 transition-all"
             >
               Turn Off / Clear
+            </button>
+            <button 
+              type="button" 
+              onclick="app.sendTestPushAlert()" 
+              class="w-full sm:w-auto px-4 py-2.5 bg-sky-950/80 hover:bg-sky-900 border border-sky-400/40 text-sky-300 font-sports font-bold text-xs uppercase rounded-lg active:scale-98 transition-all flex items-center justify-center gap-1.5"
+              title="Test push notification right now on your phone or device"
+            >
+              <span>🔔 Test Phone Push Notification</span>
             </button>
           </div>
         </div>
@@ -4980,7 +4997,25 @@ class ImpulseApp {
     this.checkAndPlayAnnouncementChime();
 
     this.saveState();
-    alert('📢 Flash announcement published live! Alert chime will sound ONCE on all student phones & TV screens.');
+    
+    // Broadcast background push notification to locked/closed phones:
+    fetch('/api/send-push', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        title: "RCP IMPULSE '26 • " + sender,
+        body: text,
+        icon: '/assets/icon-192.png',
+        url: '/#/',
+        timestamp: newTs
+      })
+    }).then(r => r.json()).then(res => {
+      console.log('[WebPush] Background phone push broadcast result:', res);
+    }).catch(err => {
+      console.warn('[WebPush] Push broadcast notice:', err);
+    });
+
+    alert('📢 Flash announcement published live! Alert chime sounding & phone push notification dispatched to all registered devices.');
     this.render();
   }
 
@@ -6494,6 +6529,143 @@ class ImpulseApp {
       this.unlockAudioContext();
     };
     document.body.appendChild(banner);
+  }
+
+
+  // ==========================================
+  // BACKGROUND WEB PUSH NOTIFICATIONS FOR PHONES
+  // ==========================================
+  urlBase64ToUint8Array(base64String) {
+    const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+    const base64 = (base64String + padding).replace(/\-/g, '+').replace(/_/g, '/');
+    const rawData = window.atob(base64);
+    const outputArray = new Uint8Array(rawData.length);
+    for (let i = 0; i < rawData.length; ++i) {
+      outputArray[i] = rawData.charCodeAt(i);
+    }
+    return outputArray;
+  }
+
+  async enablePushNotifications(silent = false) {
+    if (!('Notification' in window) || !('serviceWorker' in navigator)) {
+      if (!silent) alert('Push notifications are not supported on this browser or platform.');
+      return;
+    }
+
+    if (Notification.permission === 'denied') {
+      if (!silent) alert('Notifications are blocked in your browser settings. Please tap the lock / site settings icon in your browser address bar and set Notifications to "Allow".');
+      return;
+    }
+
+    try {
+      const permission = await Notification.requestPermission();
+      if (permission !== 'granted') {
+        if (!silent) alert('Notification permission was not granted.');
+        return;
+      }
+
+      this.pushSubscribed = true;
+      const reg = await navigator.serviceWorker.ready;
+      const vapidKey = 'BPom_ehY5EsA1K6RXTv0BOsnvwNbQSaq4PRVyW7u7Sxwvm-oplsn6T9zqSLuOFtZijdE-JHpoh4cNM-Xi47bOeA';
+      
+      let sub = await reg.pushManager.getSubscription();
+      if (!sub) {
+        sub = await reg.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: this.urlBase64ToUint8Array(vapidKey)
+        });
+      }
+
+      // Save subscription to server
+      const res = await fetch('/api/push-subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ subscription: sub })
+      });
+      const data = await res.json().catch(() => ({}));
+      console.log('[WebPush] Registered subscription successfully:', data);
+
+      if (!silent) {
+        alert('🔔 Notifications ACTIVE!\n\nYou will now receive live match scores and principal announcements on your phone even when this app is closed!');
+      }
+      this.dismissPushBanner();
+      this.render();
+    } catch (err) {
+      console.warn('[WebPush] Subscription error:', err);
+      if (!silent) {
+        alert('Notice: Could not subscribe to push service: ' + err.message);
+      }
+    }
+  }
+
+  dismissPushBanner() {
+    this.pushBannerDismissed = true;
+    const banner = document.getElementById('push-prompt-banner');
+    if (banner) banner.remove();
+  }
+
+  async sendTestPushAlert() {
+    if (!('Notification' in window)) {
+      alert('Notifications are not supported in this browser.');
+      return;
+    }
+
+    if (Notification.permission !== 'granted') {
+      await this.enablePushNotifications(false);
+      if (Notification.permission !== 'granted') return;
+    }
+
+    try {
+      const reg = await navigator.serviceWorker.ready;
+      let sub = await reg.pushManager.getSubscription();
+
+      const res = await fetch('/api/send-push', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: "RCP IMPULSE '26 • Test Alert",
+          body: "🔔 Success! Background phone notifications are fully active. You will receive updates even when closed.",
+          icon: "/assets/icon-192.png",
+          subscription: sub || undefined
+        })
+      });
+
+      const result = await res.json();
+      if (result.status === 'success' || (result.sent && result.sent > 0)) {
+        alert('✅ Test push alert sent! Look at your phone lock screen or status bar notifications right now.');
+      } else {
+        alert('Test signal dispatched: ' + (result.message || 'Notification queued!'));
+      }
+    } catch (err) {
+      alert('Could not dispatch test push: ' + err.message);
+    }
+  }
+
+  renderPushPromptBanner() {
+    if (typeof Notification === 'undefined' || Notification.permission !== 'default' || this.pushBannerDismissed) {
+      return '';
+    }
+    return `
+      <div id="push-prompt-banner" class="fixed bottom-4 inset-x-4 max-w-lg mx-auto z-50 p-4 rounded-2xl border border-amber-500/50 bg-[#050814]/95 backdrop-blur-xl shadow-[0_10px_30px_rgba(0,0,0,0.8)] flex items-center justify-between gap-3 animate-in slide-in-from-bottom duration-300">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-xl shrink-0">
+            🔔
+          </div>
+          <div class="text-left">
+            <div class="font-sports font-black text-xs text-white uppercase tracking-wider">Enable Live Phone Alerts</div>
+            <div class="text-[11px] text-slate-300">Get match scores & Principal Sir notices even when the app is closed.</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="app.enablePushNotifications()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-sports font-black text-xs uppercase tracking-wider shadow active:scale-95 transition-all">
+            Turn On
+          </button>
+          <button onclick="app.dismissPushBanner()" class="text-xs text-slate-400 hover:text-white px-2 py-1 font-sports uppercase">
+            Later
+          </button>
+        </div>
+      </div>
+    `;
   }
 
   bindEvents() {

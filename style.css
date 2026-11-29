@@ -404,3 +404,18 @@ body {
     height: 26px;
   }
 }
+
+/* ULTRA-HD & HIGH-FIDELITY MEDIA RENDERING */
+img, video {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: high-quality;
+}
+
+.gallery-photo-card img,
+.tv-media-container img,
+.tv-media-container video {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: high-quality;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}

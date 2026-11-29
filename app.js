@@ -6340,7 +6340,7 @@ class ImpulseApp {
   }
 
   /* ----------------- CLIENT-SIDE CANVAS PHOTO COMPRESSION (GROUND 4G OPTIMIZER) ----------------- */
-  compressImageFile(file, maxWidth = 1280, maxHeight = 1280, quality = 0.82) {
+  compressImageFile(file, maxWidth = 2560, maxHeight = 2560, quality = 0.94) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onerror = reject;
@@ -6351,6 +6351,7 @@ class ImpulseApp {
           let width = img.width;
           let height = img.height;
 
+          // Preserve ultra-crisp resolution up to 2560px (2.5K / 4K Retina displays)
           if (width > height) {
             if (width > maxWidth) {
               height = Math.round((height * maxWidth) / width);
@@ -6371,7 +6372,8 @@ class ImpulseApp {
           ctx.imageSmoothingQuality = 'high';
           ctx.drawImage(img, 0, 0, width, height);
 
-          const compressedDataUrl = canvas.toDataURL('image/jpeg', quality);
+          const outputFormat = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+          const compressedDataUrl = canvas.toDataURL(outputFormat, quality);
           resolve({
             dataUrl: compressedDataUrl,
             originalSize: file.size,
@@ -6407,7 +6409,7 @@ class ImpulseApp {
       const ratio = Math.max(0, Math.round((1 - result.compressedSize / result.originalSize) * 100));
 
       if (infoText) {
-        infoText.innerHTML = `Original: <span class="text-amber-300">${origMb} MB</span> ➔ Compressed: <span class="text-emerald-300 font-bold">${compKb} KB</span> (${ratio}% smaller! High-Speed HD for Mobile & TV)`;
+        infoText.innerHTML = `Original: <span class="text-amber-300">${origMb} MB</span> ➔ Compressed: <span class="text-emerald-300 font-bold">${compKb} KB</span> (Full Ultra-HD 2.5K/4K for Retina Mobile & Teachmint TV)`;
       }
     } catch (err) {
       console.warn('Compression preview error:', err);
@@ -7335,7 +7337,7 @@ class ImpulseApp {
     const ytMatch = url.match(/youtu\.be\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]v=([a-zA-Z0-9_-]+)/);
     if (ytMatch) {
       const ytId = ytMatch[1];
-      return `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&mute=0&controls=0&modestbranding=1&rel=0&loop=1&playlist=${ytId}`;
+      return `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&mute=0&controls=0&modestbranding=1&rel=0&loop=1&playlist=${ytId}&vq=hd1080&highres=1`;
     }
 
     return url;
@@ -7379,7 +7381,7 @@ class ImpulseApp {
 
     if (isImg) {
       try {
-        const compressed = await this.compressImageFile(file, 1920, 1080, 0.88);
+        const compressed = await this.compressImageFile(file, 2560, 2560, 0.94);
         this.stagedAdminVideoFile = {
           file: file,
           dataUrl: compressed.dataUrl,
@@ -7387,7 +7389,7 @@ class ImpulseApp {
           name: file.name
         };
         if (statusEl) {
-          statusEl.innerHTML = `✅ Photo Selected: <strong>${file.name}</strong> (${(compressed.size / 1024).toFixed(0)} KB Optimized for TV)`;
+          statusEl.innerHTML = `✅ Photo Selected: <strong>${file.name}</strong> (${(compressed.size / 1024).toFixed(0)} KB Full Ultra-HD Quality)`;
           statusEl.classList.remove('hidden');
         }
       } catch (e) {

@@ -1801,6 +1801,17 @@ const EMBEDDED_STATE = {
     "tvAccess": true,
     "photos": []
   },
+  "tvVideos": [
+    {
+      "id": "vid_1795945761491",
+      "title": "TEAM DISCUSSION",
+      "category": "Media Announcement",
+      "url": "https://drive.google.com/file/d/1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl/view?usp=sharing",
+      "embedUrl": "https://drive.google.com/file/d/1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl/preview?autoplay=1",
+      "showInTv": true,
+      "timestamp": 1795945761491
+    }
+  ],
   "audioMaster": {
     "isPlaying": false,
     "volume": 80,
@@ -1858,6 +1869,7 @@ class ImpulseApp {
     this.activeLightboxPhoto = null;
     this.tvGalleryPhotoIndex = 0;
     this.tvVideoIndex = 0;
+    this.tvHoldSlide = false;
     this.lastHandledAnnouncementTime = Number(localStorage.getItem('rcp_last_handled_announcement') || 0);
     this.announcementAudio = null;
 
@@ -2099,6 +2111,29 @@ class ImpulseApp {
         if (localState) {
           try { this.state = JSON.parse(localState); } catch (e) {}
         }
+      }
+
+      // Permanent Video Storage: Ensure videos added by admin are NEVER wiped out across reloads or exits
+      const permanentVideos = localStorage.getItem('rcp_permanent_tv_videos');
+      if (permanentVideos) {
+        try {
+          const parsedVids = JSON.parse(permanentVideos);
+          if (Array.isArray(parsedVids) && parsedVids.length > 0) {
+            if (!this.state.tvVideos || this.state.tvVideos.length === 0) {
+              this.state.tvVideos = parsedVids;
+            } else {
+              parsedVids.forEach(pv => {
+                if (!this.state.tvVideos.some(v => v.id === pv.id)) {
+                  this.state.tvVideos.push(pv);
+                }
+              });
+            }
+          }
+        } catch (e) {}
+      } else if (this.state.tvVideos && this.state.tvVideos.length > 0) {
+        try {
+          localStorage.setItem('rcp_permanent_tv_videos', JSON.stringify(this.state.tvVideos));
+        } catch (e) {}
       }
 
       if (!this.state.housesPoints) {
@@ -2855,9 +2890,21 @@ class ImpulseApp {
     this.render();
   }
 
+  toggleTvHoldSlide() {
+    this.tvHoldSlide = !this.tvHoldSlide;
+    if (this.tvHoldSlide) {
+      if (this.tvTimer) clearTimeout(this.tvTimer);
+      this.tvTimer = null;
+    } else {
+      this.scheduleNextTvSlide();
+    }
+    this.render();
+  }
+
   scheduleNextTvSlide() {
     if (this.tvTimer) clearTimeout(this.tvTimer);
     if (!this.isTvMode) return;
+    if (this.tvHoldSlide) return; // Video / Current Slide locked on screen, do not auto-advance!
 
     // Auto-advance slides:
     // Slides 0 (Standings) & 1 (Matches): 30s
@@ -2875,7 +2922,7 @@ class ImpulseApp {
     }
 
     this.tvTimer = setTimeout(() => {
-      if (this.isTvMode) {
+      if (this.isTvMode && !this.tvHoldSlide) {
         this.advanceTvSlide();
       }
     }, duration);
@@ -3158,6 +3205,13 @@ class ImpulseApp {
             >
               <span class="hidden sm:inline">Next</span>
               <span>▶</span>
+            </button>
+            <button 
+              onclick="app.toggleTvHoldSlide()" 
+              title="${this.tvHoldSlide ? 'Slide Locked: Click to Resume 75s Auto-Cycle' : 'Click to Lock/Hold Current Slide (Continuous Play)'}"
+              class="px-3 py-1.5 rounded-lg text-xs font-sports font-bold tracking-wider uppercase transition-all active:scale-95 flex items-center gap-1.5 ${this.tvHoldSlide ? 'bg-amber-500 text-slate-950 font-black shadow-[0_0_15px_#f59e0b]' : 'bg-white/10 hover:bg-white/20 text-slate-300'}"
+            >
+              <span>${this.tvHoldSlide ? '🔒 LOCKED ON SCREEN' : '⏸️ HOLD SLIDE'}</span>
             </button>
           </div>
         </div>
@@ -7176,8 +7230,9 @@ class ImpulseApp {
     };
 
     this.state.tvVideos.push(newVideo);
+    try { localStorage.setItem('rcp_permanent_tv_videos', JSON.stringify(this.state.tvVideos)); } catch (e) {}
     this.saveState();
-    alert(`✅ Video "${title}" added to TV Reel! It will now play on the Teachmint TV screen.`);
+    alert(`✅ Video "${title}" added to TV Reel! It will permanently play on the Teachmint TV screen until you delete it.`);
     this.render();
   }
 
@@ -7186,6 +7241,7 @@ class ImpulseApp {
     const v = this.state.tvVideos.find(item => item.id === videoId);
     if (v) {
       v.showInTv = !v.showInTv;
+      try { localStorage.setItem('rcp_permanent_tv_videos', JSON.stringify(this.state.tvVideos)); } catch (e) {}
       this.saveState();
       this.render();
     }
@@ -7193,8 +7249,9 @@ class ImpulseApp {
 
   deleteTvVideo(videoId) {
     if (!this.state.tvVideos) return;
-    if (!confirm('Are you sure you want to remove this video from the TV Reel?')) return;
+    if (!confirm('Are you sure you want to permanently delete this video from the TV Reel?')) return;
     this.state.tvVideos = this.state.tvVideos.filter(item => item.id !== videoId);
+    try { localStorage.setItem('rcp_permanent_tv_videos', JSON.stringify(this.state.tvVideos)); } catch (e) {}
     this.saveState();
     this.render();
   }
@@ -7248,8 +7305,16 @@ class ImpulseApp {
                 OFFICIAL EVENT REEL • HIGH QUALITY 1080P
               </span>
             </div>
-            <div class="text-[11px] font-sports font-extrabold text-slate-200 bg-white/10 px-3.5 py-1 rounded-full border border-white/20 backdrop-blur-md">
-              TEACHMINT BROADCAST
+            <div class="flex items-center gap-2">
+              <button 
+                onclick="app.toggleTvHoldSlide()" 
+                class="text-[11px] font-sports font-black px-3.5 py-1 rounded-full border transition-all active:scale-95 shadow ${this.tvHoldSlide ? 'bg-amber-500 text-slate-950 border-amber-400 font-extrabold shadow-[0_0_12px_#f59e0b]' : 'bg-black/80 text-amber-300 border-amber-500/40 hover:bg-white/10'}"
+              >
+                ${this.tvHoldSlide ? '🔒 VIDEO LOCKED (CONTINUOUS PLAY)' : '🔁 AUTO-CYCLE (CLICK TO LOCK VIDEO)'}
+              </button>
+              <div class="text-[11px] font-sports font-extrabold text-slate-200 bg-white/10 px-3.5 py-1 rounded-full border border-white/20 backdrop-blur-md hidden sm:block">
+                TEACHMINT BROADCAST
+              </div>
             </div>
           </div>
 

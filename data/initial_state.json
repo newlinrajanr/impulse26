@@ -173,5 +173,16 @@
     "isPlaying": false,
     "volume": 80,
     "updatedAt": 1732800000000
-  }
+  },
+  "tvVideos": [
+    {
+      "id": "vid_1795945761491",
+      "title": "TEAM DISCUSSION",
+      "category": "Media Announcement",
+      "url": "https://drive.google.com/file/d/1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl/view?usp=sharing",
+      "embedUrl": "https://drive.google.com/file/d/1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl/preview?autoplay=1",
+      "showInTv": true,
+      "timestamp": 1795945761491
+    }
+  ]
 }

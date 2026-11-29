@@ -3980,28 +3980,6 @@ class ImpulseApp {
           </div>
         </div>
 
-        <div class="glass-card rounded-2xl p-4 sm:p-5 border border-amber-500/30 shadow-2xl relative overflow-hidden">
-          <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
-            <div>
-              <div class="text-[10px] font-sports font-bold uppercase tracking-widest text-amber-400">
-                Official Points Table
-              </div>
-              <h2 class="font-sports font-black text-lg sm:text-xl text-white tracking-wide">
-                HOUSE CHAMPIONSHIP LEADERBOARD
-              </h2>
-            </div>
-            <div class="text-right">
-              <span class="text-[10px] bg-white/10 text-slate-300 px-2 py-0.5 rounded font-mono">
-                Starts at 0 pts
-              </span>
-            </div>
-          </div>
-
-          <div class="space-y-3">
-            ${this.renderLeaderboardBars()}
-          </div>
-        </div>
-
         <!-- OLYMPIC MEDAL TALLY (FEATURE #4) -->
         ${this.renderOlympicMedalTally()}
 

@@ -4998,22 +4998,31 @@ class ImpulseApp {
 
     this.saveState();
     
-    // Broadcast background push notification to locked/closed phones:
-    fetch('/api/send-push', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        title: "RCP IMPULSE '26 • " + sender,
-        body: text,
-        icon: '/assets/icon-192.png',
-        url: '/#/',
-        timestamp: newTs
+    // Broadcast background push notification to all phones:
+    fetch('/api/push-subscribe')
+      .then(r => r.json())
+      .then(subData => {
+        const targets = (subData && subData.subscriptions) || [];
+        return fetch('/api/send-push', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            title: "RCP IMPULSE '26 • " + sender,
+            body: text,
+            icon: '/assets/icon-192.png',
+            url: '/#/',
+            timestamp: newTs,
+            targets: targets
+          })
+        });
       })
-    }).then(r => r.json()).then(res => {
-      console.log('[WebPush] Background phone push broadcast result:', res);
-    }).catch(err => {
-      console.warn('[WebPush] Push broadcast notice:', err);
-    });
+      .then(r => r.json())
+      .then(res => {
+        console.log('[WebPush] Background phone push broadcast result:', res);
+      })
+      .catch(err => {
+        console.warn('[WebPush] Push broadcast notice:', err);
+      });
 
     alert('📢 Flash announcement published live! Alert chime sounding & phone push notification dispatched to all registered devices.');
     this.render();
@@ -6618,6 +6627,20 @@ class ImpulseApp {
     try {
       const reg = await navigator.serviceWorker.ready;
       let sub = await reg.pushManager.getSubscription();
+      if (!sub) {
+        await this.enablePushNotifications(true);
+        sub = await reg.pushManager.getSubscription();
+      }
+
+      // Query any registered targets from server to ensure full broadcast
+      let targets = sub ? [sub] : [];
+      try {
+        const subRes = await fetch('/api/push-subscribe');
+        const subData = await subRes.json();
+        if (subData && Array.isArray(subData.subscriptions) && subData.subscriptions.length > 0) {
+          targets = subData.subscriptions;
+        }
+      } catch (e) {}
 
       const res = await fetch('/api/send-push', {
         method: 'POST',
@@ -6626,7 +6649,8 @@ class ImpulseApp {
           title: "RCP IMPULSE '26 • Test Alert",
           body: "🔔 Success! Background phone notifications are fully active. You will receive updates even when closed.",
           icon: "/assets/icon-192.png",
-          subscription: sub || undefined
+          subscription: sub || undefined,
+          targets: targets
         })
       });
 

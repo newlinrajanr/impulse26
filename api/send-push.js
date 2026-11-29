@@ -1,12 +1,11 @@
 // Vercel Serverless Function: /api/send-push
 // Broadcasts Web Push Notifications to all registered mobile phones (Android / iOS 16.4+) & desktops
-// Complies with RFC 8291 (Web Push Encryption) and RFC 8292 (VAPID)
+// Complies with RFC 8291 (Web Push Encryption aes128gcm) and RFC 8292 (VAPID)
 
 import crypto from 'crypto';
 import https from 'https';
 import http from 'http';
 import { URL } from 'url';
-import { subscriptions } from './push-subscribe.js';
 
 const VAPID_PUBLIC_KEY = 'BPom_ehY5EsA1K6RXTv0BOsnvwNbQSaq4PRVyW7u7Sxwvm-oplsn6T9zqSLuOFtZijdE-JHpoh4cNM-Xi47bOeA';
 const VAPID_PRIVATE_KEY = 'NtN4GhapZJwiUDWudZO60SPk_SpJIrWUK8HLMWPQD64';
@@ -61,20 +60,19 @@ function encryptPayload(payloadText, clientP256dhB64, clientAuthB64) {
   // 1. Generate local ephemeral ECDH keypair
   const localEcdh = crypto.createECDH('prime256v1');
   localEcdh.generateKeys();
-  const localPublicKey = localEcdh.getPublicKey(); // 65 bytes uncompressed
+  const localPublicKey = localEcdh.getPublicKey(); // 65 bytes uncompressed (0x04...)
 
-  // 2. Compute shared ECDH secret
+  // 2. Compute shared ECDH secret (32 bytes)
   const sharedSecret = localEcdh.computeSecret(clientPublicKey);
 
-  // 3. Derive IKM using HKDF
+  // 3. Derive IKM using HKDF: authInfo = "WebPush: info\0" || client_pub || server_pub
   const authInfo = Buffer.concat([Buffer.from('WebPush: info\0', 'utf8'), clientPublicKey, localPublicKey]);
   const ikm = crypto.hkdfSync('sha256', sharedSecret, clientAuth, authInfo, 32);
 
-  // 4. Derive CEK and Nonce
+  // 4. Derive CEK (16 bytes) and Nonce (12 bytes) using random 16-byte salt
   const salt = crypto.randomBytes(16);
-  const prk = crypto.hkdfSync('sha256', ikm, salt, Buffer.from('Content-Encoding: auth\0', 'utf8'), 32);
-  const cek = crypto.hkdfSync('sha256', prk, Buffer.alloc(0), Buffer.from('Content-Encoding: aes128gcm\0', 'utf8'), 16);
-  const nonce = crypto.hkdfSync('sha256', prk, Buffer.alloc(0), Buffer.from('Content-Encoding: nonce\0', 'utf8'), 12);
+  const cek = crypto.hkdfSync('sha256', ikm, salt, Buffer.from('Content-Encoding: aes128gcm\0', 'utf8'), 16);
+  const nonce = crypto.hkdfSync('sha256', ikm, salt, Buffer.from('Content-Encoding: nonce\0', 'utf8'), 12);
 
   // 5. Pad payload with delimiter 0x02 (last record)
   const plaintext = Buffer.concat([Buffer.from(payloadText, 'utf8'), Buffer.from([2])]);
@@ -93,6 +91,10 @@ function encryptPayload(payloadText, clientP256dhB64, clientAuthB64) {
 function sendSinglePush(subscription, payloadData) {
   return new Promise((resolve) => {
     try {
+      if (!subscription || !subscription.endpoint) {
+        return resolve({ success: false, error: 'No endpoint provided' });
+      }
+
       const endpointUrl = new URL(subscription.endpoint);
       const audience = `${endpointUrl.protocol}//${endpointUrl.host}`;
       const vapidToken = createVapidJwt(audience);
@@ -117,17 +119,24 @@ function sendSinglePush(subscription, payloadData) {
       const client = endpointUrl.protocol === 'https:' ? https : http;
       const req = client.request(subscription.endpoint, {
         method: 'POST',
-        headers: headers
+        headers: headers,
+        timeout: 10000
       }, (res) => {
         let respData = '';
         res.on('data', chunk => respData += chunk);
         res.on('end', () => {
+          // Google FCM returns 201 Created on success
           if (res.statusCode >= 200 && res.statusCode < 300) {
-            resolve({ success: true, statusCode: res.statusCode });
+            resolve({ success: true, statusCode: res.statusCode, endpoint: subscription.endpoint.slice(0, 35) + '...' });
           } else {
-            resolve({ success: false, statusCode: res.statusCode, body: respData });
+            resolve({ success: false, statusCode: res.statusCode, body: respData, endpoint: subscription.endpoint.slice(0, 35) + '...' });
           }
         });
+      });
+
+      req.on('timeout', () => {
+        req.destroy();
+        resolve({ success: false, error: 'Request timeout' });
       });
 
       req.on('error', (err) => {
@@ -161,18 +170,34 @@ export default async function handler(req, res) {
       const icon = data.icon || "/assets/icon-192.png";
       const url = data.url || "/";
 
-      // Allow sending to a single test subscription or all stored subscribers
       let targets = [];
-      if (data.subscription) {
+
+      // 1. Direct targets passed by caller
+      if (Array.isArray(data.targets) && data.targets.length > 0) {
+        targets = data.targets;
+      } else if (data.subscription) {
         targets = [data.subscription];
-      } else if (subscriptions && subscriptions.length > 0) {
-        targets = [...subscriptions];
+      }
+
+      // 2. Fallback: Fetch from push-subscribe endpoint if targets not passed
+      if (targets.length === 0) {
+        try {
+          const host = req.headers.host || 'impulse26.vercel.app';
+          const proto = host.includes('localhost') ? 'http' : 'https';
+          const subRes = await fetch(`${proto}://${host}/api/push-subscribe`);
+          const subData = await subRes.json();
+          if (Array.isArray(subData.subscriptions) && subData.subscriptions.length > 0) {
+            targets = subData.subscriptions;
+          }
+        } catch (e) {
+          console.warn('Could not query push-subscribe:', e.message);
+        }
       }
 
       if (targets.length === 0) {
         return res.status(200).json({
           status: 'warning',
-          message: 'No subscribers registered yet. Please enable alerts on at least one phone first.',
+          message: 'No subscribers registered yet. Please tap 🔔 on your phone to enable notifications first.',
           sent: 0
         });
       }

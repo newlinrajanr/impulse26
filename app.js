@@ -7465,7 +7465,6 @@ class ImpulseApp {
       </div>
     `;
   }
-  }
 
   renderAdminVideoController() {
     const videos = this.state.tvVideos || [];

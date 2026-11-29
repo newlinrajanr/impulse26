@@ -29,7 +29,8 @@ const ICONS = {
   tv: `<svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="15" x="2" y="7" rx="2" ry="2"></rect><polyline points="17 2 12 7 7 2"></polyline></svg>`,
   medal: `<svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path></svg>`,
   gallery: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path></svg>`,
-  instagram: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>`
+  instagram: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>`,
+  facebook: `<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>`
 };
 
 
@@ -2678,7 +2679,7 @@ class ImpulseApp {
           </div>
 
           <!-- Desktop Navigation Bar (Embedded in Header - Never Overlaps Content) -->
-          <nav class="hidden lg:flex items-center gap-1.5 bg-white/5 p-1 rounded-xl border border-white/10 shrink-0">
+          <nav class="hidden 2xl:flex items-center gap-1.5 bg-white/5 p-1 rounded-xl border border-white/10 shrink-0">
             <button 
               onclick="app.navigateTo('/')" 
               class="px-3 py-1.5 rounded-lg text-xs font-sports font-bold tracking-wider uppercase transition-all flex items-center gap-1.5 ${this.currentView === 'home' ? 'bg-amber-500 text-slate-950 font-black shadow-[0_0_12px_rgba(245,158,11,0.5)]' : 'text-slate-300 hover:text-white hover:bg-white/10'}"
@@ -2784,6 +2785,17 @@ class ImpulseApp {
               class="nav-action-btn w-8 h-8 sm:w-9 sm:h-9 md:w-11 md:h-11 lg:w-12 lg:h-12 shrink-0 rounded-full bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] hover:opacity-90 text-white flex items-center justify-center shadow-md active:scale-95 transition-all"
             >
               ${ICONS.instagram}
+            </a>
+
+            <!-- Official Facebook Account (Opens Facebook directly in new tab) -->
+            <a 
+              href="https://www.facebook.com/profile.php?id=61597082188070" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              title="Official Facebook @rathinam_physio"
+              class="nav-action-btn w-8 h-8 sm:w-9 sm:h-9 md:w-11 md:h-11 lg:w-12 lg:h-12 shrink-0 rounded-full bg-[#1877F2] hover:bg-[#166fe5] text-white flex items-center justify-center shadow-md active:scale-95 transition-all"
+            >
+              ${ICONS.facebook}
             </a>
 
             <!-- Share Button -->

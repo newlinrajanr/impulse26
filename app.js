@@ -2667,9 +2667,9 @@ class ImpulseApp {
         <div class="max-w-xl sm:max-w-2xl md:max-w-5xl lg:max-w-6xl xl:max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4 md:gap-6">
           <div class="flex items-center gap-2 sm:gap-3 md:gap-4 cursor-pointer shrink-0" onclick="app.navigateTo('/')">
             <img 
-              src="assets/rcp-seal-logo.png?v=35" 
+              src="assets/rcp-seal-logo.png?v=36" 
               alt="RCP" 
-              class="w-11 h-11 sm:w-13 sm:h-13 md:w-14 md:h-14 lg:w-16 lg:h-16 rounded-full shadow-xl object-contain shrink-0 transition-transform hover:scale-105 filter drop-shadow-[0_0_10px_rgba(245,158,11,0.45)]" 
+              class="w-14 h-14 sm:w-16 sm:h-16 md:w-18 md:h-18 lg:w-20 lg:h-20 rounded-full shadow-2xl object-contain shrink-0 transition-transform hover:scale-105 filter drop-shadow-[0_0_14px_rgba(245,158,11,0.55)]" 
             />
             <div>
               <div class="font-sports font-black text-sm sm:text-lg md:text-xl lg:text-2xl leading-tight text-white tracking-wide flex items-center gap-1.5 sm:gap-2">

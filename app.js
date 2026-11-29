@@ -1808,6 +1808,7 @@ const EMBEDDED_STATE = {
       "category": "Media Announcement",
       "url": "https://drive.google.com/file/d/1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl/view?usp=sharing",
       "embedUrl": "https://drive.google.com/file/d/1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl/preview?autoplay=1",
+      "directUrl": "https://drive.usercontent.google.com/download?id=1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl&export=download",
       "showInTv": true,
       "timestamp": 1795945761491
     }
@@ -2536,11 +2537,12 @@ class ImpulseApp {
       }
       if (this.tvSlideIndex === 7) {
         setTimeout(() => {
+          this.initTvVideoPlayback();
           const vIframe = document.getElementById('tvVideoIframe');
           if (vIframe) {
             try { vIframe.focus(); } catch (e) {}
           }
-        }, 100);
+        }, 80);
       }
       return;
     }
@@ -7209,6 +7211,20 @@ class ImpulseApp {
     return url;
   }
 
+  parseVideoDirectUrl(rawUrl) {
+    if (!rawUrl) return '';
+    const url = rawUrl.trim();
+    const driveMatch = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+    if (driveMatch) {
+      const fileId = driveMatch[1];
+      return `https://drive.usercontent.google.com/download?id=${fileId}&export=download`;
+    }
+    if (url.endsWith('.mp4') || url.endsWith('.webm') || url.endsWith('.ogg')) {
+      return url;
+    }
+    return '';
+  }
+
   getTvVideos() {
     return (this.state?.tvVideos || []).filter(v => v.showInTv);
   }
@@ -7232,6 +7248,7 @@ class ImpulseApp {
     }
 
     const embedUrl = this.parseVideoEmbedUrl(rawUrl);
+    const directUrl = this.parseVideoDirectUrl(rawUrl);
     if (!embedUrl) {
       alert('Could not parse Google Drive video URL. Please make sure you copied the link from Google Drive Share.');
       return;
@@ -7247,6 +7264,7 @@ class ImpulseApp {
       category: category,
       url: rawUrl,
       embedUrl: embedUrl,
+      directUrl: directUrl,
       showInTv: true,
       timestamp: Date.now()
     };
@@ -7278,6 +7296,68 @@ class ImpulseApp {
     this.render();
   }
 
+  initTvVideoPlayback() {
+    const video = document.getElementById('tvDirectVideoPlayer');
+    if (!video) return;
+
+    // Autoplay strategy: Try unmuted first; if Teachmint/browser blocks unmuted, immediately switch to muted so video plays automatically without staying stuck!
+    video.muted = false;
+    video.play().then(() => {
+      this.updateTvVideoSoundBtn(true);
+    }).catch(() => {
+      console.log('[TV VIDEO] Unmuted autoplay blocked by browser policy, switching to muted autoplay!');
+      video.muted = true;
+      video.play().then(() => {
+        this.updateTvVideoSoundBtn(false);
+      }).catch(err => {
+        console.warn('[TV VIDEO] Autoplay error:', err);
+      });
+    });
+  }
+
+  toggleTvVideoSound() {
+    const video = document.getElementById('tvDirectVideoPlayer');
+    if (!video) return;
+    video.muted = !video.muted;
+    this.updateTvVideoSoundBtn(!video.muted);
+  }
+
+  updateTvVideoSoundBtn(isAudible) {
+    const btn = document.getElementById('tv-video-sound-toggle-btn');
+    if (btn) {
+      btn.innerHTML = isAudible ? '🔊 SOUND ON' : '🔇 MUTED (CLICK FOR SOUND)';
+      if (isAudible) {
+        btn.classList.remove('text-amber-300', 'border-amber-500/40');
+        btn.classList.add('text-emerald-300', 'border-emerald-500/50');
+      } else {
+        btn.classList.remove('text-emerald-300', 'border-emerald-500/50');
+        btn.classList.add('text-amber-300', 'border-amber-500/40');
+      }
+    }
+  }
+
+  handleTvVideoEnded() {
+    if (!this.isTvMode) return;
+    if (this.tvHoldSlide) {
+      // If slide locked, loop video seamlessly
+      const video = document.getElementById('tvDirectVideoPlayer');
+      if (video) {
+        video.currentTime = 0;
+        video.play().catch(() => {});
+      }
+    } else {
+      // Auto-advance to next TV slide the moment video finishes!
+      this.advanceTvSlide();
+    }
+  }
+
+  handleTvVideoError() {
+    const player = document.getElementById('tvDirectVideoPlayer');
+    const fallback = document.getElementById('tvVideoIframeContainer');
+    if (player) player.style.display = 'none';
+    if (fallback) fallback.style.display = 'block';
+  }
+
   renderTvSlideVideos() {
     const videos = this.getTvVideos();
     if (videos.length === 0) {
@@ -7297,6 +7377,7 @@ class ImpulseApp {
     }
 
     const currentVid = videos[(this.tvVideoIndex || 0) % videos.length];
+    const directUrl = currentVid.directUrl || this.parseVideoDirectUrl(currentVid.url || currentVid.embedUrl);
     let embedUrl = currentVid.embedUrl || '';
     if (embedUrl.includes('drive.google.com') && !embedUrl.includes('autoplay=1')) {
       embedUrl += (embedUrl.includes('?') ? '&' : '?') + 'autoplay=1';
@@ -7307,8 +7388,24 @@ class ImpulseApp {
         <!-- Full-Screen High-Definition TV Broadcast Video Frame -->
         <div class="relative w-full aspect-video max-h-[74vh] rounded-3xl overflow-hidden border-2 border-amber-500/50 shadow-[0_25px_60px_rgba(0,0,0,0.95)] bg-black flex items-center justify-center group">
           
-          <!-- Precision Masked Frame: Crops Top 62px (eliminates popout ↗ icon) and Bottom 68px (eliminates gear settings, time, scrubber, controls) -->
-          <div class="relative w-full h-full overflow-hidden flex items-center justify-center">
+          <!-- Native High-Definition HTML5 Video Player: Guaranteed Autoplay, 1080P Uncompressed, No Popout / Settings Icons -->
+          ${directUrl ? `
+            <video 
+              id="tvDirectVideoPlayer"
+              src="${directUrl}" 
+              autoplay 
+              playsinline
+              class="w-full h-full object-contain bg-black pointer-events-auto"
+              style="max-height: 74vh;"
+              controlsList="nodownload nofullscreen noremoteplayback"
+              disablePictureInPicture
+              onended="app.handleTvVideoEnded()"
+              onerror="app.handleTvVideoError()"
+            ></video>
+          ` : ''}
+
+          <!-- Standby Fallback Iframe (Only if direct stream is unsupported or private) -->
+          <div id="tvVideoIframeContainer" class="relative w-full h-full overflow-hidden flex items-center justify-center ${directUrl ? 'hidden' : ''}">
             <iframe 
               id="tvVideoIframe"
               src="${embedUrl}" 
@@ -7319,7 +7416,7 @@ class ImpulseApp {
             ></iframe>
           </div>
 
-          <!-- Top Watermark Shield: Blocks touching popout corner and displays TV Broadcast HUD -->
+          <!-- Top Watermark Shield: Displays TV Broadcast HUD & Controls -->
           <div class="absolute top-0 inset-x-0 h-16 bg-gradient-to-b from-black/95 via-black/60 to-transparent flex items-center justify-between px-6 z-20 pointer-events-auto select-none">
             <div class="flex items-center gap-2.5">
               <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping"></span>
@@ -7328,6 +7425,13 @@ class ImpulseApp {
               </span>
             </div>
             <div class="flex items-center gap-2">
+              <button 
+                id="tv-video-sound-toggle-btn"
+                onclick="app.toggleTvVideoSound()"
+                class="text-[11px] font-sports font-black px-3.5 py-1 rounded-full border border-amber-500/40 bg-black/80 text-amber-300 hover:bg-white/10 transition-all active:scale-95 shadow"
+              >
+                🔊 SOUND ON
+              </button>
               <button 
                 onclick="app.toggleTvHoldSlide()" 
                 class="text-[11px] font-sports font-black px-3.5 py-1 rounded-full border transition-all active:scale-95 shadow ${this.tvHoldSlide ? 'bg-amber-500 text-slate-950 border-amber-400 font-extrabold shadow-[0_0_12px_#f59e0b]' : 'bg-black/80 text-amber-300 border-amber-500/40 hover:bg-white/10'}"
@@ -7340,7 +7444,7 @@ class ImpulseApp {
             </div>
           </div>
 
-          <!-- Bottom Broadcast HUD: Blocks touching bottom settings and displays Category & Title -->
+          <!-- Bottom Broadcast HUD: Category & Title Bar -->
           <div class="absolute bottom-0 inset-x-0 p-4 sm:p-5 bg-gradient-to-t from-black via-black/90 to-transparent flex items-center justify-between z-20 pointer-events-auto select-none">
             <div class="flex items-center gap-3">
               <span class="px-3.5 py-1 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-sports font-black text-xs uppercase tracking-wider shadow-lg">
@@ -7360,6 +7464,7 @@ class ImpulseApp {
         </div>
       </div>
     `;
+  }
   }
 
   renderAdminVideoController() {

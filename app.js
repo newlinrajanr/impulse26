@@ -1868,6 +1868,7 @@ class ImpulseApp {
     this.tvSlideIndex = 0;
     this.tvTimer = null;
     this.galleryCategoryFilter = 'ALL';
+    this.adminTab = 'scoring';
     this.activeLightboxPhoto = null;
     this.tvGalleryPhotoIndex = 0;
     this.tvVideoIndex = 0;
@@ -4493,187 +4494,100 @@ class ImpulseApp {
     `;
   }
 
+  setAdminTab(tab) {
+    this.adminTab = tab;
+    this.render();
+  }
+
   /* ----------------- 7. ADMIN PANEL VIEW ----------------- */
   renderAdminView() {
     if (!this.isAdminAuthenticated) {
       return this.renderAdminLogin();
     }
 
+    const currentTab = this.adminTab || 'scoring';
+
     return `
-      <div class="space-y-5 animate-in fade-in duration-300">
+      <div class="space-y-4 animate-in fade-in duration-300">
         
+        <!-- 1. ADMIN HEADER & LOGOUT -->
         <div class="flex items-center justify-between pb-3 border-b border-white/10">
           <div>
             <h1 class="font-sports font-black text-xl text-white tracking-wide flex items-center gap-2">
               <span>ADMIN SCORING & CMS</span>
               <span class="text-[10px] bg-red-500/20 text-red-400 border border-red-500/40 px-2 py-0.5 rounded font-mono">SECURE</span>
             </h1>
-            <p class="text-[11px] text-slate-400">Update scores, declare winners, configure points</p>
+            <p class="text-[11px] text-slate-400">Ground Management, Scoring, TV Broadcast & System Controls</p>
           </div>
           
           <button 
             onclick="app.logoutAdmin()" 
-            class="text-xs bg-white/10 hover:bg-white/15 px-3 py-1 rounded text-slate-300 font-semibold"
+            class="text-xs bg-white/10 hover:bg-white/15 px-3 py-1.5 rounded-lg text-slate-300 font-semibold border border-white/10 transition-all hover:text-white"
           >
             Logout
           </button>
         </div>
 
-        <!-- CLOUD REALTIME BROADCAST STATUS -->
-        <div class="glass-card rounded-2xl p-4 sm:p-5 border ${this.isCloudConnected ? 'border-emerald-500/50 bg-emerald-950/20 shadow-[0_0_25px_rgba(16,185,129,0.15)]' : 'border-amber-500/40 bg-amber-950/20'} space-y-3">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-              <span class="w-3 h-3 rounded-full ${this.isCloudConnected ? 'bg-emerald-400 animate-pulse shadow-[0_0_12px_#34d399]' : 'bg-amber-400'}"></span>
-              <h2 class="font-sports font-extrabold text-sm uppercase tracking-wider ${this.isCloudConnected ? 'text-emerald-300' : 'text-amber-300'}">
-                ${this.isCloudConnected ? 'REALTIME CLOUD BROADCAST IS ACTIVE 🚀' : 'REALTIME CLOUD SYNC (STANDBY)'}
-              </h2>
-            </div>
-            <span class="text-[10px] font-sports font-bold uppercase px-2.5 py-0.5 rounded ${this.isCloudConnected ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'}">
-              ${this.isCloudConnected ? 'BROADCASTING LIVE' : 'LOCAL MODE'}
-            </span>
-          </div>
-
-          <p class="text-xs text-slate-300 leading-relaxed">
-            ${this.isCloudConnected 
-              ? '✅ When you update scores or declare podium winners below, it immediately updates every student\'s phone and stage projector in real time without refreshing!' 
-              : '⚡ To broadcast your updates to all visitors live across phones and screens on Vercel, connect free Firebase Firestore below.'}
-          </p>
-
-          <div class="pt-1 flex flex-wrap items-center gap-2">
-            ${this.isCloudConnected ? `
-              <button 
-                onclick="app.broadcastStateToCloud()" 
-                class="px-3.5 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-sports font-black uppercase rounded-lg shadow transition-all active:scale-95 flex items-center gap-1.5"
-              >
-                <span>⚡ Push Current Scoreboard to Cloud</span>
-              </button>
-            ` : ''}
+        <!-- 2. 4-TAB DASHBOARD NAVIGATION (STICKY GROUND-READY TRAY) -->
+        <div class="bg-black/60 p-1.5 rounded-2xl border border-white/10 shadow-xl backdrop-blur-md sticky top-14 z-30">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+            
             <button 
-              onclick="app.toggleCloudConfigModal()" 
-              class="px-3 py-2 bg-white/10 hover:bg-white/20 text-white text-xs font-sports font-semibold rounded-lg transition-all flex items-center gap-1.5"
+              type="button"
+              onclick="app.setAdminTab('scoring')" 
+              class="py-2.5 px-3 rounded-xl font-sports font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all ${currentTab === 'scoring' ? 'bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 shadow-md font-black shadow-amber-500/20' : 'bg-white/5 text-slate-400 hover:text-white hover:bg-white/10'}"
             >
-              <span>⚙️ Firebase Cloud Settings</span>
+              <span class="text-base">🏆</span>
+              <span>Scoring & Matches</span>
             </button>
+
+            <button 
+              type="button"
+              onclick="app.setAdminTab('alerts')" 
+              class="relative py-2.5 px-3 rounded-xl font-sports font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all ${currentTab === 'alerts' ? 'bg-gradient-to-r from-red-600 to-rose-600 text-white shadow-md font-black shadow-red-500/30' : 'bg-white/5 text-slate-400 hover:text-white hover:bg-white/10'}"
+            >
+              <span class="text-base">📢</span>
+              <span>Flash Alerts</span>
+              ${this.state?.flashAnnouncement?.active ? '<span class="w-2.5 h-2.5 rounded-full bg-amber-300 animate-ping absolute top-2 right-2"></span>' : ''}
+            </button>
+
+            <button 
+              type="button"
+              onclick="app.setAdminTab('media')" 
+              class="py-2.5 px-3 rounded-xl font-sports font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all ${currentTab === 'media' ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md font-black shadow-blue-500/30' : 'bg-white/5 text-slate-400 hover:text-white hover:bg-white/10'}"
+            >
+              <span class="text-base">📺</span>
+              <span>TV & Media</span>
+            </button>
+
+            <button 
+              type="button"
+              onclick="app.setAdminTab('system')" 
+              class="py-2.5 px-3 rounded-xl font-sports font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all ${currentTab === 'system' ? 'bg-gradient-to-r from-purple-600 to-violet-600 text-white shadow-md font-black shadow-purple-500/30' : 'bg-white/5 text-slate-400 hover:text-white hover:bg-white/10'}"
+            >
+              <span class="text-base">⚙️</span>
+              <span>Audio & System</span>
+            </button>
+
           </div>
         </div>
 
-        <!-- MODAL FOR FIREBASE CLOUD CONFIG -->
-        <div id="cloud-config-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-          <div class="glass-card max-w-lg w-full rounded-2xl p-5 border border-white/25 shadow-2xl space-y-4">
-            <div class="flex items-center justify-between pb-2 border-b border-white/10">
-              <h3 class="font-sports font-black text-sm text-amber-400 uppercase tracking-wider flex items-center gap-2">
-                <span>⚡ Firebase Realtime Cloud Setup</span>
-              </h3>
-              <button onclick="app.toggleCloudConfigModal()" class="text-slate-400 hover:text-white font-bold text-lg">&times;</button>
-            </div>
-
-            <div class="text-xs text-slate-300 space-y-2">
-              <p>Paste your Firebase Web App configuration below to activate live broadcasting to all phones and projectors:</p>
-              <textarea 
-                id="custom-firebase-input" 
-                rows="6" 
-                placeholder='{
-  "apiKey": "AIzaSy...",
-  "authDomain": "rcp-impulse-26.firebaseapp.com",
-  "projectId": "rcp-impulse-26",
-  "storageBucket": "rcp-impulse-26.appspot.com",
-  "messagingSenderId": "...",
-  "appId": "..."
-}'
-                class="w-full bg-slate-950 border border-white/20 rounded-xl p-3 text-xs font-mono text-emerald-400 focus:outline-none focus:border-amber-400"
-              ></textarea>
-            </div>
-
-            <div class="bg-black/40 border border-white/10 rounded-xl p-3 text-[11px] text-slate-400 space-y-1">
-              <div class="font-bold text-slate-200">How to get your free Firebase config in 2 minutes:</div>
-              <div>1. Go to <a href="https://console.firebase.google.com/" target="_blank" class="text-amber-400 underline">console.firebase.google.com</a> & create project.</div>
-              <div>2. Click <b>Firestore Database</b> &rarr; Create database in <b>Test Mode</b>.</div>
-              <div>3. In Project Settings &rarr; Add Web App (&lt;/&gt;) &rarr; Copy the config object and paste above.</div>
-            </div>
-
-            <div class="flex items-center justify-end gap-2 pt-2">
-              <button 
-                onclick="app.toggleCloudConfigModal()" 
-                class="px-3.5 py-1.5 text-xs text-slate-300 hover:text-white"
-              >
-                Cancel
-              </button>
-              <button 
-                onclick="app.saveCustomFirebaseConfig()" 
-                class="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-sports font-black uppercase rounded-lg shadow active:scale-95 transition-all"
-              >
-                Save & Connect Cloud
-              </button>
-            </div>
-          </div>
+        <!-- 3. TAB CONTENT AREA -->
+        <div class="tab-content animate-in fade-in duration-200">
+          ${currentTab === 'scoring' ? this.renderAdminScoringTab() : ''}
+          ${currentTab === 'alerts' ? this.renderAdminAlertsTab() : ''}
+          ${currentTab === 'media' ? this.renderAdminMediaTab() : ''}
+          ${currentTab === 'system' ? this.renderAdminSystemTab() : ''}
         </div>
 
-        <!-- 0. FLASH OFFICIAL ANNOUNCEMENT CONTROLLER (FOR SUDDEN INSTRUCTIONS & PRINCIPAL'S DESK) -->
-        <div class="glass-card rounded-2xl p-4 border border-red-500/40 shadow-xl space-y-3 bg-gradient-to-br from-slate-900/95 via-slate-900/90 to-red-950/30">
-          <div class="flex items-center justify-between">
-            <h2 class="font-sports font-extrabold text-sm text-red-400 uppercase tracking-wider flex items-center gap-1.5">
-              <span>🚨 Flash Official Announcement Controller</span>
-            </h2>
-            <span class="text-[10px] ${this.state.flashAnnouncement?.active ? 'bg-red-500 text-white font-bold animate-pulse shadow-[0_0_8px_#ef4444]' : 'bg-slate-800 text-slate-400'} px-2.5 py-0.5 rounded font-mono">
-              ${this.state.flashAnnouncement?.active ? 'LIVE ON ALL SCREENS 🔴' : 'OFFLINE'}
-            </span>
-          </div>
+      </div>
+    `;
+  }
 
-          <p class="text-xs text-slate-300 leading-relaxed">
-            Broadcast urgent instructions from Principal Sir, event venue changes, or emergency ground notices. Immediately shows at the top of every student's phone and the Teachmint X classroom TV!
-          </p>
-
-          <div class="space-y-2 pt-1">
-            <div>
-              <label class="block text-[10px] text-slate-400 font-medium mb-1">Announcement Authority / Header:</label>
-              <select id="admin-flash-sender" class="w-full bg-slate-900 border border-white/20 rounded p-2 text-xs text-white">
-                <option value="FROM THE PRINCIPAL'S DESK" ${(this.state.flashAnnouncement?.sender === "FROM THE PRINCIPAL'S DESK") ? 'selected' : ''}>FROM THE PRINCIPAL'S DESK</option>
-                <option value="PRINCIPAL SIR'S INSTRUCTION" ${(this.state.flashAnnouncement?.sender === "PRINCIPAL SIR'S INSTRUCTION") ? 'selected' : ''}>PRINCIPAL SIR'S INSTRUCTION</option>
-                <option value="FROM VICE PRINCIPAL INSTRUCTION" ${(this.state.flashAnnouncement?.sender === "FROM VICE PRINCIPAL INSTRUCTION") ? 'selected' : ''}>FROM VICE PRINCIPAL INSTRUCTION</option>
-                <option value="VICE PRINCIPAL'S INSTRUCTION" ${(this.state.flashAnnouncement?.sender === "VICE PRINCIPAL'S INSTRUCTION") ? 'selected' : ''}>VICE PRINCIPAL'S INSTRUCTION</option>
-                <option value="URGENT GROUND NOTICE" ${(this.state.flashAnnouncement?.sender === "URGENT GROUND NOTICE") ? 'selected' : ''}>URGENT GROUND NOTICE</option>
-                <option value="SPORTS COMMITTEE NOTICE" ${(this.state.flashAnnouncement?.sender === "SPORTS COMMITTEE NOTICE") ? 'selected' : ''}>SPORTS COMMITTEE NOTICE</option>
-                <option value="CULTURAL COMMITTEE" ${(this.state.flashAnnouncement?.sender === "CULTURAL COMMITTEE") ? 'selected' : ''}>CULTURAL COMMITTEE</option>
-              </select>
-            </div>
-
-            <div>
-              <label class="block text-[10px] text-slate-400 font-medium mb-1">Instruction / Notice Message:</label>
-              <textarea 
-                id="admin-flash-text" 
-                rows="2" 
-                placeholder="E.g.: All students and house captains must assemble at the main ground immediately for Principal Sir's special address."
-                class="w-full bg-slate-900 border border-white/20 rounded-lg p-2.5 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-red-400"
-              >${this.state.flashAnnouncement?.text || ''}</textarea>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2 pt-1">
-            <button 
-              type="button" 
-              onclick="app.publishFlashAnnouncement()" 
-              class="flex-1 min-w-[200px] py-2.5 bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 active:scale-98 text-white font-sports font-black text-xs uppercase tracking-wider rounded-lg shadow-lg transition-all flex items-center justify-center gap-1.5"
-            >
-              <span>📢 Broadcast Announcement Live (In-App + Phone Push)</span>
-            </button>
-            <button 
-              type="button" 
-              onclick="app.clearFlashAnnouncement()" 
-              class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-sports font-bold text-xs uppercase rounded-lg border border-white/10 active:scale-98 transition-all"
-            >
-              Turn Off / Clear
-            </button>
-            <button 
-              type="button" 
-              onclick="app.sendTestPushAlert()" 
-              class="w-full sm:w-auto px-4 py-2.5 bg-sky-950/80 hover:bg-sky-900 border border-sky-400/40 text-sky-300 font-sports font-bold text-xs uppercase rounded-lg active:scale-98 transition-all flex items-center justify-center gap-1.5"
-              title="Test push notification right now on your phone or device"
-            >
-              <span>🔔 Test Phone Push Notification</span>
-            </button>
-          </div>
-        </div>
-
+  /* --- TAB 1: SCORING & MATCHES --- */
+  renderAdminScoringTab() {
+    return `
+      <div class="space-y-4">
         <!-- 1. DIRECT LIVE HOUSE STANDINGS POINTS CONTROLLER -->
         <div class="glass-card rounded-2xl p-4 border border-amber-500/40 shadow-xl space-y-3 bg-gradient-to-br from-slate-900/90 via-slate-900/95 to-amber-950/30">
           <div class="flex items-center justify-between">
@@ -4898,15 +4812,191 @@ class ImpulseApp {
           </button>
         </div>
 
-        ${this.renderAdminDeviceAnalytics()}
+        ${this.renderAdminAgendaController()}
+      </div>
+    `;
+  }
 
+  /* --- TAB 2: FLASH ALERTS & CLOUD --- */
+  renderAdminAlertsTab() {
+    return `
+      <div class="space-y-4">
+        <!-- 0. FLASH OFFICIAL ANNOUNCEMENT CONTROLLER (FOR SUDDEN INSTRUCTIONS & PRINCIPAL'S DESK) -->
+        <div class="glass-card rounded-2xl p-4 border border-red-500/40 shadow-xl space-y-3 bg-gradient-to-br from-slate-900/95 via-slate-900/90 to-red-950/30">
+          <div class="flex items-center justify-between">
+            <h2 class="font-sports font-extrabold text-sm text-red-400 uppercase tracking-wider flex items-center gap-1.5">
+              <span>🚨 Flash Official Announcement Controller</span>
+            </h2>
+            <span class="text-[10px] ${this.state.flashAnnouncement?.active ? 'bg-red-500 text-white font-bold animate-pulse shadow-[0_0_8px_#ef4444]' : 'bg-slate-800 text-slate-400'} px-2.5 py-0.5 rounded font-mono">
+              ${this.state.flashAnnouncement?.active ? 'LIVE ON ALL SCREENS 🔴' : 'OFFLINE'}
+            </span>
+          </div>
+
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Broadcast urgent instructions from Principal Sir, event venue changes, or emergency ground notices. Immediately shows at the top of every student's phone and the Teachmint X classroom TV!
+          </p>
+
+          <div class="space-y-2 pt-1">
+            <div>
+              <label class="block text-[10px] text-slate-400 font-medium mb-1">Announcement Authority / Header:</label>
+              <select id="admin-flash-sender" class="w-full bg-slate-900 border border-white/20 rounded p-2 text-xs text-white">
+                <option value="FROM THE PRINCIPAL'S DESK" ${(this.state.flashAnnouncement?.sender === "FROM THE PRINCIPAL'S DESK") ? 'selected' : ''}>FROM THE PRINCIPAL'S DESK</option>
+                <option value="PRINCIPAL SIR'S INSTRUCTION" ${(this.state.flashAnnouncement?.sender === "PRINCIPAL SIR'S INSTRUCTION") ? 'selected' : ''}>PRINCIPAL SIR'S INSTRUCTION</option>
+                <option value="FROM VICE PRINCIPAL INSTRUCTION" ${(this.state.flashAnnouncement?.sender === "FROM VICE PRINCIPAL INSTRUCTION") ? 'selected' : ''}>FROM VICE PRINCIPAL INSTRUCTION</option>
+                <option value="VICE PRINCIPAL'S INSTRUCTION" ${(this.state.flashAnnouncement?.sender === "VICE PRINCIPAL'S INSTRUCTION") ? 'selected' : ''}>VICE PRINCIPAL'S INSTRUCTION</option>
+                <option value="URGENT GROUND NOTICE" ${(this.state.flashAnnouncement?.sender === "URGENT GROUND NOTICE") ? 'selected' : ''}>URGENT GROUND NOTICE</option>
+                <option value="SPORTS COMMITTEE NOTICE" ${(this.state.flashAnnouncement?.sender === "SPORTS COMMITTEE NOTICE") ? 'selected' : ''}>SPORTS COMMITTEE NOTICE</option>
+                <option value="CULTURAL COMMITTEE" ${(this.state.flashAnnouncement?.sender === "CULTURAL COMMITTEE") ? 'selected' : ''}>CULTURAL COMMITTEE</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[10px] text-slate-400 font-medium mb-1">Instruction / Notice Message:</label>
+              <textarea 
+                id="admin-flash-text" 
+                rows="2" 
+                placeholder="E.g.: All students and house captains must assemble at the main ground immediately for Principal Sir's special address."
+                class="w-full bg-slate-900 border border-white/20 rounded-lg p-2.5 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-red-400"
+              >${this.state.flashAnnouncement?.text || ''}</textarea>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button 
+              type="button" 
+              onclick="app.publishFlashAnnouncement()" 
+              class="flex-1 min-w-[200px] py-2.5 bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 active:scale-98 text-white font-sports font-black text-xs uppercase tracking-wider rounded-lg shadow-lg transition-all flex items-center justify-center gap-1.5"
+            >
+              <span>📢 Broadcast Announcement Live (In-App + Phone Push)</span>
+            </button>
+            <button 
+              type="button" 
+              onclick="app.clearFlashAnnouncement()" 
+              class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-sports font-bold text-xs uppercase rounded-lg border border-white/10 active:scale-98 transition-all"
+            >
+              Turn Off / Clear
+            </button>
+            <button 
+              type="button" 
+              onclick="app.sendTestPushAlert()" 
+              class="w-full sm:w-auto px-4 py-2.5 bg-sky-950/80 hover:bg-sky-900 border border-sky-400/40 text-sky-300 font-sports font-bold text-xs uppercase rounded-lg active:scale-98 transition-all flex items-center justify-center gap-1.5"
+              title="Test push notification right now on your phone or device"
+            >
+              <span>🔔 Test Phone Push Notification</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- CLOUD REALTIME BROADCAST STATUS -->
+        <div class="glass-card rounded-2xl p-4 sm:p-5 border ${this.isCloudConnected ? 'border-emerald-500/50 bg-emerald-950/20 shadow-[0_0_25px_rgba(16,185,129,0.15)]' : 'border-amber-500/40 bg-amber-950/20'} space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-3 h-3 rounded-full ${this.isCloudConnected ? 'bg-emerald-400 animate-pulse shadow-[0_0_12px_#34d399]' : 'bg-amber-400'}"></span>
+              <h2 class="font-sports font-extrabold text-sm uppercase tracking-wider ${this.isCloudConnected ? 'text-emerald-300' : 'text-amber-300'}">
+                ${this.isCloudConnected ? 'REALTIME CLOUD BROADCAST IS ACTIVE 🚀' : 'REALTIME CLOUD SYNC (STANDBY)'}
+              </h2>
+            </div>
+            <span class="text-[10px] font-sports font-bold uppercase px-2.5 py-0.5 rounded ${this.isCloudConnected ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'}">
+              ${this.isCloudConnected ? 'BROADCASTING LIVE' : 'LOCAL MODE'}
+            </span>
+          </div>
+
+          <p class="text-xs text-slate-300 leading-relaxed">
+            ${this.isCloudConnected 
+              ? '✅ When you update scores or declare podium winners below, it immediately updates every student\'s phone and stage projector in real time without refreshing!' 
+              : '⚡ To broadcast your updates to all visitors live across phones and screens on Vercel, connect free Firebase Firestore below.'}
+          </p>
+
+          <div class="pt-1 flex flex-wrap items-center gap-2">
+            ${this.isCloudConnected ? `
+              <button 
+                onclick="app.broadcastStateToCloud()" 
+                class="px-3.5 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-sports font-black uppercase rounded-lg shadow transition-all active:scale-95 flex items-center gap-1.5"
+              >
+                <span>⚡ Push Current Scoreboard to Cloud</span>
+              </button>
+            ` : ''}
+            <button 
+              onclick="app.toggleCloudConfigModal()" 
+              class="px-3 py-2 bg-white/10 hover:bg-white/20 text-white text-xs font-sports font-semibold rounded-lg transition-all flex items-center gap-1.5"
+            >
+              <span>⚙️ Firebase Cloud Settings</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- MODAL FOR FIREBASE CLOUD CONFIG -->
+        <div id="cloud-config-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+          <div class="glass-card max-w-lg w-full rounded-2xl p-5 border border-white/25 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between pb-2 border-b border-white/10">
+              <h3 class="font-sports font-black text-sm text-amber-400 uppercase tracking-wider flex items-center gap-2">
+                <span>⚡ Firebase Realtime Cloud Setup</span>
+              </h3>
+              <button onclick="app.toggleCloudConfigModal()" class="text-slate-400 hover:text-white font-bold text-lg">&times;</button>
+            </div>
+
+            <div class="text-xs text-slate-300 space-y-2">
+              <p>Paste your Firebase Web App configuration below to activate live broadcasting to all phones and projectors:</p>
+              <textarea 
+                id="custom-firebase-input" 
+                rows="6" 
+                placeholder='{
+  "apiKey": "AIzaSy...",
+  "authDomain": "rcp-impulse-26.firebaseapp.com",
+  "projectId": "rcp-impulse-26",
+  "storageBucket": "rcp-impulse-26.appspot.com",
+  "messagingSenderId": "...",
+  "appId": "..."
+}'
+                class="w-full bg-slate-950 border border-white/20 rounded-xl p-3 text-xs font-mono text-emerald-400 focus:outline-none focus:border-amber-400"
+              ></textarea>
+            </div>
+
+            <div class="bg-black/40 border border-white/10 rounded-xl p-3 text-[11px] text-slate-400 space-y-1">
+              <div class="font-bold text-slate-200">How to get your free Firebase config in 2 minutes:</div>
+              <div>1. Go to <a href="https://console.firebase.google.com/" target="_blank" class="text-amber-400 underline">console.firebase.google.com</a> & create project.</div>
+              <div>2. Click <b>Firestore Database</b> &rarr; Create database in <b>Test Mode</b>.</div>
+              <div>3. In Project Settings &rarr; Add Web App (&lt;/&gt;) &rarr; Copy the config object and paste above.</div>
+            </div>
+
+            <div class="flex items-center justify-end gap-2 pt-2">
+              <button 
+                onclick="app.toggleCloudConfigModal()" 
+                class="px-3.5 py-1.5 text-xs text-slate-300 hover:text-white"
+              >
+                Cancel
+              </button>
+              <button 
+                onclick="app.saveCustomFirebaseConfig()" 
+                class="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-sports font-black uppercase rounded-lg shadow active:scale-95 transition-all"
+              >
+                Save & Connect Cloud
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  /* --- TAB 3: TV BROADCAST & EVENT MEDIA --- */
+  renderAdminMediaTab() {
+    return `
+      <div class="space-y-4">
         ${this.renderAdminVideoController()}
 
-        ${this.renderAdminAgendaController()}
-
         ${this.renderAdminGalleryController()}
+      </div>
+    `;
+  }
 
+  /* --- TAB 4: STADIUM AUDIO & SYSTEM --- */
+  renderAdminSystemTab() {
+    return `
+      <div class="space-y-4">
         ${this.renderAdminAudioController()}
+
+        ${this.renderAdminDeviceAnalytics()}
 
         <div class="glass-card rounded-2xl p-4 border border-red-500/30 space-y-2 bg-red-950/20">
           <div class="text-xs font-sports font-bold text-red-400 uppercase">Emergency Controls</div>
@@ -4920,7 +5010,6 @@ class ImpulseApp {
             Reset All Scores to Zero
           </button>
         </div>
-
       </div>
     `;
   }

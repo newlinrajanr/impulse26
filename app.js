@@ -2454,6 +2454,10 @@ class ImpulseApp {
   }
 
   startCountdownTimer() {
+    if (this.countdownTimerId) {
+      clearInterval(this.countdownTimerId);
+      this.countdownTimerId = null;
+    }
     const targetDate = new Date('2026-11-30T09:30:00+05:30').getTime();
 
     const updateTimer = () => {

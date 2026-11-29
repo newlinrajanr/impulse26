@@ -1857,6 +1857,7 @@ class ImpulseApp {
     this.galleryCategoryFilter = 'ALL';
     this.activeLightboxPhoto = null;
     this.tvGalleryPhotoIndex = 0;
+    this.tvVideoIndex = 0;
     this.lastHandledAnnouncementTime = Number(localStorage.getItem('rcp_last_handled_announcement') || 0);
     this.announcementAudio = null;
 
@@ -2785,6 +2786,9 @@ class ImpulseApp {
     if (this.tvSlideIndex === 6) {
       this.tvGalleryPhotoIndex = (this.tvGalleryPhotoIndex + 1);
     }
+    if (this.tvSlideIndex === 7) {
+      this.tvVideoIndex = (this.tvVideoIndex + 1);
+    }
     this.scheduleNextTvSlide();
     this.render();
   }
@@ -2804,6 +2808,8 @@ class ImpulseApp {
       duration = 45000;
     } else if (this.tvSlideIndex === 6) {
       duration = 20000;
+    } else if (this.tvSlideIndex === 7) {
+      duration = 60000; // 60s for video slide
     }
 
     this.tvTimer = setTimeout(() => {
@@ -3111,6 +3117,8 @@ class ImpulseApp {
         return this.renderTvSlideHouse('agni');
       case 6:
         return this.renderTvSlideGallery();
+      case 7:
+        return this.renderTvSlideVideos();
       default:
         return this.renderTvSlideStandings();
     }
@@ -4732,6 +4740,8 @@ class ImpulseApp {
 
         ${this.renderAdminDeviceAnalytics()}
 
+        ${this.renderAdminVideoController()}
+
         ${this.renderAdminAgendaController()}
 
         ${this.renderAdminGalleryController()}
@@ -5599,6 +5609,9 @@ class ImpulseApp {
     ];
     if (this.getTvPhotos().length > 0) {
       list.push({ idx: 6, label: '📸 Event Moments' });
+    }
+    if (this.getTvVideos().length > 0) {
+      list.push({ idx: 7, label: '🎥 Event Videos' });
     }
     return list;
   }
@@ -7023,6 +7036,287 @@ class ImpulseApp {
             </div>
           </div>
         ` : ''}
+      </div>
+    `;
+  }
+
+
+  // ==========================================
+  // GOOGLE DRIVE & CLOUD TV VIDEO REEL CONTROLLER
+  // ==========================================
+  parseVideoEmbedUrl(rawUrl) {
+    if (!rawUrl) return '';
+    const url = rawUrl.trim();
+
+    // 1. Google Drive Link:
+    // https://drive.google.com/file/d/1ABCXYZ/view?usp=sharing
+    // https://drive.google.com/open?id=1ABCXYZ
+    const driveMatch = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+    if (driveMatch) {
+      const fileId = driveMatch[1];
+      return `https://drive.google.com/file/d/${fileId}/preview`;
+    }
+
+    // 2. YouTube Link (Unlisted or Public):
+    const ytMatch = url.match(/youtu\.be\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]v=([a-zA-Z0-9_-]+)/);
+    if (ytMatch) {
+      const ytId = ytMatch[1];
+      return `https://www.youtube.com/embed/${ytId}?autoplay=1&mute=0&rel=0`;
+    }
+
+    return url;
+  }
+
+  getTvVideos() {
+    return (this.state?.tvVideos || []).filter(v => v.showInTv);
+  }
+
+  addTvVideo() {
+    const titleInput = document.getElementById('admin-video-title');
+    const catSelect = document.getElementById('admin-video-category');
+    const urlInput = document.getElementById('admin-video-url');
+
+    const title = titleInput ? titleInput.value.trim() : '';
+    const category = catSelect ? catSelect.value : 'Sports Meet';
+    const rawUrl = urlInput ? urlInput.value.trim() : '';
+
+    if (!title) {
+      alert('Please enter a title for the video.');
+      return;
+    }
+    if (!rawUrl) {
+      alert('Please paste the Google Drive share link for the video.');
+      return;
+    }
+
+    const embedUrl = this.parseVideoEmbedUrl(rawUrl);
+    if (!embedUrl) {
+      alert('Could not parse Google Drive video URL. Please make sure you copied the link from Google Drive Share.');
+      return;
+    }
+
+    if (!this.state.tvVideos) {
+      this.state.tvVideos = [];
+    }
+
+    const newVideo = {
+      id: 'vid_' + Date.now(),
+      title: title,
+      category: category,
+      url: rawUrl,
+      embedUrl: embedUrl,
+      showInTv: true,
+      timestamp: Date.now()
+    };
+
+    this.state.tvVideos.push(newVideo);
+    this.saveState();
+    alert(`✅ Video "${title}" added to TV Reel! It will now play on the Teachmint TV screen.`);
+    this.render();
+  }
+
+  toggleVideoTvAccess(videoId) {
+    if (!this.state.tvVideos) return;
+    const v = this.state.tvVideos.find(item => item.id === videoId);
+    if (v) {
+      v.showInTv = !v.showInTv;
+      this.saveState();
+      this.render();
+    }
+  }
+
+  deleteTvVideo(videoId) {
+    if (!this.state.tvVideos) return;
+    if (!confirm('Are you sure you want to remove this video from the TV Reel?')) return;
+    this.state.tvVideos = this.state.tvVideos.filter(item => item.id !== videoId);
+    this.saveState();
+    this.render();
+  }
+
+  renderTvSlideVideos() {
+    const videos = this.getTvVideos();
+    if (videos.length === 0) {
+      return `
+        <div class="glass-card rounded-3xl p-12 border border-white/15 bg-black/75 shadow-2xl text-center space-y-4 max-w-2xl mx-auto">
+          <div class="w-16 h-16 mx-auto rounded-full bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-3xl">
+            🎥
+          </div>
+          <h3 class="font-sports font-black text-2xl text-white uppercase tracking-wider">
+            Event Video Reel
+          </h3>
+          <p class="text-sm text-slate-300">
+            No videos currently queued for TV broadcast. Upload Google Drive video links from the Admin panel to display here!
+          </p>
+        </div>
+      `;
+    }
+
+    const currentVid = videos[(this.tvVideoIndex || 0) % videos.length];
+
+    return `
+      <div class="w-full max-w-6xl space-y-4 animate-in fade-in zoom-in-95 duration-500 flex flex-col items-center">
+        <!-- Full-Screen High-Definition TV Video Frame -->
+        <div class="relative w-full aspect-video max-h-[72vh] rounded-3xl overflow-hidden border-2 border-amber-500/40 shadow-[0_15px_45px_rgba(0,0,0,0.9)] bg-black flex items-center justify-center">
+          <iframe 
+            src="${currentVid.embedUrl}" 
+            class="w-full h-full border-0" 
+            allow="autoplay; fullscreen; encrypted-media" 
+            allowfullscreen
+          ></iframe>
+
+          <!-- Downside Info Ribbon -->
+          <div class="absolute bottom-0 inset-x-0 p-4 sm:p-5 bg-gradient-to-t from-black via-black/80 to-transparent flex items-center justify-between pointer-events-none">
+            <div class="flex items-center gap-3">
+              <span class="px-3.5 py-1 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-sports font-black text-xs uppercase tracking-wider shadow">
+                🎥 ${currentVid.category || 'Event Video'}
+              </span>
+              <h2 class="font-sports font-black text-lg sm:text-2xl text-white tracking-wide drop-shadow-md">
+                ${currentVid.title}
+              </h2>
+            </div>
+            <div class="text-xs font-sports font-bold text-amber-300 bg-black/60 px-3 py-1 rounded-full border border-white/20">
+              RCP IMPULSE '26 • Video ${((this.tvVideoIndex || 0) % videos.length) + 1} of ${videos.length}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  renderAdminVideoController() {
+    const videos = this.state.tvVideos || [];
+
+    return `
+      <div class="glass-card rounded-2xl p-4 sm:p-6 border border-amber-500/30 space-y-5 bg-black/60 shadow-xl">
+        <!-- Title & Subtitle -->
+        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-xl">
+              🎥
+            </div>
+            <div>
+              <h2 class="font-sports font-black text-base sm:text-lg text-white uppercase tracking-wider flex items-center gap-2">
+                <span>TV Video Reel & Drive Player</span>
+                <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[9px] font-sports font-bold">
+                  Teachmint X
+                </span>
+              </h2>
+              <p class="text-xs text-slate-300">
+                Paste Google Drive video share links (50MB+) to display and play automatically on the TV screen.
+              </p>
+            </div>
+          </div>
+          <span class="text-xs font-sports text-amber-400 font-bold bg-amber-950/60 border border-amber-500/30 px-3 py-1 rounded-full">
+            ${videos.length} Videos Added
+          </span>
+        </div>
+
+        <!-- Drive Share Help Banner -->
+        <div class="p-3 rounded-xl bg-sky-950/40 border border-sky-400/30 text-xs text-slate-300 flex items-start gap-2.5 leading-relaxed">
+          <span class="text-base text-sky-400">💡</span>
+          <div>
+            <strong class="text-white">Google Drive Share Step:</strong> After uploading your video to Drive on your laptop, right-click it ➔ <span class="text-amber-300 font-bold">Share</span> ➔ set <em>General access</em> to <span class="text-emerald-300 font-bold">"Anyone with the link can view"</span>, then copy and paste the link below.
+          </div>
+        </div>
+
+        <!-- Add Video Form -->
+        <div class="p-4 rounded-xl bg-slate-900/90 border border-white/10 space-y-3">
+          <div class="font-sports font-bold text-xs text-white uppercase tracking-wider">
+            ➕ Add New Video to TV Reel
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[10px] text-slate-400 font-medium mb-1">Video Title / Clash Name *</label>
+              <input 
+                id="admin-video-title" 
+                type="text" 
+                placeholder="e.g. Volleyball Finals Winning Point Clash" 
+                class="w-full bg-slate-950 border border-white/20 rounded-lg p-2.5 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400" 
+              />
+            </div>
+
+            <div>
+              <label class="block text-[10px] text-slate-400 font-medium mb-1">Event Category *</label>
+              <select id="admin-video-category" class="w-full bg-slate-950 border border-white/20 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-400">
+                <option value="Sports Meet">🏆 Sports Meet</option>
+                <option value="Cultural Fest">🎭 Cultural Fest</option>
+                <option value="Scientific Meet">🤝 Scientific Meet</option>
+                <option value="Media Announcement">📢 Media Announcement</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[10px] text-slate-400 font-medium mb-1">Google Drive Share Link (or YouTube / MP4 Link) *</label>
+            <input 
+              id="admin-video-url" 
+              type="url" 
+              placeholder="e.g. https://drive.google.com/file/d/1ABCXYZ.../view?usp=sharing" 
+              class="w-full bg-slate-950 border border-white/20 rounded-lg p-2.5 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400 font-mono text-[11px]" 
+            />
+          </div>
+
+          <button 
+            type="button" 
+            onclick="app.addTvVideo()" 
+            class="w-full py-2.5 bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-sports font-black text-xs uppercase tracking-wider rounded-lg shadow-lg active:scale-98 transition-all flex items-center justify-center gap-2"
+          >
+            <span>➕ Save & Add Video to TV Reel</span>
+          </button>
+        </div>
+
+        <!-- Videos List -->
+        <div class="space-y-2 pt-2">
+          <div class="font-sports font-black text-xs text-white uppercase tracking-wider">
+            Current Video Reel (${videos.length})
+          </div>
+
+          ${videos.length === 0 ? `
+            <div class="text-center py-8 text-slate-400 font-sports text-xs bg-slate-900/40 rounded-xl border border-white/5">
+              No videos added yet. Paste your first Google Drive video link above!
+            </div>
+          ` : `
+            <div class="space-y-2.5">
+              ${videos.map((v, i) => `
+                <div class="p-3 rounded-xl border border-white/10 bg-black/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center justify-center font-sports font-black text-xs shrink-0">
+                      ${i + 1}
+                    </span>
+                    <div class="min-w-0">
+                      <div class="font-sports font-black text-xs text-white truncate">${v.title}</div>
+                      <div class="text-[10px] text-amber-300 font-sports font-bold">${v.category}</div>
+                      <div class="text-[10px] text-slate-400 truncate max-w-xs font-mono">${v.url}</div>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                    <button 
+                      onclick="app.toggleVideoTvAccess('${v.id}')" 
+                      class="text-[10px] px-2.5 py-1 rounded font-sports font-bold ${v.showInTv ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-400'}"
+                    >
+                      ${v.showInTv ? '📺 TV ON' : '📺 TV OFF'}
+                    </button>
+                    <a 
+                      href="${v.url}" 
+                      target="_blank" 
+                      class="text-[10px] px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-sky-300 font-sports font-bold"
+                    >
+                      👁️ Test Link
+                    </a>
+                    <button 
+                      onclick="app.deleteTvVideo('${v.id}')" 
+                      class="text-[10px] px-2 py-1 rounded bg-red-600/80 hover:bg-red-600 text-white font-sports font-bold"
+                    >
+                      🗑️ Delete
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
       </div>
     `;
   }

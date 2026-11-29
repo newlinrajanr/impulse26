@@ -127,6 +127,7 @@ function sendSinglePush(subscription, payloadData) {
       const headers = {
         'TTL': '86400',
         'Urgency': 'high',
+        'Topic': 'announcements',
         'Authorization': `vapid t=${vapidToken}, k=${VAPID_PUBLIC_KEY}`
       };
 

@@ -1914,6 +1914,12 @@ class ImpulseApp {
         this.closeLightbox();
       }
     });
+    window.addEventListener('appinstalled', () => {
+      console.log('[PWA] App installed on device! Triggering notification prompt...');
+      setTimeout(() => {
+        this.enablePushNotifications(false);
+      }, 1500);
+    });
     await this.loadInitialData();
     this.initRealtimeCloudSync();
     this.startLiveStatePoller();

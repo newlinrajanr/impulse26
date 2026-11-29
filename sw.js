@@ -86,10 +86,11 @@ self.addEventListener('push', (event) => {
     body: data.body,
     icon: data.icon || '/assets/icon-192.png',
     badge: data.badge || '/assets/icon-192.png',
-    vibrate: [300, 100, 300, 100, 400],
+    vibrate: [500, 150, 500, 150, 500],
     tag: 'rcp-impulse-announcement-' + (data.timestamp || Date.now()),
     renotify: true,
     requireInteraction: true,
+    silent: false,
     data: {
       url: data.url || '/#/',
       timestamp: data.timestamp || Date.now()

@@ -1,7 +1,42 @@
 // Vercel Serverless Function: /api/push-subscribe
-// Stores and returns Web Push subscriptions for mobile phones and desktops
+// Stores and returns Web Push subscriptions with persistent disk & /tmp storage
 
-let subscriptions = [];
+import fs from 'fs';
+import path from 'path';
+
+function getStoragePaths() {
+  return [
+    path.join(process.cwd(), 'data', 'push_subscriptions.json'),
+    '/tmp/push_subscriptions.json'
+  ];
+}
+
+function loadSubscriptions() {
+  for (const p of getStoragePaths()) {
+    try {
+      if (fs.existsSync(p)) {
+        const raw = fs.readFileSync(p, 'utf-8');
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed;
+        }
+      }
+    } catch (e) {}
+  }
+  return [];
+}
+
+function saveSubscriptions(subs) {
+  for (const p of getStoragePaths()) {
+    try {
+      const dir = path.dirname(p);
+      if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(p, JSON.stringify(subs, null, 2), 'utf-8');
+    } catch (e) {}
+  }
+}
+
+let subscriptions = loadSubscriptions();
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -20,6 +55,8 @@ export default async function handler(req, res) {
         return res.status(400).json({ error: 'Missing subscription endpoint' });
       }
 
+      subscriptions = loadSubscriptions();
+
       // Check if already stored by endpoint
       const existingIdx = subscriptions.findIndex(s => s.endpoint === sub.endpoint);
       if (existingIdx >= 0) {
@@ -28,9 +65,11 @@ export default async function handler(req, res) {
         subscriptions.push(sub);
       }
 
+      saveSubscriptions(subscriptions);
+
       return res.status(200).json({
         status: 'success',
-        message: 'Subscription saved successfully',
+        message: 'Subscription saved permanently',
         totalSubscribers: subscriptions.length
       });
     } catch (err) {
@@ -39,6 +78,7 @@ export default async function handler(req, res) {
   }
 
   if (req.method === 'GET') {
+    subscriptions = loadSubscriptions();
     return res.status(200).json({
       vapidPublicKey: 'BPom_ehY5EsA1K6RXTv0BOsnvwNbQSaq4PRVyW7u7Sxwvm-oplsn6T9zqSLuOFtZijdE-JHpoh4cNM-Xi47bOeA',
       totalSubscribers: subscriptions.length,

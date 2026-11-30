@@ -4443,8 +4443,8 @@ class ImpulseApp {
             ${match.status === 'Completed' && match.results && match.results.first ? `
               <div class="mt-2 pt-2 border-t border-white/10 flex items-center gap-3 text-xs">
                 <span class="text-amber-400 font-bold">🥇 ${(this.teams[match.results.first] && this.teams[match.results.first].name) || '-'}</span>
-                ${match.results.second ? `<span class="text-slate-300 font-medium">🥈 ${(this.teams[match.results.second] && this.teams[match.results.second].name) || '-'}`</span>` : ''}
-                ${match.results.third ? `<span class="text-amber-700 font-medium">🥉 ${(this.teams[match.results.third] && this.teams[match.results.third].name) || '-'}`</span>` : ''}
+                ${match.results.second ? `<span class="text-slate-300 font-medium">🥈 ${(this.teams[match.results.second] && this.teams[match.results.second].name) || '-'}</span>` : ''}
+                ${match.results.third ? `<span class="text-amber-700 font-medium">🥉 ${(this.teams[match.results.third] && this.teams[match.results.third].name) || '-'}</span>` : ''}
               </div>
             ` : ''}
           </div>

@@ -2048,7 +2048,7 @@ class ImpulseApp {
         return;
       }
 
-      localStorage.setItem('rcp_custom_firebase_config', JSON.stringify(cfg));
+      try { localStorage.setItem('rcp_custom_firebase_config', JSON.stringify(cfg)); } catch (e) { console.warn('Firebase config storage warning:', e); }
       window.FIREBASE_CONFIG = cfg;
       this.initRealtimeCloudSync();
       this.toggleCloudConfigModal();
@@ -5071,7 +5071,7 @@ class ImpulseApp {
         return;
       }
 
-      localStorage.setItem('rcp_custom_firebase_config', JSON.stringify(parsed));
+      try { localStorage.setItem('rcp_custom_firebase_config', JSON.stringify(parsed)); } catch (e) { console.warn('Firebase config storage warning:', e); }
       alert('Firebase configuration saved successfully! Connecting to Realtime Cloud...');
       this.initRealtimeCloudSync();
       this.toggleCloudConfigModal();
@@ -7412,7 +7412,7 @@ class ImpulseApp {
         name: file.name
       };
       if (statusEl) {
-        statusEl.innerHTML = `🎥 Video Selected: <strong>${file.name}</strong> (${(file.size / (1024 * 1024)).toFixed(1)} MB ready for TV Reel)`;
+        statusEl.innerHTML = `🎥 Video Selected: <strong>${file.name}</strong> (${(file.size / (1024 * 1024)).toFixed(1)} MB) <br/><span class='text-amber-300 text-[10px]'>💡 Tip: For multi-device Teachmint TV broadcasting, Google Drive links are recommended for unlimited HD streaming across all screens.</span>`;
         statusEl.classList.remove('hidden');
       }
     }

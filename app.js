@@ -1379,8 +1379,10 @@ const EMBEDDED_SCHEDULE = [
     "results": {
       "first": null,
       "second": null,
-      "third": null
-    }
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "group"
   },
   {
     "id": "game-02",
@@ -1403,8 +1405,10 @@ const EMBEDDED_SCHEDULE = [
     "results": {
       "first": null,
       "second": null,
-      "third": null
-    }
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "group"
   },
   {
     "id": "game-03",
@@ -1427,8 +1431,10 @@ const EMBEDDED_SCHEDULE = [
     "results": {
       "first": null,
       "second": null,
-      "third": null
-    }
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "group"
   },
   {
     "id": "game-04",
@@ -1451,8 +1457,10 @@ const EMBEDDED_SCHEDULE = [
     "results": {
       "first": null,
       "second": null,
-      "third": null
-    }
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "group"
   },
   {
     "id": "game-05",
@@ -1475,8 +1483,10 @@ const EMBEDDED_SCHEDULE = [
     "results": {
       "first": null,
       "second": null,
-      "third": null
-    }
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "individual"
   },
   {
     "id": "game-06",
@@ -1499,8 +1509,10 @@ const EMBEDDED_SCHEDULE = [
     "results": {
       "first": null,
       "second": null,
-      "third": null
-    }
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "individual"
   },
   {
     "id": "game-07",
@@ -1523,8 +1535,10 @@ const EMBEDDED_SCHEDULE = [
     "results": {
       "first": null,
       "second": null,
-      "third": null
-    }
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "individual"
   },
   {
     "id": "game-08",
@@ -1547,8 +1561,10 @@ const EMBEDDED_SCHEDULE = [
     "results": {
       "first": null,
       "second": null,
-      "third": null
-    }
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "individual"
   },
   {
     "id": "game-09",
@@ -1571,8 +1587,10 @@ const EMBEDDED_SCHEDULE = [
     "results": {
       "first": null,
       "second": null,
-      "third": null
-    }
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "group"
   },
   {
     "id": "game-10",
@@ -1595,8 +1613,10 @@ const EMBEDDED_SCHEDULE = [
     "results": {
       "first": null,
       "second": null,
-      "third": null
-    }
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "individual"
   },
   {
     "id": "game-11",
@@ -1619,8 +1639,10 @@ const EMBEDDED_SCHEDULE = [
     "results": {
       "first": null,
       "second": null,
-      "third": null
-    }
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "individual"
   },
   {
     "id": "game-12",
@@ -1643,8 +1665,10 @@ const EMBEDDED_SCHEDULE = [
     "results": {
       "first": null,
       "second": null,
-      "third": null
-    }
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "group"
   },
   {
     "id": "game-13",
@@ -1667,8 +1691,10 @@ const EMBEDDED_SCHEDULE = [
     "results": {
       "first": null,
       "second": null,
-      "third": null
-    }
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "group"
   },
   {
     "id": "game-14",
@@ -1691,8 +1717,10 @@ const EMBEDDED_SCHEDULE = [
     "results": {
       "first": null,
       "second": null,
-      "third": null
-    }
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "individual"
   },
   {
     "id": "game-15",
@@ -1715,8 +1743,10 @@ const EMBEDDED_SCHEDULE = [
     "results": {
       "first": null,
       "second": null,
-      "third": null
-    }
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "group"
   },
   {
     "id": "game-16",
@@ -1739,16 +1769,17 @@ const EMBEDDED_SCHEDULE = [
     "results": {
       "first": null,
       "second": null,
-      "third": null
-    }
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "individual"
   }
 ];
 
 const EMBEDDED_STATE = {
   "pointsSettings": {
-    "first": 5,
-    "second": 3,
-    "third": 1
+    "individual": { "first": 5, "second": 3, "third": 2, "fourth": 1 },
+    "group": { "first": 10, "second": 7, "third": 4, "fourth": 2 }
   },
   "culturalEvents": {
     "heading": "RCP IMPULSE '26 CULTURALS",
@@ -2501,19 +2532,28 @@ class ImpulseApp {
     }
 
     const pts = { brahmos: 0, prithvi: 0, trishul: 0, agni: 0 };
-    const pSettings = this.state.pointsSettings || { first: 5, second: 3, third: 1 };
+    const pSettings = this.state.pointsSettings || {
+      individual: { first: 5, second: 3, third: 2, fourth: 1 },
+      group: { first: 10, second: 7, third: 4, fourth: 2 }
+    };
 
     if (this.schedule) {
       this.schedule.forEach(match => {
         if (match.status === 'Completed' && match.results) {
+          const isGroup = match.gameType === 'group' || (match.category && match.category.toLowerCase().includes('combined'));
+          const cfg = isGroup ? (pSettings.group || { first: 10, second: 7, third: 4, fourth: 2 }) : (pSettings.individual || { first: 5, second: 3, third: 2, fourth: 1 });
+
           if (match.results.first && pts[match.results.first] !== undefined) {
-            pts[match.results.first] += Number(pSettings.first || 5);
+            pts[match.results.first] += Number(cfg.first || (isGroup ? 10 : 5));
           }
           if (match.results.second && pts[match.results.second] !== undefined) {
-            pts[match.results.second] += Number(pSettings.second || 3);
+            pts[match.results.second] += Number(cfg.second || (isGroup ? 7 : 3));
           }
           if (match.results.third && pts[match.results.third] !== undefined) {
-            pts[match.results.third] += Number(pSettings.third || 1);
+            pts[match.results.third] += Number(cfg.third || (isGroup ? 4 : 2));
+          }
+          if (match.results.fourth && pts[match.results.fourth] !== undefined) {
+            pts[match.results.fourth] += Number(cfg.fourth || (isGroup ? 2 : 1));
           }
         }
       });
@@ -4834,86 +4874,9 @@ class ImpulseApp {
 
             <div>
               <label class="block text-[11px] text-slate-300 font-medium mb-1">Match Status:</label>
-              <div class="grid grid-cols-3 gap-2">
-                <label class="flex items-center justify-center p-2 rounded-lg bg-slate-900 border border-white/15 text-xs cursor-pointer">
-                  <input type="radio" name="matchStatus" value="Upcoming" class="mr-1.5" checked /> Upcoming
-                </label>
-                <label class="flex items-center justify-center p-2 rounded-lg bg-slate-900 border border-white/15 text-xs text-red-400 font-bold cursor-pointer">
-                  <input type="radio" name="matchStatus" value="Live" class="mr-1.5" /> 🔴 Live
-                </label>
-                <label class="flex items-center justify-center p-2 rounded-lg bg-slate-900 border border-white/15 text-xs text-emerald-400 font-bold cursor-pointer">
-                  <input type="radio" name="matchStatus" value="Completed" class="mr-1.5" /> Completed
-                </label>
-              </div>
-            </div>
-
-            <div class="p-3.5 bg-black/50 rounded-xl border border-amber-500/30 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-sports font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
-                  <span>⚡ On-Spot Fixture & Live Score</span>
-                </span>
-                <span class="text-[10px] text-amber-300 font-semibold bg-amber-500/20 px-2 py-0.5 rounded border border-amber-400/30">
-                  Declared by Sports Committee
-                </span>
-              </div>
-
-              <div class="grid grid-cols-2 gap-2.5">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 <div>
-                  <label class="text-[10px] text-slate-300 font-semibold block mb-1">Team A House:</label>
-                  <select id="admin-teamA" class="w-full bg-slate-900 border border-white/20 rounded-lg p-2 text-xs text-white">
-                    <option value="tbd">-- Awaiting Fixture Draw (TBD) --</option>
-                    <option value="brahmos">🦅 Brahmos (Blue)</option>
-                    <option value="prithvi">🛡️ Prithvi (Green)</option>
-                    <option value="trishul">🔱 Trishul (Purple)</option>
-                    <option value="agni">🔥 Agni (Red)</option>
-                  </select>
-                  <div class="mt-1 flex items-center gap-1">
-                    <span class="text-[10px] text-slate-400">Score:</span>
-                    <input id="admin-scoreA" type="number" min="0" value="0" class="w-full bg-slate-900 border border-white/20 rounded p-1 text-xs text-white text-center font-bold" />
-                  </div>
-                </div>
-
-                <div>
-                  <label class="text-[10px] text-slate-300 font-semibold block mb-1">Team B House:</label>
-                  <select id="admin-teamB" class="w-full bg-slate-900 border border-white/20 rounded-lg p-2 text-xs text-white">
-                    <option value="tbd">-- Awaiting Fixture Draw (TBD) --</option>
-                    <option value="agni">🔥 Agni (Red)</option>
-                    <option value="brahmos">🦅 Brahmos (Blue)</option>
-                    <option value="prithvi">🛡️ Prithvi (Green)</option>
-                    <option value="trishul">🔱 Trishul (Purple)</option>
-                  </select>
-                  <div class="mt-1 flex items-center gap-1">
-                    <span class="text-[10px] text-slate-400">Score:</span>
-                    <input id="admin-scoreB" type="number" min="0" value="0" class="w-full bg-slate-900 border border-white/20 rounded p-1 text-xs text-white text-center font-bold" />
-                  </div>
-                </div>
-              </div>
-
-              <!-- Quick Helper Buttons -->
-              <div class="flex items-center gap-2 pt-1">
-                <button 
-                  type="button" 
-                  onclick="app.quickSetMatchLive()" 
-                  class="flex-1 py-1.5 px-2 bg-red-600/80 hover:bg-red-600 text-white rounded-lg text-[10px] font-sports font-bold uppercase tracking-wider transition-colors shadow"
-                >
-                  🔴 Set As Live Featured
-                </button>
-                <button 
-                  type="button" 
-                  onclick="app.quickResetMatchFixture()" 
-                  class="flex-1 py-1.5 px-2 bg-white/10 hover:bg-white/15 text-slate-300 rounded-lg text-[10px] font-sports font-bold uppercase tracking-wider transition-colors border border-white/10"
-                >
-                  🔄 Reset Fixture Draw
-                </button>
-              </div>
-            </div>
-
-            <div class="p-3 bg-black/40 rounded-xl border border-white/10 space-y-2">
-              <div class="text-[11px] font-sports font-bold text-amber-400 uppercase">Declare Podium Finishers</div>
-              
-              <div class="grid grid-cols-3 gap-2">
-                <div>
-                  <label class="text-[10px] text-amber-400 font-bold block mb-0.5">🥇 1st Place (+${(this.state.pointsSettings && this.state.pointsSettings.first) || 5} pts):</label>
+                  <label class="text-[10px] text-amber-400 font-bold block mb-0.5">🥇 1st Place:</label>
                   <select id="admin-pos-first" class="w-full bg-slate-900 border border-amber-500/40 rounded p-1.5 text-xs text-white font-semibold">
                     <option value="">None</option>
                     <option value="brahmos">Brahmos</option>
@@ -4923,7 +4886,7 @@ class ImpulseApp {
                   </select>
                 </div>
                 <div>
-                  <label class="text-[10px] text-slate-300 font-bold block mb-0.5">🥈 2nd Place (+${(this.state.pointsSettings && this.state.pointsSettings.second) || 3} pts):</label>
+                  <label class="text-[10px] text-slate-300 font-bold block mb-0.5">🥈 2nd Place:</label>
                   <select id="admin-pos-second" class="w-full bg-slate-900 border border-slate-400/40 rounded p-1.5 text-xs text-white font-semibold">
                     <option value="">None</option>
                     <option value="brahmos">Brahmos</option>
@@ -4933,8 +4896,18 @@ class ImpulseApp {
                   </select>
                 </div>
                 <div>
-                  <label class="text-[10px] text-amber-700 font-bold block mb-0.5">🥉 3rd Place (+${(this.state.pointsSettings && this.state.pointsSettings.third) || 1} pts):</label>
+                  <label class="text-[10px] text-amber-700 font-bold block mb-0.5">🥉 3rd Place:</label>
                   <select id="admin-pos-third" class="w-full bg-slate-900 border border-amber-800/40 rounded p-1.5 text-xs text-white font-semibold">
+                    <option value="">None</option>
+                    <option value="brahmos">Brahmos</option>
+                    <option value="prithvi">Prithvi</option>
+                    <option value="trishul">Trishul</option>
+                    <option value="agni">Agni</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="text-[10px] text-sky-400 font-bold block mb-0.5">🏅 4th Place:</label>
+                  <select id="admin-pos-fourth" class="w-full bg-slate-900 border border-sky-600/40 rounded p-1.5 text-xs text-white font-semibold">
                     <option value="">None</option>
                     <option value="brahmos">Brahmos</option>
                     <option value="prithvi">Prithvi</option>
@@ -4953,32 +4926,83 @@ class ImpulseApp {
             </button>
           </form>
         </div>
-        <div class="glass-card rounded-2xl p-4 border border-white/10 space-y-3">
-          <h2 class="font-sports font-bold text-sm text-white uppercase tracking-wider flex items-center gap-1.5">
-            ${ICONS.settings}
-            <span>Points Rule Configuration</span>
-          </h2>
+        <div class="glass-card rounded-2xl p-4 sm:p-5 border border-white/15 bg-black/60 shadow-xl space-y-4">
+          <div class="flex items-center justify-between pb-2 border-b border-white/10">
+            <h2 class="font-sports font-bold text-sm text-white uppercase tracking-wider flex items-center gap-1.5">
+              <span>⚙️</span>
+              <span>Official Points Rule Configuration</span>
+            </h2>
+            <span class="text-[10px] font-sports font-bold text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-0.5 rounded-full">
+              DUAL SYSTEM ACTIVE
+            </span>
+          </div>
 
-          <div class="grid grid-cols-3 gap-2">
-            <div>
-              <label class="text-[10px] text-slate-400 block mb-1">1st Place Points:</label>
-              <input id="admin-pts-first" type="number" min="0" value="${(this.state.pointsSettings && this.state.pointsSettings.first) || 5}" class="w-full bg-slate-900 border border-white/20 rounded p-2 text-xs text-white text-center font-bold" />
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- INDIVIDUAL GAMES CARD -->
+            <div class="p-3.5 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-2.5">
+              <div class="flex items-center justify-between border-b border-white/10 pb-1.5">
+                <span class="font-sports font-black text-xs text-amber-300 uppercase tracking-wide flex items-center gap-1">
+                  <span>🏃</span>
+                  <span>Individual Games</span>
+                </span>
+                <span class="text-[9px] font-mono text-slate-400">Chess, Carrom, Badminton Singles, Athletics</span>
+              </div>
+              <div class="grid grid-cols-4 gap-2">
+                <div>
+                  <label class="text-[10px] text-amber-400 font-bold block mb-1">🥇 1st:</label>
+                  <input id="admin-ind-first" type="number" min="0" value="${(this.state.pointsSettings && this.state.pointsSettings.individual && this.state.pointsSettings.individual.first) || 5}" class="w-full bg-slate-950 border border-white/20 rounded p-1.5 text-xs text-white text-center font-bold font-mono" />
+                </div>
+                <div>
+                  <label class="text-[10px] text-slate-300 font-bold block mb-1">🥈 2nd:</label>
+                  <input id="admin-ind-second" type="number" min="0" value="${(this.state.pointsSettings && this.state.pointsSettings.individual && this.state.pointsSettings.individual.second) || 3}" class="w-full bg-slate-950 border border-white/20 rounded p-1.5 text-xs text-white text-center font-bold font-mono" />
+                </div>
+                <div>
+                  <label class="text-[10px] text-amber-700 font-bold block mb-1">🥉 3rd:</label>
+                  <input id="admin-ind-third" type="number" min="0" value="${(this.state.pointsSettings && this.state.pointsSettings.individual && this.state.pointsSettings.individual.third) || 2}" class="w-full bg-slate-950 border border-white/20 rounded p-1.5 text-xs text-white text-center font-bold font-mono" />
+                </div>
+                <div>
+                  <label class="text-[10px] text-sky-400 font-bold block mb-1">🏅 4th:</label>
+                  <input id="admin-ind-fourth" type="number" min="0" value="${(this.state.pointsSettings && this.state.pointsSettings.individual && this.state.pointsSettings.individual.fourth) || 1}" class="w-full bg-slate-950 border border-white/20 rounded p-1.5 text-xs text-white text-center font-bold font-mono" />
+                </div>
+              </div>
             </div>
-            <div>
-              <label class="text-[10px] text-slate-400 block mb-1">2nd Place Points:</label>
-              <input id="admin-pts-second" type="number" min="0" value="${(this.state.pointsSettings && this.state.pointsSettings.second) || 3}" class="w-full bg-slate-900 border border-white/20 rounded p-2 text-xs text-white text-center font-bold" />
-            </div>
-            <div>
-              <label class="text-[10px] text-slate-400 block mb-1">3rd Place Points:</label>
-              <input id="admin-pts-third" type="number" min="0" value="${(this.state.pointsSettings && this.state.pointsSettings.third) || 1}" class="w-full bg-slate-900 border border-white/20 rounded p-2 text-xs text-white text-center font-bold" />
+
+            <!-- GROUP GAMES CARD -->
+            <div class="p-3.5 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2.5">
+              <div class="flex items-center justify-between border-b border-white/10 pb-1.5">
+                <span class="font-sports font-black text-xs text-sky-300 uppercase tracking-wide flex items-center gap-1">
+                  <span>👥</span>
+                  <span>Group Games</span>
+                </span>
+                <span class="text-[9px] font-mono text-slate-400">Kabaddi, Volleyball, Throwball, Cricket, Football, Kho-Kho</span>
+              </div>
+              <div class="grid grid-cols-4 gap-2">
+                <div>
+                  <label class="text-[10px] text-amber-400 font-bold block mb-1">🥇 1st:</label>
+                  <input id="admin-grp-first" type="number" min="0" value="${(this.state.pointsSettings && this.state.pointsSettings.group && this.state.pointsSettings.group.first) || 10}" class="w-full bg-slate-950 border border-white/20 rounded p-1.5 text-xs text-white text-center font-bold font-mono" />
+                </div>
+                <div>
+                  <label class="text-[10px] text-slate-300 font-bold block mb-1">🥈 2nd:</label>
+                  <input id="admin-grp-second" type="number" min="0" value="${(this.state.pointsSettings && this.state.pointsSettings.group && this.state.pointsSettings.group.second) || 7}" class="w-full bg-slate-950 border border-white/20 rounded p-1.5 text-xs text-white text-center font-bold font-mono" />
+                </div>
+                <div>
+                  <label class="text-[10px] text-amber-700 font-bold block mb-1">🥉 3rd:</label>
+                  <input id="admin-grp-third" type="number" min="0" value="${(this.state.pointsSettings && this.state.pointsSettings.group && this.state.pointsSettings.group.third) || 4}" class="w-full bg-slate-950 border border-white/20 rounded p-1.5 text-xs text-white text-center font-bold font-mono" />
+                </div>
+                <div>
+                  <label class="text-[10px] text-sky-400 font-bold block mb-1">🏅 4th:</label>
+                  <input id="admin-grp-fourth" type="number" min="0" value="${(this.state.pointsSettings && this.state.pointsSettings.group && this.state.pointsSettings.group.fourth) || 2}" class="w-full bg-slate-950 border border-white/20 rounded p-1.5 text-xs text-white text-center font-bold font-mono" />
+                </div>
+              </div>
             </div>
           </div>
 
           <button 
+            type="button"
             onclick="app.updatePointsSettings()" 
-            class="w-full py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-lg border border-white/10"
+            class="w-full py-2.5 bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-sports font-black text-xs uppercase tracking-wider rounded-lg shadow-md transition-all active:scale-95 flex items-center justify-center gap-1.5"
           >
-            Update Point Values
+            <span>💾 Save & Update Dual Points Rule</span>
           </button>
         </div>
 
@@ -5408,42 +5432,56 @@ class ImpulseApp {
     const first = (document.getElementById('admin-pos-first') ? document.getElementById('admin-pos-first').value : null) || null;
     const second = (document.getElementById('admin-pos-second') ? document.getElementById('admin-pos-second').value : null) || null;
     const third = (document.getElementById('admin-pos-third') ? document.getElementById('admin-pos-third').value : null) || null;
+    const fourth = (document.getElementById('admin-pos-fourth') ? document.getElementById('admin-pos-fourth').value : null) || null;
 
-    match.results = { first, second, third };
+    const prevFourth = wasCompleted ? (match.results ? match.results.fourth : null) : null;
+    match.results = { first, second, third, fourth };
+
+    const isGroup = match.gameType === 'group' || (match.category && match.category.toLowerCase().includes('combined'));
+    const pSettings = this.state.pointsSettings || {
+      individual: { first: 5, second: 3, third: 2, fourth: 1 },
+      group: { first: 10, second: 7, third: 4, fourth: 2 }
+    };
+    const cfg = isGroup ? (pSettings.group || { first: 10, second: 7, third: 4, fourth: 2 }) : (pSettings.individual || { first: 5, second: 3, third: 2, fourth: 1 });
 
     if (selectedStatus === 'Completed') {
-      const pSettings = this.state.pointsSettings || { first: 5, second: 3, third: 1 };
       if (!this.state.housesPoints) this.state.housesPoints = { brahmos: 0, prithvi: 0, trishul: 0, agni: 0 };
 
       // Deduct previously awarded points first to prevent duplicate points accumulation on re-save
       if (wasCompleted) {
         if (prevFirst && this.state.housesPoints[prevFirst] !== undefined) {
-          this.state.housesPoints[prevFirst] = Math.max(0, this.state.housesPoints[prevFirst] - Number(pSettings.first || 5));
+          this.state.housesPoints[prevFirst] = Math.max(0, this.state.housesPoints[prevFirst] - Number(cfg.first || (isGroup ? 10 : 5)));
         }
         if (prevSecond && this.state.housesPoints[prevSecond] !== undefined) {
-          this.state.housesPoints[prevSecond] = Math.max(0, this.state.housesPoints[prevSecond] - Number(pSettings.second || 3));
+          this.state.housesPoints[prevSecond] = Math.max(0, this.state.housesPoints[prevSecond] - Number(cfg.second || (isGroup ? 7 : 3)));
         }
         if (prevThird && this.state.housesPoints[prevThird] !== undefined) {
-          this.state.housesPoints[prevThird] = Math.max(0, this.state.housesPoints[prevThird] - Number(pSettings.third || 1));
+          this.state.housesPoints[prevThird] = Math.max(0, this.state.housesPoints[prevThird] - Number(cfg.third || (isGroup ? 4 : 2)));
+        }
+        if (prevFourth && this.state.housesPoints[prevFourth] !== undefined) {
+          this.state.housesPoints[prevFourth] = Math.max(0, this.state.housesPoints[prevFourth] - Number(cfg.fourth || (isGroup ? 2 : 1)));
         }
       }
 
       // Award new podium points
-      if (first && this.state.housesPoints[first] !== undefined) this.state.housesPoints[first] += Number(pSettings.first || 5);
-      if (second && this.state.housesPoints[second] !== undefined) this.state.housesPoints[second] += Number(pSettings.second || 3);
-      if (third && this.state.housesPoints[third] !== undefined) this.state.housesPoints[third] += Number(pSettings.third || 1);
+      if (first && this.state.housesPoints[first] !== undefined) this.state.housesPoints[first] += Number(cfg.first || (isGroup ? 10 : 5));
+      if (second && this.state.housesPoints[second] !== undefined) this.state.housesPoints[second] += Number(cfg.second || (isGroup ? 7 : 3));
+      if (third && this.state.housesPoints[third] !== undefined) this.state.housesPoints[third] += Number(cfg.third || (isGroup ? 4 : 2));
+      if (fourth && this.state.housesPoints[fourth] !== undefined) this.state.housesPoints[fourth] += Number(cfg.fourth || (isGroup ? 2 : 1));
     } else if (wasCompleted) {
       // Revert points if match was un-completed back to Live or Upcoming
-      const pSettings = this.state.pointsSettings || { first: 5, second: 3, third: 1 };
       if (this.state.housesPoints) {
         if (prevFirst && this.state.housesPoints[prevFirst] !== undefined) {
-          this.state.housesPoints[prevFirst] = Math.max(0, this.state.housesPoints[prevFirst] - Number(pSettings.first || 5));
+          this.state.housesPoints[prevFirst] = Math.max(0, this.state.housesPoints[prevFirst] - Number(cfg.first || (isGroup ? 10 : 5)));
         }
         if (prevSecond && this.state.housesPoints[prevSecond] !== undefined) {
-          this.state.housesPoints[prevSecond] = Math.max(0, this.state.housesPoints[prevSecond] - Number(pSettings.second || 3));
+          this.state.housesPoints[prevSecond] = Math.max(0, this.state.housesPoints[prevSecond] - Number(cfg.second || (isGroup ? 7 : 3)));
         }
         if (prevThird && this.state.housesPoints[prevThird] !== undefined) {
-          this.state.housesPoints[prevThird] = Math.max(0, this.state.housesPoints[prevThird] - Number(pSettings.third || 1));
+          this.state.housesPoints[prevThird] = Math.max(0, this.state.housesPoints[prevThird] - Number(cfg.third || (isGroup ? 4 : 2)));
+        }
+        if (prevFourth && this.state.housesPoints[prevFourth] !== undefined) {
+          this.state.housesPoints[prevFourth] = Math.max(0, this.state.housesPoints[prevFourth] - Number(cfg.fourth || (isGroup ? 2 : 1)));
         }
       }
     }
@@ -5551,14 +5589,24 @@ class ImpulseApp {
   }
 
   updatePointsSettings() {
-    const f = Number((document.getElementById('admin-pts-first') ? document.getElementById('admin-pts-first').value : 5) || 5);
-    const s = Number((document.getElementById('admin-pts-second') ? document.getElementById('admin-pts-second').value : 3) || 3);
-    const t = Number((document.getElementById('admin-pts-third') ? document.getElementById('admin-pts-third').value : 1) || 1);
+    const indFirst = Number((document.getElementById('admin-ind-first') ? document.getElementById('admin-ind-first').value : 5) || 5);
+    const indSecond = Number((document.getElementById('admin-ind-second') ? document.getElementById('admin-ind-second').value : 3) || 3);
+    const indThird = Number((document.getElementById('admin-ind-third') ? document.getElementById('admin-ind-third').value : 2) || 2);
+    const indFourth = Number((document.getElementById('admin-ind-fourth') ? document.getElementById('admin-ind-fourth').value : 1) || 1);
 
-    this.state.pointsSettings = { first: f, second: s, third: t };
-    this.recalculateTotalPoints();
+    const grpFirst = Number((document.getElementById('admin-grp-first') ? document.getElementById('admin-grp-first').value : 10) || 10);
+    const grpSecond = Number((document.getElementById('admin-grp-second') ? document.getElementById('admin-grp-second').value : 7) || 7);
+    const grpThird = Number((document.getElementById('admin-grp-third') ? document.getElementById('admin-grp-third').value : 4) || 4);
+    const grpFourth = Number((document.getElementById('admin-grp-fourth') ? document.getElementById('admin-grp-fourth').value : 2) || 2);
+
+    this.state.pointsSettings = {
+      individual: { first: indFirst, second: indSecond, third: indThird, fourth: indFourth },
+      group: { first: grpFirst, second: grpSecond, third: grpThird, fourth: grpFourth }
+    };
+
+    this.recalculateTotalPoints(true);
     this.saveState();
-    alert('Points values updated! Leaderboard re-calculated.');
+    alert('Points rule values updated! Leaderboard re-calculated.');
     this.render();
   }
 

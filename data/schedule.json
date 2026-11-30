@@ -20,8 +20,10 @@
     "results": {
       "first": null,
       "second": null,
-      "third": null
-    }
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "group"
   },
   {
     "id": "game-02",
@@ -44,8 +46,10 @@
     "results": {
       "first": null,
       "second": null,
-      "third": null
-    }
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "group"
   },
   {
     "id": "game-03",
@@ -68,8 +72,10 @@
     "results": {
       "first": null,
       "second": null,
-      "third": null
-    }
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "group"
   },
   {
     "id": "game-04",
@@ -92,8 +98,10 @@
     "results": {
       "first": null,
       "second": null,
-      "third": null
-    }
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "group"
   },
   {
     "id": "game-05",
@@ -116,8 +124,10 @@
     "results": {
       "first": null,
       "second": null,
-      "third": null
-    }
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "individual"
   },
   {
     "id": "game-06",
@@ -140,8 +150,10 @@
     "results": {
       "first": null,
       "second": null,
-      "third": null
-    }
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "individual"
   },
   {
     "id": "game-07",
@@ -164,8 +176,10 @@
     "results": {
       "first": null,
       "second": null,
-      "third": null
-    }
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "individual"
   },
   {
     "id": "game-08",
@@ -188,8 +202,10 @@
     "results": {
       "first": null,
       "second": null,
-      "third": null
-    }
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "individual"
   },
   {
     "id": "game-09",
@@ -212,8 +228,10 @@
     "results": {
       "first": null,
       "second": null,
-      "third": null
-    }
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "group"
   },
   {
     "id": "game-10",
@@ -236,8 +254,10 @@
     "results": {
       "first": null,
       "second": null,
-      "third": null
-    }
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "individual"
   },
   {
     "id": "game-11",
@@ -260,8 +280,10 @@
     "results": {
       "first": null,
       "second": null,
-      "third": null
-    }
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "individual"
   },
   {
     "id": "game-12",
@@ -284,8 +306,10 @@
     "results": {
       "first": null,
       "second": null,
-      "third": null
-    }
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "group"
   },
   {
     "id": "game-13",
@@ -308,8 +332,10 @@
     "results": {
       "first": null,
       "second": null,
-      "third": null
-    }
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "group"
   },
   {
     "id": "game-14",
@@ -332,8 +358,10 @@
     "results": {
       "first": null,
       "second": null,
-      "third": null
-    }
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "individual"
   },
   {
     "id": "game-15",
@@ -356,8 +384,10 @@
     "results": {
       "first": null,
       "second": null,
-      "third": null
-    }
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "group"
   },
   {
     "id": "game-16",
@@ -380,7 +410,9 @@
     "results": {
       "first": null,
       "second": null,
-      "third": null
-    }
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "individual"
   }
 ]

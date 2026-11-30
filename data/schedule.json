@@ -1,15 +1,94 @@
 [
   {
-    "id": "sp-01",
+    "id": "sp-01a",
     "day": 1,
     "date": "30.11.2026",
     "session": "FN",
     "sessionLabel": "Forenoon",
     "time": "9:30 AM",
-    "name": "Kabaddi (Men)",
+    "name": "Kabaddi (Men) - Match 1 (SF 1: Brahmos vs Prithvi)",
     "category": "Men",
+    "venue": "KPM Ground",
+    "rules": "7-5-7 format \u2022 7 players + 3 substitutes \u2022 Knockout",
     "status": "Upcoming",
-    "liveScore": null,
+    "liveScore": {
+      "teamA": "brahmos",
+      "teamB": "prithvi",
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null
+    }
+  },
+  {
+    "id": "sp-01b",
+    "day": 1,
+    "date": "30.11.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "10:15 AM",
+    "name": "Kabaddi (Men) - Match 2 (SF 2: Trishul vs Agni)",
+    "category": "Men",
+    "venue": "KPM Ground",
+    "rules": "7-5-7 format \u2022 7 players + 3 substitutes \u2022 Knockout",
+    "status": "Upcoming",
+    "liveScore": {
+      "teamA": "trishul",
+      "teamB": "agni",
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null
+    }
+  },
+  {
+    "id": "sp-01c",
+    "day": 1,
+    "date": "30.11.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "11:00 AM",
+    "name": "Kabaddi (Men) - Match 4 (3rd Place Clash)",
+    "category": "Men",
+    "venue": "KPM Ground",
+    "rules": "Decides 3rd Place Bronze Medal \u2022 Loser SF1 vs Loser SF2",
+    "status": "Upcoming",
+    "liveScore": {
+      "teamA": null,
+      "teamB": null,
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null
+    }
+  },
+  {
+    "id": "sp-01d",
+    "day": 1,
+    "date": "30.11.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "11:30 AM",
+    "name": "Kabaddi (Men) - Match 3 (GRAND FINAL)",
+    "category": "Men",
+    "venue": "KPM Ground",
+    "rules": "Decides 1st (Gold) & 2nd (Silver) \u2022 Winner SF1 vs Winner SF2",
+    "status": "Upcoming",
+    "liveScore": {
+      "teamA": null,
+      "teamB": null,
+      "scoreA": 0,
+      "scoreB": 0
+    },
     "results": {
       "first": null,
       "second": null,

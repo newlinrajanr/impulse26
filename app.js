@@ -4763,9 +4763,10 @@ class ImpulseApp {
             <div>
               <label class="block text-[11px] text-slate-300 font-medium mb-1">Select Scheduled Match:</label>
               <select id="admin-match-select" onchange="app.handleAdminMatchSelect(this.value)" class="w-full bg-slate-900 border border-white/20 rounded-lg p-2 text-xs text-white">
-                ${this.schedule.map(m => `
-                  <option value="${m.id}">${m.date} (${m.time}) — ${m.name} [${m.status}]</option>
-                `).join('')}
+                ${this.schedule.map(m => {
+                  const statusBadge = m.status === 'Live' ? ' [🔴 LIVE]' : (m.status === 'Completed' ? ' [✅ COMPLETED]' : '');
+                  return `<option value="${m.id}">${m.date} (${m.time}) — ${m.name}${statusBadge}</option>`;
+                }).join('')}
               </select>
             </div>
 
@@ -4988,7 +4989,6 @@ class ImpulseApp {
           </button>
         </div>
 
-        ${this.renderAdminAgendaController()}
       </div>
     `;
   }

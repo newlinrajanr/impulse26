@@ -518,16 +518,22 @@
       if (titleEl) titleEl.innerText = vTitle;
       if (catEl) catEl.innerText = vCat;
 
-      vPlayer.src = vUrl;
-      vPlayer.muted = true;
-      vPlayer.style.display = 'block';
-      if (vIframe) vIframe.style.display = 'none';
+      if (vUrl.indexOf('drive.google.com') !== -1 || vUrl.indexOf('drive.usercontent.google.com') !== -1) {
+        if (vPlayer) vPlayer.style.display = 'none';
+        if (vIframe) {
+          vIframe.src = defaultEmbedUrl;
+          vIframe.style.display = 'block';
+        }
+      } else {
+        vPlayer.src = vUrl;
+        vPlayer.muted = true;
+        vPlayer.style.display = 'block';
+        if (vIframe) vIframe.style.display = 'none';
 
-      // Start muted autoplay
-      vPlayer.play().catch(function(err) {
-        console.warn('tvHtmlVideo play error:', err);
-        handleTvHtmlVideoError();
-      });
+        vPlayer.play().catch(function(err) {
+          handleTvHtmlVideoError();
+        });
+      }
     }
 
     function toggleTvHtmlSound() {

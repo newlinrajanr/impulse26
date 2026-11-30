@@ -1454,23 +1454,102 @@ const EMBEDDED_SCHEDULE = [
         "third": null
     }
 },
-  {
-    "id": "sp-02",
+{
+    "id": "sp-02a",
     "day": 1,
     "date": "30.11.2026",
     "session": "FN",
     "sessionLabel": "Forenoon",
     "time": "9:30 AM",
-    "name": "Throwball (Women)",
+    "name": "Throwball (Women) - Match 1 (SF 1: Brahmos vs Prithvi)",
     "category": "Women",
+    "venue": "RGU Ground",
+    "rules": "Knockout \u2022 Forenoon Session",
     "status": "Upcoming",
-    "liveScore": null,
+    "liveScore": {
+        "teamA": "brahmos",
+        "teamB": "prithvi",
+        "scoreA": 0,
+        "scoreB": 0
+    },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null
+        "first": null,
+        "second": null,
+        "third": null
     }
-  },
+},
+{
+    "id": "sp-02b",
+    "day": 1,
+    "date": "30.11.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "10:15 AM",
+    "name": "Throwball (Women) - Match 2 (SF 2: Trishul vs Agni)",
+    "category": "Women",
+    "venue": "RGU Ground",
+    "rules": "Knockout \u2022 Forenoon Session",
+    "status": "Upcoming",
+    "liveScore": {
+        "teamA": "trishul",
+        "teamB": "agni",
+        "scoreA": 0,
+        "scoreB": 0
+    },
+    "results": {
+        "first": null,
+        "second": null,
+        "third": null
+    }
+},
+{
+    "id": "sp-02c",
+    "day": 1,
+    "date": "30.11.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "11:00 AM",
+    "name": "Throwball (Women) - Match 4 (3rd Place Clash)",
+    "category": "Women",
+    "venue": "RGU Ground",
+    "rules": "Decides 3rd Place Bronze Medal \u2022 Loser SF1 vs Loser SF2",
+    "status": "Upcoming",
+    "liveScore": {
+        "teamA": null,
+        "teamB": null,
+        "scoreA": 0,
+        "scoreB": 0
+    },
+    "results": {
+        "first": null,
+        "second": null,
+        "third": null
+    }
+},
+{
+    "id": "sp-02d",
+    "day": 1,
+    "date": "30.11.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "11:30 AM",
+    "name": "Throwball (Women) - Match 3 (GRAND FINAL)",
+    "category": "Women",
+    "venue": "RGU Ground",
+    "rules": "Decides 1st (Gold) & 2nd (Silver) \u2022 Winner SF1 vs Winner SF2",
+    "status": "Upcoming",
+    "liveScore": {
+        "teamA": null,
+        "teamB": null,
+        "scoreA": 0,
+        "scoreB": 0
+    },
+    "results": {
+        "first": null,
+        "second": null,
+        "third": null
+    }
+},
   {
     "id": "sp-03",
     "day": 1,

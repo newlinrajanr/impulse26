@@ -1991,7 +1991,7 @@ class ImpulseApp {
     this.registerAnonymousDevice();
     this.fetchDeviceStats();
     this.broadcastChannel = null;
-    this.isSplashActive = true;
+    this.isSplashActive = false;
     this.splashPhase = 1; // 1: Circular Emblem, 2: IMPULSE Chrome Logo
 
     // Clear stale cached versions to guarantee clean slate
@@ -2495,29 +2495,7 @@ class ImpulseApp {
   }
 
   initSplashExperience() {
-    // 1. Auto-bypass splash for Teachmint TV, TV route, or large smart TV display
-    const devInfo = this.getDevicePlatformInfo();
-    if (this.isTvMode || devInfo.category === 'Smart TV' || window.location.hash.includes('tv') || window.location.search.includes('tv')) {
-      this.isSplashActive = false;
-      return;
-    }
-
-    // 2. Check if session already dismissed splash
-    const splashSeen = sessionStorage.getItem('rcp_splash_seen_v4');
-    if (splashSeen) {
-      this.isSplashActive = false;
-      return;
-    }
-
-    this.isSplashActive = true;
-    this.splashPhase = 1;
-
-    // 3. Fallback auto-dismiss timer (3.5 seconds) so no screen stays permanently stuck on dark splash screen!
-    setTimeout(() => {
-      if (this.isSplashActive) {
-        this.dismissSplash();
-      }
-    }, 3500);
+    this.isSplashActive = false;
   }
 
   /**
@@ -2598,7 +2576,7 @@ class ImpulseApp {
 
   replaySplash() {
     sessionStorage.removeItem('rcp_splash_seen_v4');
-    this.isSplashActive = true;
+    this.isSplashActive = false;
     this.splashPhase = 1;
     this.render();
   }
@@ -2787,6 +2765,7 @@ class ImpulseApp {
 
   /* ----------------- 1. SPLASH SCREEN (CIRCULAR EMBLEM ➔ CELEBRATION SONG ➔ FULLSCREEN) ----------------- */
   renderSplashOverlay() {
+    return '';
     if (!this.isSplashActive) return '';
 
     if (this.splashPhase === 1) {

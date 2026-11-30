@@ -118,7 +118,7 @@
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
   <!-- Custom App Styles -->
-  <link rel="stylesheet" href="style.css?v=36">
+  <link rel="stylesheet" href="style.css?v=37">
 </head>
 <body class="bg-[#050814] text-slate-100 min-h-screen selection:bg-amber-500 selection:text-slate-950">
   
@@ -126,19 +126,9 @@
   <div class="theme-bg-layer" aria-hidden="true"></div>
   <div class="theme-vignette-overlay" aria-hidden="true"></div>
 
-  <!-- Main Application Container with Instant Visual TV Loader -->
+  <!-- Main Application Container -->
   <div id="app-root" class="min-h-screen flex flex-col justify-between">
-    <!-- Instant visual loader: guarantees TV screen is NEVER blank on launch -->
-    <div id="instant-boot-loader" style="position:fixed;inset:0;z-index:9999;background:#050814;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:sans-serif;color:#f59e0b;">
-      <div style="position:relative;width:140px;height:140px;margin-bottom:18px;">
-        <img src="assets/rcp-seal-logo.png?v=34" alt="Rathinam College of Physiotherapy" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 25px rgba(245,158,11,0.55));" />
-      </div>
-      <h1 style="font-size:22px;font-weight:900;color:#ffffff;letter-spacing:2px;margin:0 0 6px 0;text-transform:uppercase;">RCP IMPULSE '26</h1>
-      <div style="font-size:11px;font-weight:700;color:#f59e0b;letter-spacing:3px;text-transform:uppercase;margin-bottom:20px;">Live Portal & Scoreboard</div>
-      <div style="width:180px;height:4px;background:rgba(255,255,255,0.12);border-radius:9999px;overflow:hidden;">
-        <div style="width:100%;height:100%;background:linear-gradient(to right,#f59e0b,#eab308);border-radius:9999px;"></div>
-      </div>
-    </div>
+    <!-- App rendered directly via app.js -->
   </div>
 
   <!-- Firebase Realtime Cloud SDKs -->
@@ -147,6 +137,6 @@
   <script src="firebase-config.js"></script>
 
   <!-- Main Application Logic -->
-  <script src="app.js?v=48"></script>
+  <script src="app.js?v=49"></script>
 </body>
 </html>

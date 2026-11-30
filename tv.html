@@ -225,6 +225,27 @@
           <div style="margin-top: 8px; font-size: 18px; font-weight: 800; color: #ffffff; text-align: center; letter-spacing: 1px;" id="tvVideoTitle">TEAM DISCUSSION</div>
         </div>
       </section>
+          <!-- SLIDE 7: STADIUM PHOTO HIGHLIGHTS (100+ PHOTOS CYCLE) -->
+      <section id="slide-7" class="tv-slide">
+        <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%;">
+          <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 1200px; margin-bottom: 8px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-size: 16px;">📸</span>
+              <span style="font-size: 14px; font-weight: 900; color: #f59e0b; letter-spacing: 1.5px; text-transform: uppercase;">STADIUM MOMENTS • LIVE GALLERY</span>
+            </div>
+            <div style="font-size: 12px; font-weight: 800; color: #94a3b8; background: rgba(0,0,0,0.6); padding: 4px 12px; border-radius: 9999px; border: 1px solid rgba(255,255,255,0.15);" id="tvPhotoCounter">
+              PHOTO 1
+            </div>
+          </div>
+          <div style="position: relative; width: 100%; max-width: 1200px; height: 70vh; border-radius: 16px; overflow: hidden; background: #000; border: 2px solid rgba(245,158,11,0.4); box-shadow: 0 16px 40px rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center;">
+            <img id="tvHtmlGalleryImg" src="assets/theme-bg.jpg" alt="Stadium Highlight" style="width: 100%; height: 100%; object-fit: contain; background: #000;" />
+            <div style="position: absolute; bottom: 0; inset-x: 0; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); padding: 24px; text-align: left;">
+              <div style="font-size: 12px; font-weight: 800; color: #f59e0b; text-transform: uppercase;" id="tvPhotoCategory">SPORTS MOMENT</div>
+              <div style="font-size: 24px; font-weight: 900; color: #ffffff; text-transform: uppercase;" id="tvPhotoCaption">IMPULSE '26 Celebration</div>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- Footer HUD -->
@@ -232,6 +253,7 @@
       <div>RATHINAM COLLEGE OF PHYSIOTHERAPY, COIMBATORE • TEACHMINT X BROADCAST MODE</div>
       <div class="slide-dots" id="slideDots">
         <div class="dot active"></div>
+        <div class="dot"></div>
         <div class="dot"></div>
         <div class="dot"></div>
         <div class="dot"></div>
@@ -246,7 +268,8 @@
   <!-- Bulletproof Self-Contained TV Engine -->
   <script>
     var currentSlide = 0;
-    var totalSlides = 7;
+    var totalSlides = 8;
+    var tvPhotoIndex = 0;
     var slideTimer = null;
     var defaultVideoUrl = "https://drive.usercontent.google.com/download?id=1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl&export=download";
     var defaultEmbedUrl = "https://drive.google.com/file/d/1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl/preview?autoplay=1";
@@ -379,6 +402,10 @@
       }
       if (currentSlide === 6) {
         playTvHtmlVideo();
+      } else if (currentSlide === 7) {
+        updateTvHtmlPhoto();
+        var vPlayer = document.getElementById('tvHtmlVideoPlayer');
+        if (vPlayer) { vPlayer.pause(); }
       } else {
         var vPlayer = document.getElementById('tvHtmlVideoPlayer');
         if (vPlayer) { vPlayer.pause(); }
@@ -523,6 +550,28 @@
         vIframe.src = defaultEmbedUrl;
         vIframe.style.display = 'block';
       }
+    }
+
+    
+    function updateTvHtmlPhoto() {
+      var photos = (liveState.gallery && liveState.gallery.photos) ? liveState.gallery.photos.filter(function(p){ return p.showInTv; }) : [];
+      if (photos.length === 0) {
+        photos = [
+          { url: 'assets/theme-bg.jpg', caption: 'Ignite the Spirit. Launch the Legacy.', category: 'IMPULSE 26' },
+          { url: 'assets/rathinam-header-banner.jpg', caption: 'Rathinam College of Physiotherapy', category: 'Annual Sports Meet' }
+        ];
+      }
+      var photo = photos[tvPhotoIndex % photos.length];
+      var img = document.getElementById('tvHtmlGalleryImg');
+      var cap = document.getElementById('tvPhotoCaption');
+      var cat = document.getElementById('tvPhotoCategory');
+      var counter = document.getElementById('tvPhotoCounter');
+
+      if (img && photo.url) img.src = photo.url;
+      if (cap) cap.innerText = photo.caption || photo.event || 'IMPULSE Moment';
+      if (cat) cat.innerText = photo.category || 'Stadium Highlights';
+      if (counter) counter.innerText = 'PHOTO ' + ((tvPhotoIndex % photos.length) + 1) + ' OF ' + photos.length;
+      tvPhotoIndex++;
     }
 
     function toggleFullScreen() {

@@ -6474,15 +6474,25 @@ class ImpulseApp {
                 Choose Photo from Phone / Computer *
               </label>
               <input 
-                id="gallery-file-input" 
-                type="file" 
-                accept="image/*" 
+                id="gallery-file-input" type="file" multiple accept="image/*" 
                 onchange="app.handleGalleryFilePreview(event)"
                 class="w-full text-xs text-slate-400 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-sports file:font-bold file:bg-amber-500 file:text-slate-950 hover:file:bg-amber-400 cursor-pointer" 
               />
               
               <!-- Instant Smart Compression & Preview Box -->
-              <div id="gallery-compression-status" class="hidden mt-2 p-2.5 rounded-xl border border-emerald-500/40 bg-emerald-950/30 flex items-center gap-3 animate-in fade-in duration-200">
+              
+                <!-- Batch Upload Progress Bar for 100+ Photos -->
+                <div id="gallery-batch-progress" class="hidden mt-2.5 p-3 rounded-xl border border-amber-500/40 bg-amber-950/40 space-y-2">
+                  <div class="flex items-center justify-between text-xs font-sports font-black text-amber-300">
+                    <span id="gallery-batch-status-text">⚡ Preparing 0 / 0 Photos...</span>
+                    <span id="gallery-batch-percent">0%</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-black/60 overflow-hidden border border-white/10">
+                    <div id="gallery-batch-bar" class="h-full bg-gradient-to-r from-amber-500 to-yellow-400 transition-all duration-100" style="width: 0%;"></div>
+                  </div>
+                  <div class="text-[10px] text-slate-400 font-sports">Saving directly to High-Capacity IndexedDB & queuing for TV Stadium Broadcast</div>
+                </div>
+                <div id="gallery-compression-status" class="hidden mt-2 p-2.5 rounded-xl border border-emerald-500/40 bg-emerald-950/30 flex items-center gap-3 animate-in fade-in duration-200">
                 <img id="gallery-preview-img" class="w-14 h-14 object-cover rounded-lg border border-white/20 shrink-0 bg-black" src="" alt="Preview" />
                 <div class="text-xs min-w-0">
                   <div class="font-sports font-black text-emerald-300 flex items-center gap-1.5">
@@ -6560,6 +6570,22 @@ class ImpulseApp {
     if (!this.state.gallery) {
       this.state.gallery = { published: true, tvAccess: true, photos: [] };
     }
+    // High-Capacity 100+ Photos Loader from IndexedDB
+    try {
+      const idbPhotos = await this.loadPhotosFromIndexedDB();
+      if (idbPhotos && idbPhotos.length > 0) {
+        if (!this.state.gallery.photos || this.state.gallery.photos.length === 0) {
+          this.state.gallery.photos = idbPhotos;
+        } else {
+          idbPhotos.forEach(ip => {
+            if (!this.state.gallery.photos.some(p => p.id === ip.id)) {
+              this.state.gallery.photos.push(ip);
+            }
+          });
+        }
+        console.log(`[IMPULSE Media] Loaded ${this.state.gallery.photos.length} photos from IndexedDB!`);
+      }
+    } catch (e) {}
     this.state.gallery.published = !this.state.gallery.published;
     this.saveState();
     this.render();
@@ -6647,9 +6673,82 @@ class ImpulseApp {
     });
   }
 
+  
+  /* ----------------- INDEXEDDB HIGH-CAPACITY STORAGE (100+ PHOTOS) ----------------- */
+  openGalleryDB() {
+    return new Promise((resolve) => {
+      if (typeof window === 'undefined' || !window.indexedDB) {
+        resolve(null);
+        return;
+      }
+      try {
+        const req = indexedDB.open('RCP_IMPULSE_MEDIA_DB', 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains('photos')) {
+            db.createObjectStore('photos', { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = (e) => resolve(e.target.result);
+        req.onerror = () => resolve(null);
+      } catch (err) {
+        resolve(null);
+      }
+    });
+  }
+
+  async savePhotosToIndexedDB(photos) {
+    if (!photos || !Array.isArray(photos) || photos.length === 0) return;
+    try {
+      const db = await this.openGalleryDB();
+      if (!db) return;
+      const tx = db.transaction('photos', 'readwrite');
+      const store = tx.objectStore('photos');
+      for (const p of photos) {
+        try { store.put(p); } catch (e) {}
+      }
+    } catch (e) {
+      console.warn('IndexedDB save warning:', e);
+    }
+  }
+
+  async loadPhotosFromIndexedDB() {
+    try {
+      const db = await this.openGalleryDB();
+      if (!db) return [];
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction('photos', 'readonly');
+          const store = tx.objectStore('photos');
+          const req = store.getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => resolve([]);
+        } catch (err) {
+          resolve([]);
+        }
+      });
+    } catch (e) {
+      return [];
+    }
+  }
+
   async handleGalleryFilePreview(e) {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
+
+    const statusBox = document.getElementById('gallery-compression-status');
+    const previewImg = document.getElementById('gallery-preview-img');
+    const infoText = document.getElementById('gallery-compression-info');
+
+    if (files.length > 1) {
+      if (statusBox) statusBox.classList.remove('hidden');
+      if (previewImg) previewImg.style.display = 'none';
+      if (infoText) {
+        infoText.innerHTML = `🔥 <span class="text-amber-300 font-bold">${files.length} Photos Selected!</span> Ready for batch upload. Click <strong>"Add Photo to Live Gallery"</strong> below to optimize and broadcast all ${files.length} photos to the TV!`;
+      }
+      return;
+    }
+    const file = files[0];
 
     const statusBox = document.getElementById('gallery-compression-status');
     const previewImg = document.getElementById('gallery-preview-img');
@@ -6689,6 +6788,55 @@ class ImpulseApp {
     const category = catSelect ? catSelect.value : 'Sports';
     const showInTv = tvCheckbox ? tvCheckbox.checked : true;
     const directUrl = urlInput ? urlInput.value.trim() : '';
+
+    // BATCH UPLOAD: If multiple files selected (e.g. 50, 100, 200+ photos)
+    if (fileInput && fileInput.files && fileInput.files.length > 1) {
+      const files = Array.from(fileInput.files);
+      const total = files.length;
+      const progressBox = document.getElementById('gallery-batch-progress');
+      const statusText = document.getElementById('gallery-batch-status-text');
+      const percentText = document.getElementById('gallery-batch-percent');
+      const progressBar = document.getElementById('gallery-batch-bar');
+
+      if (progressBox) progressBox.classList.remove('hidden');
+
+      const batchPhotos = [];
+      for (let i = 0; i < total; i++) {
+        try {
+          const res = await this.compressImageFile(files[i]);
+          batchPhotos.push({
+            id: 'photo-' + Date.now() + '-' + i,
+            event: eventName,
+            category: category,
+            caption: caption ? `${caption} (${i + 1})` : `Moment ${i + 1}`,
+            url: res.dataUrl,
+            published: true,
+            showInTv: showInTv,
+            timestamp: Date.now() + i
+          });
+        } catch (err) {
+          console.warn('Batch photo error on item', i, err);
+        }
+        const pct = Math.round(((i + 1) / total) * 100);
+        if (statusText) statusText.innerText = `⚡ Optimizing photo ${i + 1} of ${total}...`;
+        if (percentText) percentText.innerText = `${pct}%`;
+        if (progressBar) progressBar.style.width = `${pct}%`;
+      }
+
+      if (!this.state.gallery) {
+        this.state.gallery = { published: true, tvAccess: true, photos: [] };
+      }
+      if (!this.state.gallery.photos) {
+        this.state.gallery.photos = [];
+      }
+
+      this.state.gallery.photos.unshift(...batchPhotos);
+      await this.savePhotosToIndexedDB(this.state.gallery.photos);
+      this.saveState();
+      this.render();
+      alert(`🎉 Success! ${batchPhotos.length} photos added to the Gallery and queued for the TV Stadium Broadcast!`);
+      return;
+    }
 
     const savePhoto = (imgUrl) => {
       if (!this.state.gallery) {

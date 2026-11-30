@@ -1981,9 +1981,9 @@ const EMBEDDED_STATE = {
 
 class ImpulseApp {
   constructor() {
-    this.state = null;
-    this.teams = null;
-    this.schedule = null;
+    this.state = JSON.parse(JSON.stringify(EMBEDDED_STATE));
+    this.teams = JSON.parse(JSON.stringify(EMBEDDED_TEAMS));
+    this.schedule = JSON.parse(JSON.stringify(EMBEDDED_SCHEDULE));
     this.currentView = 'home';
     this.selectedTeamId = 'brahmos';
     this.selectedDayIndex = 0;
@@ -2083,16 +2083,17 @@ class ImpulseApp {
         this.enablePushNotifications(false);
       }, 1500);
     });
-    await this.loadInitialData();
-    this.initRealtimeCloudSync();
-    this.startLiveStatePoller();
-
     window.addEventListener('hashchange', () => this.handleRouting());
     this.handleRouting();
+    this.initSplashExperience();
+    // Render embedded state IMMEDIATELY (0ms) so TV & mobile never display a blank screen
+    this.render();
 
     this.startCountdownTimer();
-    this.initSplashExperience();
-    this.render();
+    this.initRealtimeCloudSync();
+    this.startLiveStatePoller();
+    // Load live network state in background and silently re-render
+    this.loadInitialData();
   }
 
   initRealtimeCloudSync() {
@@ -7358,8 +7359,23 @@ class ImpulseApp {
       }
     }
 
-    const isInstalled = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-    const isPushActive = typeof Notification !== 'undefined' && Notification.permission === 'granted';
+    let isInstalled = false;
+    try {
+      if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+        var m = window.matchMedia('(display-mode: standalone)');
+        if (m && m.matches) isInstalled = true;
+      }
+      if (typeof window !== 'undefined' && window.navigator && window.navigator.standalone === true) {
+        isInstalled = true;
+      }
+    } catch (e) {}
+
+    let isPushActive = false;
+    try {
+      if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+        isPushActive = true;
+      }
+    } catch (e) {}
 
     let fullLabel = `${brand} ${model}`.trim();
     if (osVersion && !fullLabel.includes(osVersion)) {

@@ -6310,6 +6310,9 @@ class ImpulseApp {
       : photos.filter(p => {
           const cat = (p.category || '').toUpperCase();
           const target = filter.toUpperCase();
+          if (target === 'SPORTS') {
+            return cat === 'SPORTS' || cat.includes('KABAD') || cat.includes('THROW') || cat.includes('VOLLEY') || cat.includes('ATHLETIC');
+          }
           return cat === target || (target.includes('MEDIA') && cat.includes('MEDIA'));
         });
 

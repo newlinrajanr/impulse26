@@ -2269,7 +2269,7 @@ class ImpulseApp {
               }
             });
           }
-          console.log([IMPULSE Media] Loaded  photos from IndexedDB!);
+          console.log('[IMPULSE Media] Loaded photos from IndexedDB');
         }
       } catch (e) {}
 

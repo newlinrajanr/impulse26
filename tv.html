@@ -261,7 +261,10 @@
         <div class="dot"></div>
         <div class="dot"></div>
       </div>
-      <button class="fs-btn" onclick="toggleFullScreen()">⛶ FULLSCREEN</button>
+      <div style="display: flex; gap: 8px;">
+        <button id="tvGalleryModeBtn" onclick="toggleTvGalleryMode()" style="background: rgba(245,158,11,0.2); color: #f59e0b; border: 1px solid rgba(245,158,11,0.5); padding: 5px 14px; border-radius: 9999px; font-size: 11px; font-weight: 800; cursor: pointer; text-transform: uppercase;">📸 SHOWCASE PHOTOS ONLY</button>
+        <button class="fs-btn" onclick="toggleFullScreen()">⛶ FULLSCREEN</button>
+      </div>
     </footer>
   </div>
 
@@ -275,6 +278,20 @@
     var defaultEmbedUrl = "https://drive.google.com/file/d/1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl/preview?autoplay=1";
     var liveState = {
       housesPoints: { brahmos: 0, prithvi: 0, trishul: 0, agni: 0 },
+      gallery: {
+        published: true,
+        tvAccess: true,
+        photos: [
+          { id: 'drive-1', event: 'Kabaddi Boys Team', category: 'Kabaddi', caption: 'TEAM AGNI - KABADDI BOYS TEAM', url: 'https://lh3.googleusercontent.com/d/1hp1jXguDwGWMdR8tAJ1y16umTwJJaFkK=w1920', published: true, showInTv: true },
+          { id: 'drive-2', event: 'Kabaddi Boys Team', category: 'Kabaddi', caption: 'TEAM BRAHMOS - KABADDI BOYS TEAM', url: 'https://lh3.googleusercontent.com/d/1soHCVI1AKDC-NWEUy0ZugZPBB4_Jn9te=w1920', published: true, showInTv: true },
+          { id: 'drive-3', event: 'Kabaddi Boys Team', category: 'Kabaddi', caption: 'TEAM TRISHUL - KABADDI BOYS TEAM', url: 'https://lh3.googleusercontent.com/d/1w2c-bYp1bBFV4TnM1eTKdES5Anc4Djdd=w1920', published: true, showInTv: true },
+          { id: 'drive-4', event: 'Kabaddi Boys Team', category: 'Kabaddi', caption: 'TEAM PRITHVI - KABADDI BOYS TEAM', url: 'https://lh3.googleusercontent.com/d/1zG0tlc-o1-HJSAlw7dObFa493CpdhtNp=w1920', published: true, showInTv: true },
+          { id: 'drive-5', event: 'Throwball Girls Team', category: 'Throwball', caption: 'TEAM AGNI - THROWBALL GIRLS TEAM', url: 'https://lh3.googleusercontent.com/d/1gh9BVY_tMHZYDgTDLp8v2FR-2oaUULMg=w1920', published: true, showInTv: true },
+          { id: 'drive-6', event: 'Throwball Girls Team', category: 'Throwball', caption: 'TEAM BRAHMOS - THROWBALL GIRLS TEAM', url: 'https://lh3.googleusercontent.com/d/1tXyLtEjKvMukqzdDikrUMSrFfRldiUQY=w1920', published: true, showInTv: true },
+          { id: 'drive-7', event: 'Throwball Girls Team', category: 'Throwball', caption: 'TEAM PRITHVI - THROWBALL GIRLS TEAM', url: 'https://lh3.googleusercontent.com/d/1AvJ9dXtEOhky0BB6CMCaE33zPFh26T8f=w1920', published: true, showInTv: true },
+          { id: 'drive-8', event: 'Throwball Girls Team', category: 'Throwball', caption: 'TEAM TRISHUL - THROWBALL GIRLS TEAM', url: 'https://lh3.googleusercontent.com/d/1jgCOMSyT0HnWB3eY1iycyKQGwv5WjuU3=w1920', published: true, showInTv: true }
+        ]
+      },
       matches: [
         { id: "kb-01", name: "Kabaddi (Men)", stage: "Semi Final 1", teamA: "brahmos", teamB: "prithvi", time: "9:30 AM", venue: "KPM Ground", status: "Upcoming", scoreA: 0, scoreB: 0 },
         { id: "tb-01", name: "Throwball (Women)", stage: "Semi Final 1", teamA: "brahmos", teamB: "prithvi", time: "9:30 AM", venue: "RGU Ground", status: "Upcoming", scoreA: 0, scoreB: 0 },
@@ -408,21 +425,38 @@
         if (vPlayer) { vPlayer.pause(); }
         updateTvHtmlPhoto();
         if (tvPhotoInterval) clearInterval(tvPhotoInterval);
-        tvPhotoInterval = setInterval(updateTvHtmlPhoto, 3500);
+        tvPhotoInterval = setInterval(updateTvHtmlPhoto, 3200); // Fast 3.2s shuffle!
       } else {
         if (tvPhotoInterval) { clearInterval(tvPhotoInterval); tvPhotoInterval = null; }
         var vPlayer = document.getElementById('tvHtmlVideoPlayer');
         if (vPlayer) { vPlayer.pause(); }
       }
+      scheduleNextSlide();
     }
 
+    var isGalleryLocked = false;
+
     function nextSlide() {
+      if (isGalleryLocked) return;
       showSlide(currentSlide + 1);
     }
 
+    function scheduleNextSlide() {
+      if (slideTimer) clearTimeout(slideTimer);
+      if (isGalleryLocked) return;
+
+      var duration = 8500;
+      if (currentSlide === 6) {
+        duration = 24000; // Let video reel play
+      } else if (currentSlide === 7) {
+        // Let photo gallery showcase all 8 photos (3.5s x 8 = 28 seconds!)
+        duration = 28000;
+      }
+      slideTimer = setTimeout(nextSlide, duration);
+    }
+
     function startSlideCycle() {
-      if (slideTimer) clearInterval(slideTimer);
-      slideTimer = setInterval(nextSlide, 8500); // 8.5 seconds per slide
+      scheduleNextSlide();
     }
 
     // Keep screen awake (Layer 1: WakeLock, Layer 2: Silent WebM video)
@@ -605,6 +639,39 @@
       tvPhotoIndex++;
     }
 
+    function toggleTvGalleryMode() {
+      isGalleryLocked = !isGalleryLocked;
+      var btn = document.getElementById('tvGalleryModeBtn');
+      if (isGalleryLocked) {
+        showSlide(7);
+        if (btn) {
+          btn.innerText = '▶ RESUME ALL 8 SLIDES';
+          btn.style.background = 'rgba(239, 68, 68, 0.4)';
+          btn.style.borderColor = '#ef4444';
+          btn.style.color = '#ffffff';
+        }
+      } else {
+        if (btn) {
+          btn.innerText = '📸 SHOWCASE PHOTOS ONLY';
+          btn.style.background = 'rgba(245,158,11,0.2)';
+          btn.style.borderColor = 'rgba(245,158,11,0.5)';
+          btn.style.color = '#f59e0b';
+        }
+        scheduleNextSlide();
+      }
+    }
+
+    // Enable clicking slide dots to jump to any slide
+    function setupDotClicks() {
+      var dots = document.querySelectorAll('.dot');
+      dots.forEach(function(dot, idx) {
+        dot.style.cursor = 'pointer';
+        dot.onclick = function() {
+          showSlide(idx);
+        };
+      });
+    }
+
     function toggleFullScreen() {
       try {
         if (!document.fullscreenElement) {
@@ -627,7 +694,14 @@
               var data = JSON.parse(xhr.responseText);
               if (data) {
                 if (!liveState.gallery) liveState.gallery = { published: true, tvAccess: true, photos: [] };
-                if (data.photos && data.photos.length > 0) liveState.gallery.photos = data.photos;
+                if (data.photos && data.photos.length > 0) {
+                  liveState.gallery.photos = data.photos;
+                  // Preload all photo images into memory so transitions are instant 0ms
+                  for (var k = 0; k < data.photos.length; k++) {
+                    var pl = new Image();
+                    pl.src = data.photos[k].url;
+                  }
+                }
                 if (data.driveFolderId) liveState.gallery.driveFolderId = data.driveFolderId;
               }
             } catch (e) {}
@@ -660,6 +734,7 @@
     renderLeaderboard();
     renderMatches();
     renderSquads();
+    setupDotClicks();
     startSlideCycle();
     setupKeepAwake();
     pollGalleryPhotos();

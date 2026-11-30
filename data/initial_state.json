@@ -146,23 +146,27 @@
     ]
   },
   "housesPoints": {
-    "brahmos": 0,
-    "prithvi": 0,
-    "trishul": 0,
-    "agni": 0
+    "brahmos": 26,
+    "prithvi": 17,
+    "trishul": 34,
+    "agni": 15
   },
   "pointsHistory": {
     "brahmos": [
-      0
+      0,
+      26
     ],
     "prithvi": [
-      0
+      0,
+      17
     ],
     "trishul": [
-      0
+      0,
+      34
     ],
     "agni": [
-      0
+      0,
+      15
     ]
   },
   "results": [],
@@ -289,7 +293,7 @@
       "name": "Kabaddi (Men)",
       "category": "Men",
       "venue": "KPM Ground",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -297,10 +301,10 @@
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
-        "fourth": null
+        "first": "trishul",
+        "second": "brahmos",
+        "third": "prithvi",
+        "fourth": "agni"
       },
       "gameType": "group"
     },
@@ -315,7 +319,7 @@
       "name": "Throwball (Women)",
       "category": "Women",
       "venue": "RGU Ground",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -323,10 +327,10 @@
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
-        "fourth": null
+        "first": "trishul",
+        "second": "brahmos",
+        "third": "agni",
+        "fourth": "prithvi"
       },
       "gameType": "group"
     },
@@ -341,7 +345,7 @@
       "name": "Kabaddi (Women)",
       "category": "Women",
       "venue": "KPM Ground",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -349,10 +353,10 @@
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
-        "fourth": null
+        "first": "brahmos",
+        "second": "prithvi",
+        "third": "trishul",
+        "fourth": "agni"
       },
       "gameType": "group"
     },
@@ -367,7 +371,7 @@
       "name": "Volleyball (Men)",
       "category": "Men",
       "venue": "RGU Ground",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -375,10 +379,10 @@
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
-        "fourth": null
+        "first": "trishul",
+        "second": "agni",
+        "third": "prithvi",
+        "fourth": "brahmos"
       },
       "gameType": "group"
     },

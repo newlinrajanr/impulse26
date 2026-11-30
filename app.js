@@ -1369,7 +1369,7 @@ const EMBEDDED_SCHEDULE = [
     "name": "Kabaddi (Men)",
     "category": "Men",
     "venue": "KPM Ground",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -1377,10 +1377,10 @@ const EMBEDDED_SCHEDULE = [
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
-      "fourth": null
+      "first": "trishul",
+      "second": "brahmos",
+      "third": "prithvi",
+      "fourth": "agni"
     },
     "gameType": "group"
   },
@@ -1395,7 +1395,7 @@ const EMBEDDED_SCHEDULE = [
     "name": "Throwball (Women)",
     "category": "Women",
     "venue": "RGU Ground",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -1403,10 +1403,10 @@ const EMBEDDED_SCHEDULE = [
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
-      "fourth": null
+      "first": "trishul",
+      "second": "brahmos",
+      "third": "agni",
+      "fourth": "prithvi"
     },
     "gameType": "group"
   },
@@ -1421,7 +1421,7 @@ const EMBEDDED_SCHEDULE = [
     "name": "Kabaddi (Women)",
     "category": "Women",
     "venue": "KPM Ground",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -1429,10 +1429,10 @@ const EMBEDDED_SCHEDULE = [
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
-      "fourth": null
+      "first": "brahmos",
+      "second": "prithvi",
+      "third": "trishul",
+      "fourth": "agni"
     },
     "gameType": "group"
   },
@@ -1447,7 +1447,7 @@ const EMBEDDED_SCHEDULE = [
     "name": "Volleyball (Men)",
     "category": "Men",
     "venue": "RGU Ground",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -1455,10 +1455,10 @@ const EMBEDDED_SCHEDULE = [
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
-      "fourth": null
+      "first": "trishul",
+      "second": "agni",
+      "third": "prithvi",
+      "fourth": "brahmos"
     },
     "gameType": "group"
   },
@@ -1778,8 +1778,18 @@ const EMBEDDED_SCHEDULE = [
 
 const EMBEDDED_STATE = {
   "pointsSettings": {
-    "individual": { "first": 5, "second": 3, "third": 2, "fourth": 1 },
-    "group": { "first": 10, "second": 7, "third": 4, "fourth": 2 }
+    "individual": {
+      "first": 5,
+      "second": 3,
+      "third": 2,
+      "fourth": 1
+    },
+    "group": {
+      "first": 10,
+      "second": 7,
+      "third": 4,
+      "fourth": 2
+    }
   },
   "culturalEvents": {
     "heading": "RCP IMPULSE '26 CULTURALS",
@@ -1914,23 +1924,27 @@ const EMBEDDED_STATE = {
     ]
   },
   "housesPoints": {
-    "brahmos": 0,
-    "prithvi": 0,
-    "trishul": 0,
-    "agni": 0
+    "brahmos": 26,
+    "prithvi": 17,
+    "trishul": 34,
+    "agni": 15
   },
   "pointsHistory": {
     "brahmos": [
-      0
+      0,
+      26
     ],
     "prithvi": [
-      0
+      0,
+      17
     ],
     "trishul": [
-      0
+      0,
+      34
     ],
     "agni": [
-      0
+      0,
+      15
     ]
   },
   "results": [],
@@ -1944,7 +1958,94 @@ const EMBEDDED_STATE = {
   "gallery": {
     "published": true,
     "tvAccess": true,
-    "photos": []
+    "driveFolderId": "1RhhyqoE40mMMEubob-2hb_nIwtciHAux",
+    "photos": [
+      {
+        "id": "drive-1w2c-bYp1bBFV4TnM1eTKdES5Anc4Djdd",
+        "event": "Kabaddi Boys Team",
+        "category": "Kabaddi",
+        "caption": "TEAM TRISHUL - KABADDI BOYS TEAM",
+        "url": "https://lh3.googleusercontent.com/d/1w2c-bYp1bBFV4TnM1eTKdES5Anc4Djdd=w1920",
+        "published": true,
+        "showInTv": true,
+        "timestamp": 1764500000003
+      },
+      {
+        "id": "drive-1jgCOMSyT0HnWB3eY1iycyKQGwv5WjuU3",
+        "event": "Throwball Girls Team",
+        "category": "Throwball",
+        "caption": "TEAM TRISHUL - THROWBALL GIRLS TEAM",
+        "url": "https://lh3.googleusercontent.com/d/1jgCOMSyT0HnWB3eY1iycyKQGwv5WjuU3=w1920",
+        "published": true,
+        "showInTv": true,
+        "timestamp": 1764500000008
+      },
+      {
+        "id": "drive-1soHCVI1AKDC-NWEUy0ZugZPBB4_Jn9te",
+        "event": "Kabaddi Boys Team",
+        "category": "Kabaddi",
+        "caption": "TEAM BRAHMOS - KABADDI BOYS TEAM",
+        "url": "https://lh3.googleusercontent.com/d/1soHCVI1AKDC-NWEUy0ZugZPBB4_Jn9te=w1920",
+        "published": true,
+        "showInTv": true,
+        "timestamp": 1764500000002
+      },
+      {
+        "id": "drive-1hp1jXguDwGWMdR8tAJ1y16umTwJJaFkK",
+        "event": "Kabaddi Boys Team",
+        "category": "Kabaddi",
+        "caption": "TEAM AGNI - KABADDI BOYS TEAM",
+        "url": "https://lh3.googleusercontent.com/d/1hp1jXguDwGWMdR8tAJ1y16umTwJJaFkK=w1920",
+        "published": true,
+        "showInTv": true,
+        "timestamp": 1764500000001
+      },
+      {
+        "id": "drive-1zG0tlc-o1-HJSAlw7dObFa493CpdhtNp",
+        "event": "Kabaddi Boys Team",
+        "category": "Kabaddi",
+        "caption": "TEAM PRITHVI - KABADDI BOYS TEAM",
+        "url": "https://lh3.googleusercontent.com/d/1zG0tlc-o1-HJSAlw7dObFa493CpdhtNp=w1920",
+        "published": true,
+        "showInTv": true,
+        "timestamp": 1764500000004
+      },
+      {
+        "id": "drive-1tXyLtEjKvMukqzdDikrUMSrFfRldiUQY",
+        "event": "Throwball Girls Team",
+        "category": "Throwball",
+        "caption": "TEAM BRAHMOS - THROWBALL GIRLS TEAM",
+        "url": "https://lh3.googleusercontent.com/d/1tXyLtEjKvMukqzdDikrUMSrFfRldiUQY=w1920",
+        "published": true,
+        "showInTv": true,
+        "timestamp": 1764500000006
+      },
+      {
+        "id": "drive-1gh9BVY_tMHZYDgTDLp8v2FR-2oaUULMg",
+        "event": "Throwball Girls Team",
+        "category": "Throwball",
+        "caption": "TEAM AGNI - THROWBALL GIRLS TEAM",
+        "url": "https://lh3.googleusercontent.com/d/1gh9BVY_tMHZYDgTDLp8v2FR-2oaUULMg=w1920",
+        "published": true,
+        "showInTv": true,
+        "timestamp": 1764500000005
+      },
+      {
+        "id": "drive-1AvJ9dXtEOhky0BB6CMCaE33zPFh26T8f",
+        "event": "Throwball Girls Team",
+        "category": "Throwball",
+        "caption": "TEAM PRITHVI - THROWBALL GIRLS TEAM",
+        "url": "https://lh3.googleusercontent.com/d/1AvJ9dXtEOhky0BB6CMCaE33zPFh26T8f=w1920",
+        "published": true,
+        "showInTv": true,
+        "timestamp": 1764500000007
+      }
+    ]
+  },
+  "audioMaster": {
+    "isPlaying": false,
+    "volume": 25,
+    "updatedAt": 1732800000000
   },
   "tvVideos": [
     {
@@ -1953,16 +2054,429 @@ const EMBEDDED_STATE = {
       "category": "Media Announcement",
       "url": "https://drive.google.com/file/d/1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl/view?usp=sharing",
       "embedUrl": "https://drive.google.com/file/d/1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl/preview?autoplay=1",
-      "directUrl": "https://drive.usercontent.google.com/download?id=1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl&export=download",
       "showInTv": true,
-      "timestamp": 1795945761491
+      "timestamp": 1795945761491,
+      "directUrl": "https://drive.usercontent.google.com/download?id=1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl&export=download"
     }
   ],
-  "audioMaster": {
-    "isPlaying": false,
-    "volume": 15,
-    "updatedAt": 1732800000000
-  }
+  "matches": [
+    {
+      "id": "game-01",
+      "sno": 1,
+      "day": 1,
+      "date": "30.11.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "Kabaddi (Men)",
+      "category": "Men",
+      "venue": "KPM Ground",
+      "status": "Completed",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": "trishul",
+        "second": "brahmos",
+        "third": "prithvi",
+        "fourth": "agni"
+      },
+      "gameType": "group"
+    },
+    {
+      "id": "game-02",
+      "sno": 2,
+      "day": 1,
+      "date": "30.11.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "Throwball (Women)",
+      "category": "Women",
+      "venue": "RGU Ground",
+      "status": "Completed",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": "trishul",
+        "second": "brahmos",
+        "third": "agni",
+        "fourth": "prithvi"
+      },
+      "gameType": "group"
+    },
+    {
+      "id": "game-03",
+      "sno": 3,
+      "day": 1,
+      "date": "30.11.2026",
+      "session": "AN",
+      "sessionLabel": "Afternoon",
+      "time": "1:45 PM",
+      "name": "Kabaddi (Women)",
+      "category": "Women",
+      "venue": "KPM Ground",
+      "status": "Completed",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": "brahmos",
+        "second": "prithvi",
+        "third": "trishul",
+        "fourth": "agni"
+      },
+      "gameType": "group"
+    },
+    {
+      "id": "game-04",
+      "sno": 4,
+      "day": 1,
+      "date": "30.11.2026",
+      "session": "AN",
+      "sessionLabel": "Afternoon",
+      "time": "1:45 PM",
+      "name": "Volleyball (Men)",
+      "category": "Men",
+      "venue": "RGU Ground",
+      "status": "Completed",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": "trishul",
+        "second": "agni",
+        "third": "prithvi",
+        "fourth": "brahmos"
+      },
+      "gameType": "group"
+    },
+    {
+      "id": "game-05",
+      "sno": 5,
+      "day": 2,
+      "date": "01.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "Chess (Men)",
+      "category": "Men",
+      "venue": "Indoor Sports Arena",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "individual"
+    },
+    {
+      "id": "game-06",
+      "sno": 6,
+      "day": 2,
+      "date": "01.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "Carrom (Women)",
+      "category": "Women",
+      "venue": "Indoor Sports Arena",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "individual"
+    },
+    {
+      "id": "game-07",
+      "sno": 7,
+      "day": 2,
+      "date": "01.12.2026",
+      "session": "AN",
+      "sessionLabel": "Afternoon",
+      "time": "1:45 PM",
+      "name": "Carrom (Men)",
+      "category": "Men",
+      "venue": "Indoor Sports Arena",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "individual"
+    },
+    {
+      "id": "game-08",
+      "sno": 8,
+      "day": 2,
+      "date": "01.12.2026",
+      "session": "AN",
+      "sessionLabel": "Afternoon",
+      "time": "1:45 PM",
+      "name": "Chess (Women)",
+      "category": "Women",
+      "venue": "Indoor Sports Arena",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "individual"
+    },
+    {
+      "id": "game-09",
+      "sno": 9,
+      "day": 3,
+      "date": "02.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "Football 5's (Men)",
+      "category": "Men",
+      "venue": "KPM Ground",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "group"
+    },
+    {
+      "id": "game-10",
+      "sno": 10,
+      "day": 3,
+      "date": "02.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "Badminton (Men)",
+      "category": "Men",
+      "venue": "Indoor Badminton Court",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "individual"
+    },
+    {
+      "id": "game-11",
+      "sno": 11,
+      "day": 3,
+      "date": "02.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "Badminton (Women)",
+      "category": "Women",
+      "venue": "Indoor Badminton Court",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "individual"
+    },
+    {
+      "id": "game-12",
+      "sno": 12,
+      "day": 3,
+      "date": "02.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "Badminton (Mixed Doubles)",
+      "category": "Combined",
+      "venue": "Indoor Badminton Court",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "group"
+    },
+    {
+      "id": "game-13",
+      "sno": 13,
+      "day": 3,
+      "date": "02.12.2026",
+      "session": "AN",
+      "sessionLabel": "Afternoon",
+      "time": "1:45 PM",
+      "name": "Cricket (Men)",
+      "category": "Men",
+      "venue": "Main Cricket Ground",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "group"
+    },
+    {
+      "id": "game-14",
+      "sno": 14,
+      "day": 4,
+      "date": "03.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "Tennikoit (Women)",
+      "category": "Women",
+      "venue": "RGU Ground",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "individual"
+    },
+    {
+      "id": "game-15",
+      "sno": 15,
+      "day": 4,
+      "date": "03.12.2026",
+      "session": "AN",
+      "sessionLabel": "Afternoon",
+      "time": "1:45 PM",
+      "name": "Kho-Kho (Women)",
+      "category": "Women",
+      "venue": "KPM Ground",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "group"
+    },
+    {
+      "id": "game-16",
+      "sno": 16,
+      "day": 5,
+      "date": "04.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "Athletics (Men & Women)",
+      "category": "Combined",
+      "venue": "Main Stadium Track",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "individual"
+    }
+  ]
 };
 
 class ImpulseApp {
@@ -4468,6 +4982,7 @@ class ImpulseApp {
               <span class="text-amber-400 font-bold">🥇 ${(this.teams[match.results.first] && this.teams[match.results.first].name) || '-'}</span>
               ${match.results.second ? `<span class="text-slate-300 font-medium">🥈 ${(this.teams[match.results.second] && this.teams[match.results.second].name) || '-'}</span>` : ''}
               ${match.results.third ? `<span class="text-amber-700 font-medium">🥉 ${(this.teams[match.results.third] && this.teams[match.results.third].name) || '-'}</span>` : ''}
+              ${match.results.fourth ? `<span class="text-blue-300 font-medium">🏅 ${(this.teams[match.results.fourth] && this.teams[match.results.fourth].name) || '-'}</span>` : ''}
             </div>
           ` : ''}
         </div>
@@ -4543,6 +5058,8 @@ class ImpulseApp {
       const t1 = this.teams[m.results.first];
       const t2 = this.teams[m.results.second];
       const t3 = this.teams[m.results.third];
+      const t4 = this.teams[m.results.fourth];
+      const hasFourth = !!(m.results.fourth && t4);
 
       return `
         <div class="glass-card rounded-xl p-3 border border-white/10">
@@ -4551,7 +5068,7 @@ class ImpulseApp {
             <span class="text-[10px] text-slate-400">${m.date}</span>
           </div>
 
-          <div class="grid grid-cols-3 gap-2 mt-2 pt-2 border-t border-white/10 text-center text-xs">
+          <div class="grid ${hasFourth ? 'grid-cols-4' : 'grid-cols-3'} gap-2 mt-2 pt-2 border-t border-white/10 text-center text-xs">
             <div class="bg-amber-500/10 border border-amber-500/30 rounded-lg p-1.5">
               <div class="text-base">🥇</div>
               <div class="font-sports font-bold text-amber-400 text-xs truncate">${(t1 && t1.name) || '-'}</div>
@@ -4567,6 +5084,13 @@ class ImpulseApp {
               <div class="font-sports font-bold text-amber-600 text-xs truncate">${(t3 && t3.name) || '-'}</div>
               <div class="text-[9px] text-slate-400">3rd Place</div>
             </div>
+            ${hasFourth ? `
+            <div class="bg-blue-500/10 border border-blue-500/30 rounded-lg p-1.5">
+              <div class="text-base">🏅</div>
+              <div class="font-sports font-bold text-blue-300 text-xs truncate">${t4.name}</div>
+              <div class="text-[9px] text-slate-400">4th Place</div>
+            </div>
+            ` : ''}
           </div>
         </div>
       `;

@@ -10,7 +10,7 @@
     "name": "Kabaddi (Men)",
     "category": "Men",
     "venue": "KPM Ground",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -18,10 +18,10 @@
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
-      "fourth": null
+      "first": "trishul",
+      "second": "brahmos",
+      "third": "prithvi",
+      "fourth": "agni"
     },
     "gameType": "group"
   },
@@ -36,7 +36,7 @@
     "name": "Throwball (Women)",
     "category": "Women",
     "venue": "RGU Ground",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -44,10 +44,10 @@
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
-      "fourth": null
+      "first": "trishul",
+      "second": "brahmos",
+      "third": "agni",
+      "fourth": "prithvi"
     },
     "gameType": "group"
   },
@@ -62,7 +62,7 @@
     "name": "Kabaddi (Women)",
     "category": "Women",
     "venue": "KPM Ground",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -70,10 +70,10 @@
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
-      "fourth": null
+      "first": "brahmos",
+      "second": "prithvi",
+      "third": "trishul",
+      "fourth": "agni"
     },
     "gameType": "group"
   },
@@ -88,7 +88,7 @@
     "name": "Volleyball (Men)",
     "category": "Men",
     "venue": "RGU Ground",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -96,10 +96,10 @@
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
-      "fourth": null
+      "first": "trishul",
+      "second": "agni",
+      "third": "prithvi",
+      "fourth": "brahmos"
     },
     "gameType": "group"
   },

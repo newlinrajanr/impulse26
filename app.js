@@ -3972,7 +3972,7 @@ class ImpulseApp {
 
   /* ----------------- 4. LIVE SPORTS DASHBOARD & SCHEDULE ----------------- */
   renderSportsAndDashboardView() {
-    const activeMatch = this.schedule.find(m => m.status === 'Live');
+    const liveMatches = this.schedule.filter(m => m.status === 'Live');
 
     return `
       <div class="space-y-5 animate-in fade-in duration-300">
@@ -3995,7 +3995,7 @@ class ImpulseApp {
         <!-- OLYMPIC MEDAL TALLY (FEATURE #4) -->
         ${this.renderOlympicMedalTally()}
 
-        ${this.renderLiveMatchStrip(activeMatch)}
+        ${this.renderLiveMatchStrip(liveMatches)}
 
         <div class="space-y-3">
           <div class="flex items-center justify-between px-1">
@@ -4120,31 +4120,26 @@ class ImpulseApp {
     }).join('');
   }
 
-  renderLiveMatchStrip(activeMatch) {
-    const hasDeclaredTeams = Boolean(
-      activeMatch &&
-      activeMatch.status === 'Live' &&
-      activeMatch.liveScore && 
-      activeMatch.liveScore.teamA && 
-      activeMatch.liveScore.teamA !== 'tbd' &&
-      activeMatch.liveScore.teamB && 
-      activeMatch.liveScore.teamB !== 'tbd'
-    );
-    const isLive = Boolean(activeMatch && activeMatch.status === 'Live');
+  renderLiveMatchStrip(matchesInput) {
+    const matches = Array.isArray(matchesInput) 
+      ? matchesInput 
+      : (matchesInput ? [matchesInput] : []);
 
-    // When teams are not declared yet: Show IMPULSE Logo & Announcement (Enlarged High-Visibility)
-    if (!hasDeclaredTeams) {
+    const activeLiveMatches = matches.filter(m => m && m.status === 'Live');
+
+    // If no matches are currently live: show the featured standby banner
+    if (activeLiveMatches.length === 0) {
       return `
         <div class="glass-card rounded-3xl p-5 sm:p-7 md:p-8 border border-amber-500/50 bg-gradient-to-r from-amber-950/45 via-slate-900/95 to-amber-950/45 shadow-2xl space-y-4">
           <div class="flex items-center justify-between text-xs sm:text-sm pb-3 border-b border-white/15">
             <div class="flex items-center gap-2.5">
-              <span class="w-3 h-3 rounded-full ${isLive ? 'bg-red-500 pulse-live-indicator' : 'bg-amber-400 animate-pulse'}"></span>
-              <span class="font-sports font-black ${isLive ? 'text-red-400' : 'text-amber-400'} tracking-wider uppercase text-xs sm:text-sm">
-                ${isLive ? '🔴 LIVE FEATURED MATCH' : 'FEATURED MATCH'}
+              <span class="w-3 h-3 rounded-full bg-amber-400 animate-pulse"></span>
+              <span class="font-sports font-black text-amber-400 tracking-wider uppercase text-xs sm:text-sm">
+                FEATURED MATCH
               </span>
             </div>
             <span class="text-xs sm:text-sm text-amber-300 font-sports font-extrabold tracking-wide">
-              ${activeMatch ? activeMatch.name : "SPORTS MEET '26"}
+              SPORTS MEET '26
             </span>
           </div>
 
@@ -4171,46 +4166,99 @@ class ImpulseApp {
       `;
     }
 
-    const teamA = this.teams[activeMatch.liveScore.teamA] || { name: activeMatch.liveScore.teamA.toUpperCase() };
-    const teamB = this.teams[activeMatch.liveScore.teamB] || { name: activeMatch.liveScore.teamB.toUpperCase() };
-    const scoreA = activeMatch.liveScore?.scoreA || 0;
-    const scoreB = activeMatch.liveScore?.scoreB || 0;
+    // Single Match Card Generator
+    const renderCard = (match) => {
+      const hasDeclaredTeams = Boolean(
+        match &&
+        match.liveScore && 
+        match.liveScore.teamA && 
+        match.liveScore.teamA !== 'tbd' &&
+        match.liveScore.teamB && 
+        match.liveScore.teamB !== 'tbd'
+      );
 
-    return `
-      <div class="glass-card rounded-3xl p-5 sm:p-7 border border-red-500/50 bg-gradient-to-r from-red-950/40 via-slate-900/90 to-red-950/40 shadow-2xl space-y-3">
-        <div class="flex items-center justify-between text-xs sm:text-sm pb-2.5 mb-2 border-b border-white/15">
-          <div class="flex items-center gap-2.5">
-            <span class="w-3 h-3 rounded-full ${isLive ? 'bg-red-500 pulse-live-indicator' : 'bg-amber-400'}"></span>
-            <span class="font-sports font-black ${isLive ? 'text-red-400' : 'text-amber-400'} tracking-wider uppercase text-xs sm:text-sm">
-              ${isLive ? '🔴 LIVE FEATURED MATCH' : 'FEATURED MATCH'}
+      if (!hasDeclaredTeams) {
+        return `
+          <div class="glass-card rounded-3xl p-5 border border-red-500/50 bg-gradient-to-r from-red-950/40 via-slate-900/90 to-red-950/40 shadow-2xl space-y-3">
+            <div class="flex items-center justify-between text-xs pb-2 border-b border-white/15">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-500 pulse-live-indicator"></span>
+                <span class="font-sports font-black text-red-400 tracking-wider uppercase text-xs">🔴 LIVE MATCH</span>
+              </div>
+              <span class="text-xs text-amber-300 font-sports font-extrabold">${match.name}</span>
+            </div>
+            <div class="py-6 px-3 rounded-2xl bg-black/60 border border-white/10 text-center space-y-2">
+              <div class="font-sports font-black text-sm text-white uppercase">${match.name}</div>
+              <p class="text-xs text-amber-400 font-sports font-bold">Teams competing live on ground! Scores incoming.</p>
+            </div>
+          </div>
+        `;
+      }
+
+      const teamA = this.teams[match.liveScore.teamA] || { name: match.liveScore.teamA.toUpperCase() };
+      const teamB = this.teams[match.liveScore.teamB] || { name: match.liveScore.teamB.toUpperCase() };
+      const scoreA = match.liveScore?.scoreA || 0;
+      const scoreB = match.liveScore?.scoreB || 0;
+
+      return `
+        <div class="glass-card rounded-3xl p-5 sm:p-6 border border-red-500/50 bg-gradient-to-r from-red-950/40 via-slate-900/90 to-red-950/40 shadow-2xl space-y-3">
+          <div class="flex items-center justify-between text-xs sm:text-sm pb-2.5 mb-2 border-b border-white/15">
+            <div class="flex items-center gap-2.5">
+              <span class="w-3 h-3 rounded-full bg-red-500 pulse-live-indicator"></span>
+              <span class="font-sports font-black text-red-400 tracking-wider uppercase text-xs sm:text-sm">
+                🔴 LIVE FEATURED MATCH
+              </span>
+            </div>
+            <span class="text-xs sm:text-sm text-slate-200 font-sports font-bold">
+              ${match.name}
             </span>
           </div>
-          <span class="text-xs sm:text-sm text-slate-200 font-sports font-bold">
-            ${activeMatch.name}
-          </span>
+
+          <div class="grid grid-cols-7 items-center text-center py-2 sm:py-3">
+            <div class="col-span-3 text-center">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 mx-auto mb-2 flex items-center justify-center">
+                <img src="assets/team-logo-${match.liveScore.teamA}.png?v=4" alt="${teamA.name}" class="w-full h-full object-contain filter drop-shadow-[0_4px_16px_rgba(0,0,0,0.8)]" />
+              </div>
+              <div class="font-sports font-black text-sm sm:text-base text-white truncate">${teamA.name}</div>
+            </div>
+
+            <div class="col-span-1 text-center">
+              <div class="font-sports font-black text-xl sm:text-3xl text-amber-400 leading-none">
+                ${scoreA} - ${scoreB}
+              </div>
+              <span class="text-[10px] sm:text-xs text-red-400 font-black uppercase animate-pulse mt-1 inline-block">VS</span>
+            </div>
+
+            <div class="col-span-3 text-center">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 mx-auto mb-2 flex items-center justify-center">
+                <img src="assets/team-logo-${match.liveScore.teamB}.png?v=4" alt="${teamB.name}" class="w-full h-full object-contain filter drop-shadow-[0_4px_16px_rgba(0,0,0,0.8)]" />
+              </div>
+              <div class="font-sports font-black text-sm sm:text-base text-white truncate">${teamB.name}</div>
+            </div>
+          </div>
         </div>
+      `;
+    };
 
-        <div class="grid grid-cols-7 items-center text-center py-2 sm:py-3">
-          <div class="col-span-3 text-center">
-            <div class="w-18 h-18 sm:w-24 sm:h-24 md:w-28 md:h-28 mx-auto mb-2 flex items-center justify-center">
-              <img src="assets/team-logo-${activeMatch.liveScore.teamA}.png?v=4" alt="${teamA.name}" class="w-full h-full object-contain filter drop-shadow-[0_4px_16px_rgba(0,0,0,0.8)]" />
-            </div>
-            <div class="font-sports font-black text-sm sm:text-lg text-white truncate">${teamA.name}</div>
-          </div>
+    // If only 1 live match: full-width featured card
+    if (activeLiveMatches.length === 1) {
+      return renderCard(activeLiveMatches[0]);
+    }
 
-          <div class="col-span-1 text-center">
-            <div class="font-sports font-black text-2xl sm:text-4xl text-amber-400">
-              ${scoreA} - ${scoreB}
-            </div>
-            <span class="text-xs sm:text-sm text-red-400 font-black uppercase animate-pulse">VS</span>
+    // If 2 or more live matches: 2-column responsive grid showing ALL simultaneous games
+    return `
+      <div class="space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-500 pulse-live-indicator"></span>
+            <span class="font-sports font-black text-xs sm:text-sm text-red-400 tracking-wider uppercase">
+              🔴 SIMULTANEOUS LIVE MATCHES (${activeLiveMatches.length})
+            </span>
           </div>
-
-          <div class="col-span-3 text-center">
-            <div class="w-18 h-18 sm:w-24 sm:h-24 md:w-28 md:h-28 mx-auto mb-2 flex items-center justify-center">
-              <img src="assets/team-logo-${activeMatch.liveScore.teamB}.png?v=4" alt="${teamB.name}" class="w-full h-full object-contain filter drop-shadow-[0_4px_16px_rgba(0,0,0,0.8)]" />
-            </div>
-            <div class="font-sports font-black text-sm sm:text-lg text-white truncate">${teamB.name}</div>
-          </div>
+          <span class="text-[10px] text-amber-300 font-sports font-bold">MULTIPLE GROUNDS ACTIVE</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${activeLiveMatches.map(m => renderCard(m)).join('')}
         </div>
       </div>
     `;
@@ -5152,14 +5200,8 @@ class ImpulseApp {
       if (r.checked) selectedStatus = r.value;
     }
 
-    // If setting to Live, demote any other live matches so this one is cleanly spotlighted
-    if (selectedStatus === 'Live') {
-      this.schedule.forEach(m => {
-        if (m.id !== matchId && m.status === 'Live') {
-          m.status = 'Upcoming';
-        }
-      });
-    }
+    // Allow multiple simultaneous live matches across different grounds
+    // Note: Matches marked 'Live' remain active together in Featured Matches
 
     const wasCompleted = match.status === 'Completed';
     const prevFirst = wasCompleted ? match.results?.first : null;

@@ -2253,6 +2253,26 @@ class ImpulseApp {
       }
       this.state = stateData || EMBEDDED_STATE;
 
+      // High-Capacity 100+ Photos Loader from IndexedDB
+      try {
+        const idbPhotos = await this.loadPhotosFromIndexedDB();
+        if (idbPhotos && idbPhotos.length > 0) {
+          if (!this.state.gallery) {
+            this.state.gallery = { published: true, tvAccess: true, photos: [] };
+          }
+          if (!this.state.gallery.photos || this.state.gallery.photos.length === 0) {
+            this.state.gallery.photos = idbPhotos;
+          } else {
+            idbPhotos.forEach(ip => {
+              if (!this.state.gallery.photos.some(p => p.id === ip.id)) {
+                this.state.gallery.photos.push(ip);
+              }
+            });
+          }
+          console.log([IMPULSE Media] Loaded  photos from IndexedDB!);
+        }
+      } catch (e) {}
+
       if (!this.state.gallery) {
         this.state.gallery = { published: true, tvAccess: true, photos: [] };
       }
@@ -6570,22 +6590,6 @@ class ImpulseApp {
     if (!this.state.gallery) {
       this.state.gallery = { published: true, tvAccess: true, photos: [] };
     }
-    // High-Capacity 100+ Photos Loader from IndexedDB
-    try {
-      const idbPhotos = await this.loadPhotosFromIndexedDB();
-      if (idbPhotos && idbPhotos.length > 0) {
-        if (!this.state.gallery.photos || this.state.gallery.photos.length === 0) {
-          this.state.gallery.photos = idbPhotos;
-        } else {
-          idbPhotos.forEach(ip => {
-            if (!this.state.gallery.photos.some(p => p.id === ip.id)) {
-              this.state.gallery.photos.push(ip);
-            }
-          });
-        }
-        console.log(`[IMPULSE Media] Loaded ${this.state.gallery.photos.length} photos from IndexedDB!`);
-      }
-    } catch (e) {}
     this.state.gallery.published = !this.state.gallery.published;
     this.saveState();
     this.render();

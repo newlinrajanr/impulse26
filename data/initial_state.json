@@ -351,14 +351,22 @@
   },
   "tvVideos": [
     {
-      "id": "vid_1795945761491",
-      "title": "TEAM DISCUSSION",
-      "category": "Media Announcement",
+      "id": "vid_1KZFjHZKrtSzaf1Jdmu1Bgyz--6N1Ljvw",
+      "title": "RCP IMPULSE '26 \u2014 CELEBRATION REEL",
+      "category": "Event Video",
+      "url": "https://drive.google.com/file/d/1KZFjHZKrtSzaf1Jdmu1Bgyz--6N1Ljvw/view?usp=sharing",
+      "embedUrl": "https://drive.google.com/file/d/1KZFjHZKrtSzaf1Jdmu1Bgyz--6N1Ljvw/preview?autoplay=1",
+      "showInTv": true,
+      "timestamp": 1795945761490
+    },
+    {
+      "id": "vid_1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl",
+      "title": "TEAM DISCUSSION & SPORTS ACTION",
+      "category": "Event Video",
       "url": "https://drive.google.com/file/d/1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl/view?usp=sharing",
       "embedUrl": "https://drive.google.com/file/d/1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl/preview?autoplay=1",
       "showInTv": true,
-      "timestamp": 1795945761491,
-      "directUrl": "https://drive.usercontent.google.com/download?id=1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl&export=download"
+      "timestamp": 1795945761491
     }
   ],
   "matches": [

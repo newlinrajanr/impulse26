@@ -2129,14 +2129,22 @@ const EMBEDDED_STATE = {
   },
   "tvVideos": [
     {
-      "id": "vid_1795945761491",
-      "title": "TEAM DISCUSSION",
-      "category": "Media Announcement",
+      "id": "vid_1KZFjHZKrtSzaf1Jdmu1Bgyz--6N1Ljvw",
+      "title": "RCP IMPULSE '26 \u2014 CELEBRATION REEL",
+      "category": "Event Video",
+      "url": "https://drive.google.com/file/d/1KZFjHZKrtSzaf1Jdmu1Bgyz--6N1Ljvw/view?usp=sharing",
+      "embedUrl": "https://drive.google.com/file/d/1KZFjHZKrtSzaf1Jdmu1Bgyz--6N1Ljvw/preview?autoplay=1",
+      "showInTv": true,
+      "timestamp": 1795945761490
+    },
+    {
+      "id": "vid_1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl",
+      "title": "TEAM DISCUSSION & SPORTS ACTION",
+      "category": "Event Video",
       "url": "https://drive.google.com/file/d/1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl/view?usp=sharing",
       "embedUrl": "https://drive.google.com/file/d/1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl/preview?autoplay=1",
       "showInTv": true,
-      "timestamp": 1795945761491,
-      "directUrl": "https://drive.usercontent.google.com/download?id=1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl&export=download"
+      "timestamp": 1795945761491
     }
   ],
   "matches": [
@@ -3801,9 +3809,13 @@ class ImpulseApp {
     } else if (this.tvSlideIndex >= 2 && this.tvSlideIndex <= 5) {
       duration = 45000;
     } else if (this.tvSlideIndex === 6) {
-      duration = 20000;
+      // DYNAMIC: Total photos in Drive folder * 3500ms + buffer so 100% of photos display completely!
+      const photoCount = Math.max(1, (this.getTvPhotos() || []).length);
+      duration = (photoCount * 3500) + 1000;
     } else if (this.tvSlideIndex === 7) {
-      duration = 75000; // 75s for video slide to play completely
+      // DYNAMIC: Plays through all videos in the reel; 90s per video or advances on video ended
+      const videoCount = Math.max(1, (this.getTvVideos() || []).length);
+      duration = Math.max(60000, videoCount * 85000);
     }
 
     this.tvTimer = setTimeout(() => {
@@ -9131,15 +9143,22 @@ class ImpulseApp {
 
   handleTvVideoEnded() {
     if (!this.isTvMode) return;
+    const videos = this.getTvVideos();
+    const vLen = (videos && videos.length) || 1;
+
+    // Check if there are more videos in the reel
+    this.tvVideoIndex = (this.tvVideoIndex || 0) + 1;
+    if (this.tvVideoIndex % vLen !== 0) {
+      // Play next video in the reel
+      this.render();
+      return;
+    }
+
     if (this.tvHoldSlide) {
-      // If slide locked, loop video seamlessly
-      const video = document.getElementById('tvDirectVideoPlayer');
-      if (video) {
-        video.currentTime = 0;
-        video.play().catch(() => {});
-      }
+      // If user locked on Videos slide, loop back to first video
+      this.render();
     } else {
-      // Auto-advance to next TV slide the moment video finishes!
+      // All videos in the folder finished! Move to Standings & Medals
       this.advanceTvSlide();
     }
   }

@@ -83,31 +83,38 @@ export default async function handler(req, res) {
     return res.status(200).end();
   }
 
-  // GET: Return all photos for student phones & stadium TV
+  // GET: Return all photos & Google Drive Folder ID for student phones & stadium TV
   if (req.method === 'GET') {
     res.setHeader('Cache-Control', 'public, max-age=2, s-maxage=2, stale-while-revalidate=5');
     const manifest = await getManifest();
     return res.status(200).json({
       status: 'success',
       photos: manifest.photos || [],
+      driveFolderId: manifest.driveFolderId || '',
       count: (manifest.photos || []).length,
       timestamp: manifest.updatedAt || Date.now()
     });
   }
 
-  // POST: Admin uploading new photos (supports 1 or batch of photos)
+  // POST: Admin uploading new photos OR syncing Google Drive Folder
   if (req.method === 'POST') {
     try {
       const body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
       const incomingPhotos = Array.isArray(body.photos) ? body.photos : (body.photo ? [body.photo] : []);
+      const driveFolderId = body.driveFolderId !== undefined ? String(body.driveFolderId).trim() : null;
 
-      if (incomingPhotos.length === 0) {
-        return res.status(400).json({ error: 'No photos provided in request' });
+      if (incomingPhotos.length === 0 && driveFolderId === null) {
+        return res.status(400).json({ error: 'No photos or driveFolderId provided in request' });
       }
 
       // Fetch latest manifest
       const manifest = await getManifest();
       let currentPhotos = manifest.photos || [];
+      let updatedDriveFolderId = manifest.driveFolderId || '';
+
+      if (driveFolderId !== null) {
+        updatedDriveFolderId = driveFolderId;
+      }
 
       // Process each incoming photo
       for (const p of incomingPhotos) {
@@ -161,6 +168,7 @@ export default async function handler(req, res) {
       // Save updated manifest to live-data branch
       const updatedManifestData = {
         updatedAt: Date.now(),
+        driveFolderId: updatedDriveFolderId,
         photos: currentPhotos
       };
       const manifestJsonBase64 = Buffer.from(JSON.stringify(updatedManifestData, null, 2)).toString('base64');
@@ -185,7 +193,10 @@ export default async function handler(req, res) {
 
       return res.status(200).json({
         status: 'success',
-        message: `Uploaded & synchronized ${incomingPhotos.length} photos to cloud!`,
+        message: driveFolderId !== null 
+          ? `Google Drive folder successfully broadcasted to all devices!` 
+          : `Uploaded & synchronized ${incomingPhotos.length} photos to cloud!`,
+        driveFolderId: updatedDriveFolderId,
         totalPhotos: currentPhotos.length,
         photos: currentPhotos
       });

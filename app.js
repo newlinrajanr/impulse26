@@ -2300,6 +2300,10 @@ class ImpulseApp {
           this.state.gallery.photos = cloudPhotos;
           console.log('[IMPULSE Gallery] Synced ' + cloudPhotos.length + ' photos from cloud for all devices');
         }
+        if (gData && gData.driveFolderId) {
+          if (!this.state.gallery) this.state.gallery = { published: true, tvAccess: true, photos: [] };
+          this.state.gallery.driveFolderId = gData.driveFolderId;
+        }
       } catch (e) {}
 
       if (!this.state.gallery) {
@@ -6311,6 +6315,24 @@ class ImpulseApp {
 
     return `
       <div class="space-y-6 animate-in fade-in duration-300 pb-12">
+        ${g.driveFolderId ? `
+          <!-- OFFICIAL GOOGLE DRIVE ALBUM -->
+          <div class="p-4 rounded-2xl border border-blue-500/40 bg-blue-950/30 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="text-lg">📁</span>
+                <span class="font-sports font-black text-xs sm:text-sm uppercase text-white">Official Google Drive Album (100+ Photos)</span>
+              </div>
+              <a href="https://drive.google.com/drive/folders/${g.driveFolderId}" target="_blank" class="px-3 py-1 rounded-lg bg-blue-500 hover:bg-blue-400 text-slate-950 font-sports font-bold text-xs flex items-center gap-1 shadow">
+                <span>Open in Drive ↗</span>
+              </a>
+            </div>
+            <div class="w-full h-80 sm:h-96 rounded-xl overflow-hidden border border-white/10 bg-black">
+              <iframe src="https://drive.google.com/embeddedfolderview?id=${g.driveFolderId}#grid" class="w-full h-full border-0" allow="autoplay"></iframe>
+            </div>
+          </div>
+        ` : ''}
+
         <!-- HEADER -->
         <div class="text-center space-y-2 pt-2">
           <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-sports font-black uppercase tracking-widest shadow">
@@ -6490,6 +6512,50 @@ class ImpulseApp {
           </div>
         </div>
 
+        <!-- GOOGLE DRIVE FOLDER BULK BROADCAST (100+ PHOTOS) -->
+        <div class="p-4 rounded-xl border border-blue-500/40 bg-blue-950/30 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">📁</span>
+              <span class="font-sports font-black text-xs uppercase text-blue-300">Google Drive Folder Bulk Broadcast (100+ Photos)</span>
+            </div>
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-blue-500/20 text-blue-300 border border-blue-500/30 font-bold">ZERO QUOTA LIMIT</span>
+          </div>
+          <p class="text-[11px] text-slate-300 leading-relaxed">
+            Upload 50, 100, or 200+ photos into any Google Drive folder (set sharing to <em>"Anyone with the link can view"</em>), paste the link below, and click <strong>"Sync & Broadcast Drive Folder"</strong>. All photos will instantly display on the TV Stadium Broadcast (Slide 7) and Student Portal!
+          </p>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input 
+              id="admin-drive-folder-input" 
+              type="text" 
+              value="${g.driveFolderId || ''}"
+              placeholder="https://drive.google.com/drive/folders/1abc... or Folder ID" 
+              class="flex-1 bg-slate-950 border border-blue-500/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-400 font-mono"
+            />
+            <button 
+              onclick="app.submitDriveFolderSync()" 
+              class="px-4 py-2 bg-gradient-to-r from-blue-500 to-cyan-400 hover:from-blue-400 hover:to-cyan-300 text-slate-950 font-sports font-black text-xs uppercase tracking-wider rounded-xl shadow-lg transition-all active:scale-95 flex items-center justify-center gap-1.5 shrink-0"
+            >
+              <span>⚡ Sync & Broadcast Drive Folder</span>
+            </button>
+            ${g.driveFolderId ? `
+              <button 
+                onclick="app.removeDriveFolderSync()" 
+                class="px-3 py-2 bg-slate-800 hover:bg-red-900/60 text-slate-300 hover:text-red-300 font-sports font-bold text-xs rounded-xl border border-slate-700 transition-all shrink-0"
+              >
+                Disconnect
+              </button>
+            ` : ''}
+          </div>
+          ${g.driveFolderId ? `
+            <div class="flex items-center gap-2 text-xs font-sports text-emerald-400 p-2 rounded-lg bg-emerald-950/40 border border-emerald-500/30">
+              <span>✅ Connected Folder ID:</span>
+              <span class="font-mono font-bold text-white">${g.driveFolderId}</span>
+              <span class="text-slate-400">• Broadcasting live to Stadium TV & Student Portal</span>
+            </div>
+          ` : ''}
+        </div>
+
         <!-- ADD NEW PHOTO FORM -->
         <div class="p-4 rounded-xl border border-white/15 bg-white/5 space-y-3">
           <div class="font-sports font-black text-xs sm:text-sm text-amber-400 uppercase tracking-wider flex items-center gap-2">
@@ -6664,6 +6730,61 @@ class ImpulseApp {
       this.saveState();
       this.render();
     }
+  }
+
+  async submitDriveFolderSync() {
+    const input = document.getElementById('admin-drive-folder-input');
+    if (!input || !input.value.trim()) {
+      alert('Please paste a Google Drive folder link or Folder ID!');
+      return;
+    }
+    const raw = input.value.trim();
+    const driveMatch = raw.match(/\/folders\/([a-zA-Z0-9_-]+)/) || raw.match(/[?&]id=([a-zA-Z0-9_-]+)/) || [null, raw];
+    const folderId = driveMatch && driveMatch[1] ? driveMatch[1] : raw;
+
+    if (!folderId) {
+      alert('Could not detect a valid Google Drive Folder ID. Please check the URL.');
+      return;
+    }
+
+    if (!this.state.gallery) {
+      this.state.gallery = { published: true, tvAccess: true, photos: [] };
+    }
+    this.state.gallery.driveFolderId = folderId;
+
+    try {
+      const res = await fetch('/api/gallery-sync', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ driveFolderId: folderId })
+      });
+      const data = await res.json();
+      console.log('[IMPULSE Drive Sync] Broadcasted folder ID to cloud:', data);
+    } catch (err) {
+      console.warn('Drive sync broadcast warning:', err);
+    }
+
+    this.saveState();
+    this.render();
+    alert('🎉 Google Drive Folder connected successfully! All photos in this folder are now live on the Stadium TV Broadcast (Slide 7) and Student Portal!');
+  }
+
+  async removeDriveFolderSync() {
+    if (!confirm('Disconnect Google Drive folder from Stadium TV and Student Portal?')) return;
+    if (!this.state.gallery) return;
+    this.state.gallery.driveFolderId = '';
+
+    try {
+      await fetch('/api/gallery-sync', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ driveFolderId: '' })
+      });
+    } catch (err) {}
+
+    this.saveState();
+    this.render();
+    alert('Google Drive folder disconnected.');
   }
 
   deleteGalleryPhoto(photoId) {

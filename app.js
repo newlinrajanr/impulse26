@@ -1358,23 +1358,102 @@ const EMBEDDED_TEAMS = {
   }
 };
 const EMBEDDED_SCHEDULE = [
-  {
-    "id": "sp-01",
+{
+    "id": "sp-01a",
     "day": 1,
     "date": "30.11.2026",
     "session": "FN",
     "sessionLabel": "Forenoon",
     "time": "9:30 AM",
-    "name": "Kabaddi (Men)",
+    "name": "Kabaddi (Men) - Match 1 (SF 1: Brahmos vs Prithvi)",
     "category": "Men",
+    "venue": "KPM Ground",
+    "rules": "7-5-7 format \u2022 7 players + 3 substitutes \u2022 Knockout",
     "status": "Upcoming",
-    "liveScore": null,
+    "liveScore": {
+        "teamA": "brahmos",
+        "teamB": "prithvi",
+        "scoreA": 0,
+        "scoreB": 0
+    },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null
+        "first": null,
+        "second": null,
+        "third": null
     }
-  },
+},
+{
+    "id": "sp-01b",
+    "day": 1,
+    "date": "30.11.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "10:15 AM",
+    "name": "Kabaddi (Men) - Match 2 (SF 2: Trishul vs Agni)",
+    "category": "Men",
+    "venue": "KPM Ground",
+    "rules": "7-5-7 format \u2022 7 players + 3 substitutes \u2022 Knockout",
+    "status": "Upcoming",
+    "liveScore": {
+        "teamA": "trishul",
+        "teamB": "agni",
+        "scoreA": 0,
+        "scoreB": 0
+    },
+    "results": {
+        "first": null,
+        "second": null,
+        "third": null
+    }
+},
+{
+    "id": "sp-01c",
+    "day": 1,
+    "date": "30.11.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "11:00 AM",
+    "name": "Kabaddi (Men) - Match 4 (3rd Place Clash)",
+    "category": "Men",
+    "venue": "KPM Ground",
+    "rules": "Decides 3rd Place Bronze Medal \u2022 Loser SF1 vs Loser SF2",
+    "status": "Upcoming",
+    "liveScore": {
+        "teamA": null,
+        "teamB": null,
+        "scoreA": 0,
+        "scoreB": 0
+    },
+    "results": {
+        "first": null,
+        "second": null,
+        "third": null
+    }
+},
+{
+    "id": "sp-01d",
+    "day": 1,
+    "date": "30.11.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "11:30 AM",
+    "name": "Kabaddi (Men) - Match 3 (GRAND FINAL)",
+    "category": "Men",
+    "venue": "KPM Ground",
+    "rules": "Decides 1st (Gold) & 2nd (Silver) \u2022 Winner SF1 vs Winner SF2",
+    "status": "Upcoming",
+    "liveScore": {
+        "teamA": null,
+        "teamB": null,
+        "scoreA": 0,
+        "scoreB": 0
+    },
+    "results": {
+        "first": null,
+        "second": null,
+        "third": null
+    }
+},
   {
     "id": "sp-02",
     "day": 1,
@@ -4811,6 +4890,74 @@ class ImpulseApp {
             </button>
           </form>
         </div>
+        <!-- 3. ADD CUSTOM FIXTURE / MATCH TOOL -->
+        <div class="glass-card rounded-2xl p-4 border border-white/15 bg-white/5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-sports font-black text-xs sm:text-sm text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
+              <span>➕ Add New Custom Fixture / Ground Match</span>
+            </h3>
+            <span class="text-[9px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded font-mono">ON-THE-FLY</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5">
+            <div>
+              <label class="block text-[10px] text-slate-300 font-medium mb-1">Sport / Match Name *</label>
+              <input id="admin-new-match-name" type="text" placeholder="e.g. Kabaddi (Men) - Round 2" class="w-full bg-slate-900 border border-white/20 rounded-lg p-2 text-xs text-white" />
+            </div>
+
+            <div>
+              <label class="block text-[10px] text-slate-300 font-medium mb-1">Venue / Ground</label>
+              <input id="admin-new-match-venue" type="text" placeholder="e.g. KPM Ground" value="KPM Ground" class="w-full bg-slate-900 border border-white/20 rounded-lg p-2 text-xs text-white" />
+            </div>
+
+            <div>
+              <label class="block text-[10px] text-slate-300 font-medium mb-1">Scheduled Time</label>
+              <input id="admin-new-match-time" type="text" placeholder="e.g. 10:30 AM" value="9:30 AM" class="w-full bg-slate-900 border border-white/20 rounded-lg p-2 text-xs text-white" />
+            </div>
+
+            <div>
+              <label class="block text-[10px] text-slate-300 font-medium mb-1">Category</label>
+              <select id="admin-new-match-cat" class="w-full bg-slate-900 border border-white/20 rounded-lg p-2 text-xs text-white">
+                <option value="Men">Men</option>
+                <option value="Women">Women</option>
+                <option value="Combined">Combined</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[10px] text-slate-300 font-medium mb-1">Competing House A</label>
+              <select id="admin-new-match-teamA" class="w-full bg-slate-900 border border-white/20 rounded-lg p-2 text-xs text-white">
+                <option value="">TBD / Winner</option>
+                <option value="brahmos">BRAHMOS</option>
+                <option value="prithvi">PRITHVI</option>
+                <option value="trishul">TRISHUL</option>
+                <option value="agni">AGNI</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[10px] text-slate-300 font-medium mb-1">Competing House B</label>
+              <select id="admin-new-match-teamB" class="w-full bg-slate-900 border border-white/20 rounded-lg p-2 text-xs text-white">
+                <option value="">TBD / Winner</option>
+                <option value="brahmos">BRAHMOS</option>
+                <option value="prithvi">PRITHVI</option>
+                <option value="trishul">TRISHUL</option>
+                <option value="agni">AGNI</option>
+              </select>
+            </div>
+          </div>
+
+          <button 
+            type="button" 
+            onclick="app.handleAdminAddNewMatch()" 
+            class="w-full py-2 bg-slate-800 hover:bg-slate-700 text-amber-300 font-sports font-bold text-xs uppercase tracking-wider rounded-lg border border-amber-400/30 transition-all flex items-center justify-center gap-1.5"
+          >
+            <span>➕ Create & Add Match to Live Schedule</span>
+          </button>
+        </div>
+
 
         <div class="glass-card rounded-2xl p-4 border border-white/10 space-y-3">
           <h2 class="font-sports font-bold text-sm text-white uppercase tracking-wider flex items-center gap-1.5">
@@ -5183,6 +5330,51 @@ class ImpulseApp {
     for (const r of radios) {
       r.checked = r.value === 'Upcoming';
     }
+  }
+
+  
+  handleAdminAddNewMatch() {
+    const nameInput = document.getElementById('admin-new-match-name');
+    const venueInput = document.getElementById('admin-new-match-venue');
+    const timeInput = document.getElementById('admin-new-match-time');
+    const catSelect = document.getElementById('admin-new-match-cat');
+    const teamASelect = document.getElementById('admin-new-match-teamA');
+    const teamBSelect = document.getElementById('admin-new-match-teamB');
+
+    const name = nameInput ? nameInput.value.trim() : '';
+    if (!name) {
+      alert('Please enter a match/sport name.');
+      return;
+    }
+
+    const teamA = teamASelect?.value || null;
+    const teamB = teamBSelect?.value || null;
+
+    const newMatch = {
+      id: 'sp-' + Date.now(),
+      day: 1,
+      date: '30.11.2026',
+      session: 'FN',
+      sessionLabel: 'Forenoon',
+      time: timeInput?.value.trim() || '9:30 AM',
+      name: name,
+      category: catSelect?.value || 'Men',
+      venue: venueInput?.value.trim() || 'KPM Ground',
+      status: 'Upcoming',
+      liveScore: {
+        teamA: teamA,
+        teamB: teamB,
+        scoreA: 0,
+        scoreB: 0
+      },
+      results: { first: null, second: null, third: null }
+    };
+
+    if (!this.schedule) this.schedule = [];
+    this.schedule.unshift(newMatch);
+    this.saveState();
+    this.render();
+    alert(`✅ Match "${name}" created and added to the official schedule!`);
   }
 
   handleAdminMatchSubmit(e) {

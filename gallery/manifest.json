@@ -1,0 +1,15 @@
+{
+  "updatedAt": 1764500000000,
+  "photos": [
+    {
+      "id": "photo-init-1",
+      "event": "IMPULSE 26",
+      "category": "Stadium Highlights",
+      "caption": "Ignite the Spirit. Launch the Legacy.",
+      "url": "assets/theme-bg.jpg",
+      "published": true,
+      "showInTv": true,
+      "timestamp": 1764500000000
+    }
+  ]
+}

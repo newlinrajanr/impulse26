@@ -4,6 +4,38 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>RCP IMPULSE '26 | Rathinam College of Physiotherapy, Coimbatore</title>
+
+  <!-- Immediate Universal Cache-Wiper & Crash Guard (Runs before anything else) -->
+  <script>
+    (function() {
+      // Force unregister stale service workers and wipe stale caches on smart TVs and phones
+      try {
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistrations().then(function(regs) {
+            for (var i = 0; i < regs.length; i++) {
+              regs[i].unregister();
+            }
+          }).catch(function() {});
+        }
+        if ('caches' in window) {
+          caches.keys().then(function(names) {
+            for (var i = 0; i < names.length; i++) {
+              caches.delete(names[i]);
+            }
+          }).catch(function() {});
+        }
+      } catch (e) {}
+
+      // Global crash guard
+      window.addEventListener('error', function(e) {
+        console.error('[PORTAL CRASH GUARD]', e.message, e.filename, e.lineno);
+        var loader = document.getElementById('instant-boot-loader');
+        if (loader) {
+          loader.innerHTML = '<img src="assets/impulse-26-logo.png" style="max-width:240px;margin-bottom:16px;" /><h2 style="font-size:18px;color:#fff;margin:0 0 8px 0;font-weight:bold;">RCP IMPULSE \'26</h2><p style="color:#94a3b8;font-size:13px;margin:0 0 16px 0;">Tap below to reload live screen</p><button onclick="location.reload(true)" style="padding:10px 24px;background:linear-gradient(to right,#f59e0b,#eab308);color:#020617;font-weight:bold;border:none;border-radius:9999px;font-size:13px;cursor:pointer;">RELOAD LIVE PORTAL</button>';
+        }
+      });
+    })();
+  </script>
   
   <!-- SEO & WhatsApp / Social Sharing Metadata -->
   <meta name="description" content="Ignite the Spirit. Launch the Legacy. Official live portal for RCP IMPULSE '26, the annual celebration of Rathinam College of Physiotherapy. Live scoreboard, house championship leaderboard, and day-by-day sports schedule.">
@@ -86,27 +118,27 @@
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
   <!-- Custom App Styles -->
-  <link rel="stylesheet" href="style.css?v=35">
-    <!-- Boot Fallback & Older TV Crash Guard -->
-    <script>
-      window.addEventListener('error', function(e) {
-        console.error('[PORTAL CRASH GUARD]', e.message, e.filename, e.lineno);
-        var root = document.getElementById('app-root');
-        if (root && (!root.innerHTML || root.innerHTML.trim() === '<!-- App rendered via app.js -->')) {
-          root.innerHTML = '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:24px;text-align:center;font-family:sans-serif;color:#f59e0b;background:#050814;"><img src="assets/impulse-26-logo.png" style="max-width:280px;margin-bottom:20px;" /><h2 style="font-size:20px;color:#fff;margin-bottom:8px;">RCP IMPULSE \'26 LIVE</h2><p style="color:#94a3b8;font-size:14px;margin-bottom:20px;">Click below to open live scoreboard</p><button onclick="location.reload(true)" style="padding:12px 28px;background:linear-gradient(to right,#f59e0b,#eab308);color:#020617;font-weight:bold;border:none;border-radius:9999px;font-size:14px;cursor:pointer;">ENTER LIVE PORTAL</button></div>';
-        }
-      });
-    </script>
-  </head>
+  <link rel="stylesheet" href="style.css?v=36">
+</head>
 <body class="bg-[#050814] text-slate-100 min-h-screen selection:bg-amber-500 selection:text-slate-950">
   
   <!-- Atmospheric Multi-House Silk Ribbon Theme Background -->
   <div class="theme-bg-layer" aria-hidden="true"></div>
   <div class="theme-vignette-overlay" aria-hidden="true"></div>
 
-  <!-- Main Application Container -->
+  <!-- Main Application Container with Instant Visual TV Loader -->
   <div id="app-root" class="min-h-screen flex flex-col justify-between">
-    <!-- App rendered via app.js -->
+    <!-- Instant visual loader: guarantees TV screen is NEVER blank on launch -->
+    <div id="instant-boot-loader" style="position:fixed;inset:0;z-index:9999;background:#050814;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:sans-serif;color:#f59e0b;">
+      <div style="position:relative;width:140px;height:140px;margin-bottom:18px;">
+        <img src="assets/rcp-seal-logo.png?v=34" alt="Rathinam College of Physiotherapy" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 25px rgba(245,158,11,0.55));" />
+      </div>
+      <h1 style="font-size:22px;font-weight:900;color:#ffffff;letter-spacing:2px;margin:0 0 6px 0;text-transform:uppercase;">RCP IMPULSE '26</h1>
+      <div style="font-size:11px;font-weight:700;color:#f59e0b;letter-spacing:3px;text-transform:uppercase;margin-bottom:20px;">Live Portal & Scoreboard</div>
+      <div style="width:180px;height:4px;background:rgba(255,255,255,0.12);border-radius:9999px;overflow:hidden;">
+        <div style="width:100%;height:100%;background:linear-gradient(to right,#f59e0b,#eab308);border-radius:9999px;"></div>
+      </div>
+    </div>
   </div>
 
   <!-- Firebase Realtime Cloud SDKs -->
@@ -115,13 +147,6 @@
   <script src="firebase-config.js"></script>
 
   <!-- Main Application Logic -->
-  <script src="app.js?v=47"></script>
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch((err) => console.log('PWA ServiceWorker:', err));
-      });
-    }
-  </script>
+  <script src="app.js?v=48"></script>
 </body>
 </html>

@@ -268,24 +268,410 @@
         "timestamp": 1795945761491,
         "directUrl": "https://drive.usercontent.google.com/download?id=1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl&export=download"
       }
+    ],
+    "matches": [
+      {
+        "id": "game-01",
+        "sno": 1,
+        "day": 1,
+        "date": "30.11.2026",
+        "session": "FN",
+        "sessionLabel": "Forenoon",
+        "time": "9:30 AM",
+        "name": "Kabaddi (Men)",
+        "category": "Men",
+        "venue": "KPM Ground",
+        "status": "Upcoming",
+        "liveScore": {
+          "teamA": "",
+          "teamB": "",
+          "scoreA": 0,
+          "scoreB": 0
+        },
+        "results": {
+          "first": null,
+          "second": null,
+          "third": null
+        }
+      },
+      {
+        "id": "game-02",
+        "sno": 2,
+        "day": 1,
+        "date": "30.11.2026",
+        "session": "AN",
+        "sessionLabel": "Afternoon",
+        "time": "1:45 PM",
+        "name": "Kabaddi (Women)",
+        "category": "Women",
+        "venue": "KPM Ground",
+        "status": "Upcoming",
+        "liveScore": {
+          "teamA": "",
+          "teamB": "",
+          "scoreA": 0,
+          "scoreB": 0
+        },
+        "results": {
+          "first": null,
+          "second": null,
+          "third": null
+        }
+      },
+      {
+        "id": "game-03",
+        "sno": 3,
+        "day": 1,
+        "date": "30.11.2026",
+        "session": "AN",
+        "sessionLabel": "Afternoon",
+        "time": "1:45 PM",
+        "name": "Volleyball (Men)",
+        "category": "Men",
+        "venue": "RGU Ground",
+        "status": "Upcoming",
+        "liveScore": {
+          "teamA": "",
+          "teamB": "",
+          "scoreA": 0,
+          "scoreB": 0
+        },
+        "results": {
+          "first": null,
+          "second": null,
+          "third": null
+        }
+      },
+      {
+        "id": "game-04",
+        "sno": 4,
+        "day": 1,
+        "date": "30.11.2026",
+        "session": "FN",
+        "sessionLabel": "Forenoon",
+        "time": "9:30 AM",
+        "name": "Throwball (Women)",
+        "category": "Women",
+        "venue": "RGU Ground",
+        "status": "Upcoming",
+        "liveScore": {
+          "teamA": "",
+          "teamB": "",
+          "scoreA": 0,
+          "scoreB": 0
+        },
+        "results": {
+          "first": null,
+          "second": null,
+          "third": null
+        }
+      },
+      {
+        "id": "game-05",
+        "sno": 5,
+        "day": 4,
+        "date": "03.12.2026",
+        "session": "FN",
+        "sessionLabel": "Forenoon",
+        "time": "9:30 AM",
+        "name": "Tennikoit (Women)",
+        "category": "Women",
+        "venue": "RGU Ground",
+        "status": "Upcoming",
+        "liveScore": {
+          "teamA": "",
+          "teamB": "",
+          "scoreA": 0,
+          "scoreB": 0
+        },
+        "results": {
+          "first": null,
+          "second": null,
+          "third": null
+        }
+      },
+      {
+        "id": "game-06",
+        "sno": 6,
+        "day": 4,
+        "date": "03.12.2026",
+        "session": "AN",
+        "sessionLabel": "Afternoon",
+        "time": "1:45 PM",
+        "name": "Kho-Kho (Women)",
+        "category": "Women",
+        "venue": "KPM Ground",
+        "status": "Upcoming",
+        "liveScore": {
+          "teamA": "",
+          "teamB": "",
+          "scoreA": 0,
+          "scoreB": 0
+        },
+        "results": {
+          "first": null,
+          "second": null,
+          "third": null
+        }
+      },
+      {
+        "id": "game-07",
+        "sno": 7,
+        "day": 3,
+        "date": "02.12.2026",
+        "session": "FN",
+        "sessionLabel": "Forenoon",
+        "time": "9:30 AM",
+        "name": "Football 5's (Men)",
+        "category": "Men",
+        "venue": "KPM Ground",
+        "status": "Upcoming",
+        "liveScore": {
+          "teamA": "",
+          "teamB": "",
+          "scoreA": 0,
+          "scoreB": 0
+        },
+        "results": {
+          "first": null,
+          "second": null,
+          "third": null
+        }
+      },
+      {
+        "id": "game-08",
+        "sno": 8,
+        "day": 3,
+        "date": "02.12.2026",
+        "session": "AN",
+        "sessionLabel": "Afternoon",
+        "time": "1:45 PM",
+        "name": "Cricket (Men)",
+        "category": "Men",
+        "venue": "Main Cricket Ground",
+        "status": "Upcoming",
+        "liveScore": {
+          "teamA": "",
+          "teamB": "",
+          "scoreA": 0,
+          "scoreB": 0
+        },
+        "results": {
+          "first": null,
+          "second": null,
+          "third": null
+        }
+      },
+      {
+        "id": "game-09",
+        "sno": 9,
+        "day": 3,
+        "date": "02.12.2026",
+        "session": "FN",
+        "sessionLabel": "Forenoon",
+        "time": "9:30 AM",
+        "name": "Badminton (Men)",
+        "category": "Men",
+        "venue": "Indoor Badminton Court",
+        "status": "Upcoming",
+        "liveScore": {
+          "teamA": "",
+          "teamB": "",
+          "scoreA": 0,
+          "scoreB": 0
+        },
+        "results": {
+          "first": null,
+          "second": null,
+          "third": null
+        }
+      },
+      {
+        "id": "game-10",
+        "sno": 10,
+        "day": 3,
+        "date": "02.12.2026",
+        "session": "FN",
+        "sessionLabel": "Forenoon",
+        "time": "9:30 AM",
+        "name": "Badminton (Women)",
+        "category": "Women",
+        "venue": "Indoor Badminton Court",
+        "status": "Upcoming",
+        "liveScore": {
+          "teamA": "",
+          "teamB": "",
+          "scoreA": 0,
+          "scoreB": 0
+        },
+        "results": {
+          "first": null,
+          "second": null,
+          "third": null
+        }
+      },
+      {
+        "id": "game-11",
+        "sno": 11,
+        "day": 3,
+        "date": "02.12.2026",
+        "session": "FN",
+        "sessionLabel": "Forenoon",
+        "time": "9:30 AM",
+        "name": "Badminton (Mixed Doubles)",
+        "category": "Combined",
+        "venue": "Indoor Badminton Court",
+        "status": "Upcoming",
+        "liveScore": {
+          "teamA": "",
+          "teamB": "",
+          "scoreA": 0,
+          "scoreB": 0
+        },
+        "results": {
+          "first": null,
+          "second": null,
+          "third": null
+        }
+      },
+      {
+        "id": "game-12",
+        "sno": 12,
+        "day": 2,
+        "date": "01.12.2026",
+        "session": "FN",
+        "sessionLabel": "Forenoon",
+        "time": "9:30 AM",
+        "name": "Chess (Men)",
+        "category": "Men",
+        "venue": "Indoor Sports Arena",
+        "status": "Upcoming",
+        "liveScore": {
+          "teamA": "",
+          "teamB": "",
+          "scoreA": 0,
+          "scoreB": 0
+        },
+        "results": {
+          "first": null,
+          "second": null,
+          "third": null
+        }
+      },
+      {
+        "id": "game-13",
+        "sno": 13,
+        "day": 2,
+        "date": "01.12.2026",
+        "session": "FN",
+        "sessionLabel": "Forenoon",
+        "time": "9:30 AM",
+        "name": "Carrom (Women)",
+        "category": "Women",
+        "venue": "Indoor Sports Arena",
+        "status": "Upcoming",
+        "liveScore": {
+          "teamA": "",
+          "teamB": "",
+          "scoreA": 0,
+          "scoreB": 0
+        },
+        "results": {
+          "first": null,
+          "second": null,
+          "third": null
+        }
+      },
+      {
+        "id": "game-14",
+        "sno": 14,
+        "day": 2,
+        "date": "01.12.2026",
+        "session": "AN",
+        "sessionLabel": "Afternoon",
+        "time": "1:45 PM",
+        "name": "Carrom (Men)",
+        "category": "Men",
+        "venue": "Indoor Sports Arena",
+        "status": "Upcoming",
+        "liveScore": {
+          "teamA": "",
+          "teamB": "",
+          "scoreA": 0,
+          "scoreB": 0
+        },
+        "results": {
+          "first": null,
+          "second": null,
+          "third": null
+        }
+      },
+      {
+        "id": "game-15",
+        "sno": 15,
+        "day": 2,
+        "date": "01.12.2026",
+        "session": "AN",
+        "sessionLabel": "Afternoon",
+        "time": "1:45 PM",
+        "name": "Chess (Women)",
+        "category": "Women",
+        "venue": "Indoor Sports Arena",
+        "status": "Upcoming",
+        "liveScore": {
+          "teamA": "",
+          "teamB": "",
+          "scoreA": 0,
+          "scoreB": 0
+        },
+        "results": {
+          "first": null,
+          "second": null,
+          "third": null
+        }
+      },
+      {
+        "id": "game-16",
+        "sno": 16,
+        "day": 5,
+        "date": "04.12.2026",
+        "session": "FN",
+        "sessionLabel": "Forenoon",
+        "time": "9:30 AM",
+        "name": "Athletics (Men & Women)",
+        "category": "Combined",
+        "venue": "Main Stadium Track",
+        "status": "Upcoming",
+        "liveScore": {
+          "teamA": "",
+          "teamB": "",
+          "scoreA": 0,
+          "scoreB": 0
+        },
+        "results": {
+          "first": null,
+          "second": null,
+          "third": null
+        }
+      }
     ]
   },
   "schedule": [
     {
-      "id": "sp-01a",
+      "id": "game-01",
+      "sno": 1,
       "day": 1,
       "date": "30.11.2026",
       "session": "FN",
       "sessionLabel": "Forenoon",
       "time": "9:30 AM",
-      "name": "Kabaddi (Men) - Match 1 (SF 1: Brahmos vs Prithvi)",
+      "name": "Kabaddi (Men)",
       "category": "Men",
       "venue": "KPM Ground",
-      "rules": "7-5-7 format \u2022 7 players + 3 substitutes \u2022 Knockout",
       "status": "Upcoming",
       "liveScore": {
-        "teamA": "brahmos",
-        "teamB": "prithvi",
+        "teamA": "",
+        "teamB": "",
         "scoreA": 0,
         "scoreB": 0
       },
@@ -296,175 +682,8 @@
       }
     },
     {
-      "id": "sp-01b",
-      "day": 1,
-      "date": "30.11.2026",
-      "session": "FN",
-      "sessionLabel": "Forenoon",
-      "time": "10:15 AM",
-      "name": "Kabaddi (Men) - Match 2 (SF 2: Trishul vs Agni)",
-      "category": "Men",
-      "venue": "KPM Ground",
-      "rules": "7-5-7 format \u2022 7 players + 3 substitutes \u2022 Knockout",
-      "status": "Upcoming",
-      "liveScore": {
-        "teamA": "trishul",
-        "teamB": "agni",
-        "scoreA": 0,
-        "scoreB": 0
-      },
-      "results": {
-        "first": null,
-        "second": null,
-        "third": null
-      }
-    },
-    {
-      "id": "sp-01c",
-      "day": 1,
-      "date": "30.11.2026",
-      "session": "FN",
-      "sessionLabel": "Forenoon",
-      "time": "11:00 AM",
-      "name": "Kabaddi (Men) - Match 4 (3rd Place Clash)",
-      "category": "Men",
-      "venue": "KPM Ground",
-      "rules": "Decides 3rd Place Bronze Medal \u2022 Loser SF1 vs Loser SF2",
-      "status": "Upcoming",
-      "liveScore": {
-        "teamA": null,
-        "teamB": null,
-        "scoreA": 0,
-        "scoreB": 0
-      },
-      "results": {
-        "first": null,
-        "second": null,
-        "third": null
-      }
-    },
-    {
-      "id": "sp-01d",
-      "day": 1,
-      "date": "30.11.2026",
-      "session": "FN",
-      "sessionLabel": "Forenoon",
-      "time": "11:30 AM",
-      "name": "Kabaddi (Men) - Match 3 (GRAND FINAL)",
-      "category": "Men",
-      "venue": "KPM Ground",
-      "rules": "Decides 1st (Gold) & 2nd (Silver) \u2022 Winner SF1 vs Winner SF2",
-      "status": "Upcoming",
-      "liveScore": {
-        "teamA": null,
-        "teamB": null,
-        "scoreA": 0,
-        "scoreB": 0
-      },
-      "results": {
-        "first": null,
-        "second": null,
-        "third": null
-      }
-    },
-    {
-      "id": "sp-02a",
-      "day": 1,
-      "date": "30.11.2026",
-      "session": "FN",
-      "sessionLabel": "Forenoon",
-      "time": "9:30 AM",
-      "name": "Throwball (Women) - Match 1 (SF 1: Brahmos vs Prithvi)",
-      "category": "Women",
-      "venue": "RGU Ground",
-      "rules": "Knockout \u2022 Forenoon Session",
-      "status": "Upcoming",
-      "liveScore": {
-        "teamA": "brahmos",
-        "teamB": "prithvi",
-        "scoreA": 0,
-        "scoreB": 0
-      },
-      "results": {
-        "first": null,
-        "second": null,
-        "third": null
-      }
-    },
-    {
-      "id": "sp-02b",
-      "day": 1,
-      "date": "30.11.2026",
-      "session": "FN",
-      "sessionLabel": "Forenoon",
-      "time": "10:15 AM",
-      "name": "Throwball (Women) - Match 2 (SF 2: Trishul vs Agni)",
-      "category": "Women",
-      "venue": "RGU Ground",
-      "rules": "Knockout \u2022 Forenoon Session",
-      "status": "Upcoming",
-      "liveScore": {
-        "teamA": "trishul",
-        "teamB": "agni",
-        "scoreA": 0,
-        "scoreB": 0
-      },
-      "results": {
-        "first": null,
-        "second": null,
-        "third": null
-      }
-    },
-    {
-      "id": "sp-02c",
-      "day": 1,
-      "date": "30.11.2026",
-      "session": "FN",
-      "sessionLabel": "Forenoon",
-      "time": "11:00 AM",
-      "name": "Throwball (Women) - Match 4 (3rd Place Clash)",
-      "category": "Women",
-      "venue": "RGU Ground",
-      "rules": "Decides 3rd Place Bronze Medal \u2022 Loser SF1 vs Loser SF2",
-      "status": "Upcoming",
-      "liveScore": {
-        "teamA": null,
-        "teamB": null,
-        "scoreA": 0,
-        "scoreB": 0
-      },
-      "results": {
-        "first": null,
-        "second": null,
-        "third": null
-      }
-    },
-    {
-      "id": "sp-02d",
-      "day": 1,
-      "date": "30.11.2026",
-      "session": "FN",
-      "sessionLabel": "Forenoon",
-      "time": "11:30 AM",
-      "name": "Throwball (Women) - Match 3 (GRAND FINAL)",
-      "category": "Women",
-      "venue": "RGU Ground",
-      "rules": "Decides 1st (Gold) & 2nd (Silver) \u2022 Winner SF1 vs Winner SF2",
-      "status": "Upcoming",
-      "liveScore": {
-        "teamA": null,
-        "teamB": null,
-        "scoreA": 0,
-        "scoreB": 0
-      },
-      "results": {
-        "first": null,
-        "second": null,
-        "third": null
-      }
-    },
-    {
-      "id": "sp-03",
+      "id": "game-02",
+      "sno": 2,
       "day": 1,
       "date": "30.11.2026",
       "session": "AN",
@@ -472,8 +691,14 @@
       "time": "1:45 PM",
       "name": "Kabaddi (Women)",
       "category": "Women",
+      "venue": "KPM Ground",
       "status": "Upcoming",
-      "liveScore": null,
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
       "results": {
         "first": null,
         "second": null,
@@ -481,7 +706,8 @@
       }
     },
     {
-      "id": "sp-04",
+      "id": "game-03",
+      "sno": 3,
       "day": 1,
       "date": "30.11.2026",
       "session": "AN",
@@ -489,8 +715,14 @@
       "time": "1:45 PM",
       "name": "Volleyball (Men)",
       "category": "Men",
+      "venue": "RGU Ground",
       "status": "Upcoming",
-      "liveScore": null,
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
       "results": {
         "first": null,
         "second": null,
@@ -498,33 +730,23 @@
       }
     },
     {
-      "id": "sp-05",
-      "day": 2,
-      "date": "01.12.2026",
+      "id": "game-04",
+      "sno": 4,
+      "day": 1,
+      "date": "30.11.2026",
       "session": "FN",
       "sessionLabel": "Forenoon",
       "time": "9:30 AM",
-      "name": "Chess (Men)",
-      "category": "Men",
-      "status": "Upcoming",
-      "liveScore": null,
-      "results": {
-        "first": null,
-        "second": null,
-        "third": null
-      }
-    },
-    {
-      "id": "sp-06",
-      "day": 2,
-      "date": "01.12.2026",
-      "session": "FN",
-      "sessionLabel": "Forenoon",
-      "time": "9:30 AM",
-      "name": "Carrom (Women)",
+      "name": "Throwball (Women)",
       "category": "Women",
+      "venue": "RGU Ground",
       "status": "Upcoming",
-      "liveScore": null,
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
       "results": {
         "first": null,
         "second": null,
@@ -532,126 +754,8 @@
       }
     },
     {
-      "id": "sp-07",
-      "day": 2,
-      "date": "01.12.2026",
-      "session": "AN",
-      "sessionLabel": "Afternoon",
-      "time": "1:45 PM",
-      "name": "Carrom (Men)",
-      "category": "Men",
-      "status": "Upcoming",
-      "liveScore": null,
-      "results": {
-        "first": null,
-        "second": null,
-        "third": null
-      }
-    },
-    {
-      "id": "sp-08",
-      "day": 2,
-      "date": "01.12.2026",
-      "session": "AN",
-      "sessionLabel": "Afternoon",
-      "time": "1:45 PM",
-      "name": "Chess (Women)",
-      "category": "Women",
-      "status": "Upcoming",
-      "liveScore": null,
-      "results": {
-        "first": null,
-        "second": null,
-        "third": null
-      }
-    },
-    {
-      "id": "sp-09",
-      "day": 3,
-      "date": "02.12.2026",
-      "session": "FN",
-      "sessionLabel": "Forenoon",
-      "time": "9:30 AM",
-      "name": "Football 5's (Men)",
-      "category": "Men",
-      "status": "Upcoming",
-      "liveScore": null,
-      "results": {
-        "first": null,
-        "second": null,
-        "third": null
-      }
-    },
-    {
-      "id": "sp-10",
-      "day": 3,
-      "date": "02.12.2026",
-      "session": "FN",
-      "sessionLabel": "Forenoon",
-      "time": "9:30 AM",
-      "name": "Badminton (Men)",
-      "category": "Men",
-      "status": "Upcoming",
-      "liveScore": null,
-      "results": {
-        "first": null,
-        "second": null,
-        "third": null
-      }
-    },
-    {
-      "id": "sp-11",
-      "day": 3,
-      "date": "02.12.2026",
-      "session": "FN",
-      "sessionLabel": "Forenoon",
-      "time": "9:30 AM",
-      "name": "Badminton (Women)",
-      "category": "Women",
-      "status": "Upcoming",
-      "liveScore": null,
-      "results": {
-        "first": null,
-        "second": null,
-        "third": null
-      }
-    },
-    {
-      "id": "sp-12",
-      "day": 3,
-      "date": "02.12.2026",
-      "session": "FN",
-      "sessionLabel": "Forenoon",
-      "time": "9:30 AM",
-      "name": "Badminton (Mixed)",
-      "category": "Mixed",
-      "status": "Upcoming",
-      "liveScore": null,
-      "results": {
-        "first": null,
-        "second": null,
-        "third": null
-      }
-    },
-    {
-      "id": "sp-13",
-      "day": 3,
-      "date": "02.12.2026",
-      "session": "AN",
-      "sessionLabel": "Afternoon",
-      "time": "1:45 PM",
-      "name": "Cricket (Men)",
-      "category": "Men",
-      "status": "Upcoming",
-      "liveScore": null,
-      "results": {
-        "first": null,
-        "second": null,
-        "third": null
-      }
-    },
-    {
-      "id": "sp-14",
+      "id": "game-05",
+      "sno": 5,
       "day": 4,
       "date": "03.12.2026",
       "session": "FN",
@@ -659,8 +763,14 @@
       "time": "9:30 AM",
       "name": "Tennikoit (Women)",
       "category": "Women",
+      "venue": "RGU Ground",
       "status": "Upcoming",
-      "liveScore": null,
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
       "results": {
         "first": null,
         "second": null,
@@ -668,7 +778,8 @@
       }
     },
     {
-      "id": "sp-15",
+      "id": "game-06",
+      "sno": 6,
       "day": 4,
       "date": "03.12.2026",
       "session": "AN",
@@ -676,8 +787,14 @@
       "time": "1:45 PM",
       "name": "Kho-Kho (Women)",
       "category": "Women",
+      "venue": "KPM Ground",
       "status": "Upcoming",
-      "liveScore": null,
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
       "results": {
         "first": null,
         "second": null,
@@ -685,16 +802,239 @@
       }
     },
     {
-      "id": "sp-16",
+      "id": "game-07",
+      "sno": 7,
+      "day": 3,
+      "date": "02.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "Football 5's (Men)",
+      "category": "Men",
+      "venue": "KPM Ground",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null
+      }
+    },
+    {
+      "id": "game-08",
+      "sno": 8,
+      "day": 3,
+      "date": "02.12.2026",
+      "session": "AN",
+      "sessionLabel": "Afternoon",
+      "time": "1:45 PM",
+      "name": "Cricket (Men)",
+      "category": "Men",
+      "venue": "Main Cricket Ground",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null
+      }
+    },
+    {
+      "id": "game-09",
+      "sno": 9,
+      "day": 3,
+      "date": "02.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "Badminton (Men)",
+      "category": "Men",
+      "venue": "Indoor Badminton Court",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null
+      }
+    },
+    {
+      "id": "game-10",
+      "sno": 10,
+      "day": 3,
+      "date": "02.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "Badminton (Women)",
+      "category": "Women",
+      "venue": "Indoor Badminton Court",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null
+      }
+    },
+    {
+      "id": "game-11",
+      "sno": 11,
+      "day": 3,
+      "date": "02.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "Badminton (Mixed Doubles)",
+      "category": "Combined",
+      "venue": "Indoor Badminton Court",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null
+      }
+    },
+    {
+      "id": "game-12",
+      "sno": 12,
+      "day": 2,
+      "date": "01.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "Chess (Men)",
+      "category": "Men",
+      "venue": "Indoor Sports Arena",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null
+      }
+    },
+    {
+      "id": "game-13",
+      "sno": 13,
+      "day": 2,
+      "date": "01.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "Carrom (Women)",
+      "category": "Women",
+      "venue": "Indoor Sports Arena",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null
+      }
+    },
+    {
+      "id": "game-14",
+      "sno": 14,
+      "day": 2,
+      "date": "01.12.2026",
+      "session": "AN",
+      "sessionLabel": "Afternoon",
+      "time": "1:45 PM",
+      "name": "Carrom (Men)",
+      "category": "Men",
+      "venue": "Indoor Sports Arena",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null
+      }
+    },
+    {
+      "id": "game-15",
+      "sno": 15,
+      "day": 2,
+      "date": "01.12.2026",
+      "session": "AN",
+      "sessionLabel": "Afternoon",
+      "time": "1:45 PM",
+      "name": "Chess (Women)",
+      "category": "Women",
+      "venue": "Indoor Sports Arena",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null
+      }
+    },
+    {
+      "id": "game-16",
+      "sno": 16,
       "day": 5,
       "date": "04.12.2026",
       "session": "FN",
       "sessionLabel": "Forenoon",
       "time": "9:30 AM",
-      "name": "Athletics (Men and Women)",
-      "category": "Athletics",
+      "name": "Athletics (Men & Women)",
+      "category": "Combined",
+      "venue": "Main Stadium Track",
       "status": "Upcoming",
-      "liveScore": null,
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
       "results": {
         "first": null,
         "second": null,

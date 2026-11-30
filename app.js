@@ -1358,200 +1358,33 @@ const EMBEDDED_TEAMS = {
   }
 };
 const EMBEDDED_SCHEDULE = [
-{
-    "id": "sp-01a",
-    "day": 1,
-    "date": "30.11.2026",
-    "session": "FN",
-    "sessionLabel": "Forenoon",
-    "time": "9:30 AM",
-    "name": "Kabaddi (Men) - Match 1 (SF 1: Brahmos vs Prithvi)",
-    "category": "Men",
-    "venue": "KPM Ground",
-    "rules": "7-5-7 format \u2022 7 players + 3 substitutes \u2022 Knockout",
-    "status": "Upcoming",
-    "liveScore": {
-        "teamA": "brahmos",
-        "teamB": "prithvi",
-        "scoreA": 0,
-        "scoreB": 0
-    },
-    "results": {
-        "first": null,
-        "second": null,
-        "third": null
-    }
-},
-{
-    "id": "sp-01b",
-    "day": 1,
-    "date": "30.11.2026",
-    "session": "FN",
-    "sessionLabel": "Forenoon",
-    "time": "10:15 AM",
-    "name": "Kabaddi (Men) - Match 2 (SF 2: Trishul vs Agni)",
-    "category": "Men",
-    "venue": "KPM Ground",
-    "rules": "7-5-7 format \u2022 7 players + 3 substitutes \u2022 Knockout",
-    "status": "Upcoming",
-    "liveScore": {
-        "teamA": "trishul",
-        "teamB": "agni",
-        "scoreA": 0,
-        "scoreB": 0
-    },
-    "results": {
-        "first": null,
-        "second": null,
-        "third": null
-    }
-},
-{
-    "id": "sp-01c",
-    "day": 1,
-    "date": "30.11.2026",
-    "session": "FN",
-    "sessionLabel": "Forenoon",
-    "time": "11:00 AM",
-    "name": "Kabaddi (Men) - Match 4 (3rd Place Clash)",
-    "category": "Men",
-    "venue": "KPM Ground",
-    "rules": "Decides 3rd Place Bronze Medal \u2022 Loser SF1 vs Loser SF2",
-    "status": "Upcoming",
-    "liveScore": {
-        "teamA": null,
-        "teamB": null,
-        "scoreA": 0,
-        "scoreB": 0
-    },
-    "results": {
-        "first": null,
-        "second": null,
-        "third": null
-    }
-},
-{
-    "id": "sp-01d",
-    "day": 1,
-    "date": "30.11.2026",
-    "session": "FN",
-    "sessionLabel": "Forenoon",
-    "time": "11:30 AM",
-    "name": "Kabaddi (Men) - Match 3 (GRAND FINAL)",
-    "category": "Men",
-    "venue": "KPM Ground",
-    "rules": "Decides 1st (Gold) & 2nd (Silver) \u2022 Winner SF1 vs Winner SF2",
-    "status": "Upcoming",
-    "liveScore": {
-        "teamA": null,
-        "teamB": null,
-        "scoreA": 0,
-        "scoreB": 0
-    },
-    "results": {
-        "first": null,
-        "second": null,
-        "third": null
-    }
-},
-{
-    "id": "sp-02a",
-    "day": 1,
-    "date": "30.11.2026",
-    "session": "FN",
-    "sessionLabel": "Forenoon",
-    "time": "9:30 AM",
-    "name": "Throwball (Women) - Match 1 (SF 1: Brahmos vs Prithvi)",
-    "category": "Women",
-    "venue": "RGU Ground",
-    "rules": "Knockout \u2022 Forenoon Session",
-    "status": "Upcoming",
-    "liveScore": {
-        "teamA": "brahmos",
-        "teamB": "prithvi",
-        "scoreA": 0,
-        "scoreB": 0
-    },
-    "results": {
-        "first": null,
-        "second": null,
-        "third": null
-    }
-},
-{
-    "id": "sp-02b",
-    "day": 1,
-    "date": "30.11.2026",
-    "session": "FN",
-    "sessionLabel": "Forenoon",
-    "time": "10:15 AM",
-    "name": "Throwball (Women) - Match 2 (SF 2: Trishul vs Agni)",
-    "category": "Women",
-    "venue": "RGU Ground",
-    "rules": "Knockout \u2022 Forenoon Session",
-    "status": "Upcoming",
-    "liveScore": {
-        "teamA": "trishul",
-        "teamB": "agni",
-        "scoreA": 0,
-        "scoreB": 0
-    },
-    "results": {
-        "first": null,
-        "second": null,
-        "third": null
-    }
-},
-{
-    "id": "sp-02c",
-    "day": 1,
-    "date": "30.11.2026",
-    "session": "FN",
-    "sessionLabel": "Forenoon",
-    "time": "11:00 AM",
-    "name": "Throwball (Women) - Match 4 (3rd Place Clash)",
-    "category": "Women",
-    "venue": "RGU Ground",
-    "rules": "Decides 3rd Place Bronze Medal \u2022 Loser SF1 vs Loser SF2",
-    "status": "Upcoming",
-    "liveScore": {
-        "teamA": null,
-        "teamB": null,
-        "scoreA": 0,
-        "scoreB": 0
-    },
-    "results": {
-        "first": null,
-        "second": null,
-        "third": null
-    }
-},
-{
-    "id": "sp-02d",
-    "day": 1,
-    "date": "30.11.2026",
-    "session": "FN",
-    "sessionLabel": "Forenoon",
-    "time": "11:30 AM",
-    "name": "Throwball (Women) - Match 3 (GRAND FINAL)",
-    "category": "Women",
-    "venue": "RGU Ground",
-    "rules": "Decides 1st (Gold) & 2nd (Silver) \u2022 Winner SF1 vs Winner SF2",
-    "status": "Upcoming",
-    "liveScore": {
-        "teamA": null,
-        "teamB": null,
-        "scoreA": 0,
-        "scoreB": 0
-    },
-    "results": {
-        "first": null,
-        "second": null,
-        "third": null
-    }
-},
   {
-    "id": "sp-03",
+    "id": "game-01",
+    "sno": 1,
+    "day": 1,
+    "date": "30.11.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "Kabaddi (Men)",
+    "category": "Men",
+    "venue": "KPM Ground",
+    "status": "Upcoming",
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null
+    }
+  },
+  {
+    "id": "game-02",
+    "sno": 2,
     "day": 1,
     "date": "30.11.2026",
     "session": "AN",
@@ -1559,8 +1392,14 @@ const EMBEDDED_SCHEDULE = [
     "time": "1:45 PM",
     "name": "Kabaddi (Women)",
     "category": "Women",
+    "venue": "KPM Ground",
     "status": "Upcoming",
-    "liveScore": null,
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
     "results": {
       "first": null,
       "second": null,
@@ -1568,7 +1407,8 @@ const EMBEDDED_SCHEDULE = [
     }
   },
   {
-    "id": "sp-04",
+    "id": "game-03",
+    "sno": 3,
     "day": 1,
     "date": "30.11.2026",
     "session": "AN",
@@ -1576,8 +1416,14 @@ const EMBEDDED_SCHEDULE = [
     "time": "1:45 PM",
     "name": "Volleyball (Men)",
     "category": "Men",
+    "venue": "RGU Ground",
     "status": "Upcoming",
-    "liveScore": null,
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
     "results": {
       "first": null,
       "second": null,
@@ -1585,33 +1431,23 @@ const EMBEDDED_SCHEDULE = [
     }
   },
   {
-    "id": "sp-05",
-    "day": 2,
-    "date": "01.12.2026",
+    "id": "game-04",
+    "sno": 4,
+    "day": 1,
+    "date": "30.11.2026",
     "session": "FN",
     "sessionLabel": "Forenoon",
     "time": "9:30 AM",
-    "name": "Chess (Men)",
-    "category": "Men",
-    "status": "Upcoming",
-    "liveScore": null,
-    "results": {
-      "first": null,
-      "second": null,
-      "third": null
-    }
-  },
-  {
-    "id": "sp-06",
-    "day": 2,
-    "date": "01.12.2026",
-    "session": "FN",
-    "sessionLabel": "Forenoon",
-    "time": "9:30 AM",
-    "name": "Carrom (Women)",
+    "name": "Throwball (Women)",
     "category": "Women",
+    "venue": "RGU Ground",
     "status": "Upcoming",
-    "liveScore": null,
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
     "results": {
       "first": null,
       "second": null,
@@ -1619,126 +1455,8 @@ const EMBEDDED_SCHEDULE = [
     }
   },
   {
-    "id": "sp-07",
-    "day": 2,
-    "date": "01.12.2026",
-    "session": "AN",
-    "sessionLabel": "Afternoon",
-    "time": "1:45 PM",
-    "name": "Carrom (Men)",
-    "category": "Men",
-    "status": "Upcoming",
-    "liveScore": null,
-    "results": {
-      "first": null,
-      "second": null,
-      "third": null
-    }
-  },
-  {
-    "id": "sp-08",
-    "day": 2,
-    "date": "01.12.2026",
-    "session": "AN",
-    "sessionLabel": "Afternoon",
-    "time": "1:45 PM",
-    "name": "Chess (Women)",
-    "category": "Women",
-    "status": "Upcoming",
-    "liveScore": null,
-    "results": {
-      "first": null,
-      "second": null,
-      "third": null
-    }
-  },
-  {
-    "id": "sp-09",
-    "day": 3,
-    "date": "02.12.2026",
-    "session": "FN",
-    "sessionLabel": "Forenoon",
-    "time": "9:30 AM",
-    "name": "Football 5's (Men)",
-    "category": "Men",
-    "status": "Upcoming",
-    "liveScore": null,
-    "results": {
-      "first": null,
-      "second": null,
-      "third": null
-    }
-  },
-  {
-    "id": "sp-10",
-    "day": 3,
-    "date": "02.12.2026",
-    "session": "FN",
-    "sessionLabel": "Forenoon",
-    "time": "9:30 AM",
-    "name": "Badminton (Men)",
-    "category": "Men",
-    "status": "Upcoming",
-    "liveScore": null,
-    "results": {
-      "first": null,
-      "second": null,
-      "third": null
-    }
-  },
-  {
-    "id": "sp-11",
-    "day": 3,
-    "date": "02.12.2026",
-    "session": "FN",
-    "sessionLabel": "Forenoon",
-    "time": "9:30 AM",
-    "name": "Badminton (Women)",
-    "category": "Women",
-    "status": "Upcoming",
-    "liveScore": null,
-    "results": {
-      "first": null,
-      "second": null,
-      "third": null
-    }
-  },
-  {
-    "id": "sp-12",
-    "day": 3,
-    "date": "02.12.2026",
-    "session": "FN",
-    "sessionLabel": "Forenoon",
-    "time": "9:30 AM",
-    "name": "Badminton (Mixed)",
-    "category": "Mixed",
-    "status": "Upcoming",
-    "liveScore": null,
-    "results": {
-      "first": null,
-      "second": null,
-      "third": null
-    }
-  },
-  {
-    "id": "sp-13",
-    "day": 3,
-    "date": "02.12.2026",
-    "session": "AN",
-    "sessionLabel": "Afternoon",
-    "time": "1:45 PM",
-    "name": "Cricket (Men)",
-    "category": "Men",
-    "status": "Upcoming",
-    "liveScore": null,
-    "results": {
-      "first": null,
-      "second": null,
-      "third": null
-    }
-  },
-  {
-    "id": "sp-14",
+    "id": "game-05",
+    "sno": 5,
     "day": 4,
     "date": "03.12.2026",
     "session": "FN",
@@ -1746,8 +1464,14 @@ const EMBEDDED_SCHEDULE = [
     "time": "9:30 AM",
     "name": "Tennikoit (Women)",
     "category": "Women",
+    "venue": "RGU Ground",
     "status": "Upcoming",
-    "liveScore": null,
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
     "results": {
       "first": null,
       "second": null,
@@ -1755,7 +1479,8 @@ const EMBEDDED_SCHEDULE = [
     }
   },
   {
-    "id": "sp-15",
+    "id": "game-06",
+    "sno": 6,
     "day": 4,
     "date": "03.12.2026",
     "session": "AN",
@@ -1763,8 +1488,14 @@ const EMBEDDED_SCHEDULE = [
     "time": "1:45 PM",
     "name": "Kho-Kho (Women)",
     "category": "Women",
+    "venue": "KPM Ground",
     "status": "Upcoming",
-    "liveScore": null,
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
     "results": {
       "first": null,
       "second": null,
@@ -1772,16 +1503,239 @@ const EMBEDDED_SCHEDULE = [
     }
   },
   {
-    "id": "sp-16",
+    "id": "game-07",
+    "sno": 7,
+    "day": 3,
+    "date": "02.12.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "Football 5's (Men)",
+    "category": "Men",
+    "venue": "KPM Ground",
+    "status": "Upcoming",
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null
+    }
+  },
+  {
+    "id": "game-08",
+    "sno": 8,
+    "day": 3,
+    "date": "02.12.2026",
+    "session": "AN",
+    "sessionLabel": "Afternoon",
+    "time": "1:45 PM",
+    "name": "Cricket (Men)",
+    "category": "Men",
+    "venue": "Main Cricket Ground",
+    "status": "Upcoming",
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null
+    }
+  },
+  {
+    "id": "game-09",
+    "sno": 9,
+    "day": 3,
+    "date": "02.12.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "Badminton (Men)",
+    "category": "Men",
+    "venue": "Indoor Badminton Court",
+    "status": "Upcoming",
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null
+    }
+  },
+  {
+    "id": "game-10",
+    "sno": 10,
+    "day": 3,
+    "date": "02.12.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "Badminton (Women)",
+    "category": "Women",
+    "venue": "Indoor Badminton Court",
+    "status": "Upcoming",
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null
+    }
+  },
+  {
+    "id": "game-11",
+    "sno": 11,
+    "day": 3,
+    "date": "02.12.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "Badminton (Mixed Doubles)",
+    "category": "Combined",
+    "venue": "Indoor Badminton Court",
+    "status": "Upcoming",
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null
+    }
+  },
+  {
+    "id": "game-12",
+    "sno": 12,
+    "day": 2,
+    "date": "01.12.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "Chess (Men)",
+    "category": "Men",
+    "venue": "Indoor Sports Arena",
+    "status": "Upcoming",
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null
+    }
+  },
+  {
+    "id": "game-13",
+    "sno": 13,
+    "day": 2,
+    "date": "01.12.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "Carrom (Women)",
+    "category": "Women",
+    "venue": "Indoor Sports Arena",
+    "status": "Upcoming",
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null
+    }
+  },
+  {
+    "id": "game-14",
+    "sno": 14,
+    "day": 2,
+    "date": "01.12.2026",
+    "session": "AN",
+    "sessionLabel": "Afternoon",
+    "time": "1:45 PM",
+    "name": "Carrom (Men)",
+    "category": "Men",
+    "venue": "Indoor Sports Arena",
+    "status": "Upcoming",
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null
+    }
+  },
+  {
+    "id": "game-15",
+    "sno": 15,
+    "day": 2,
+    "date": "01.12.2026",
+    "session": "AN",
+    "sessionLabel": "Afternoon",
+    "time": "1:45 PM",
+    "name": "Chess (Women)",
+    "category": "Women",
+    "venue": "Indoor Sports Arena",
+    "status": "Upcoming",
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null
+    }
+  },
+  {
+    "id": "game-16",
+    "sno": 16,
     "day": 5,
     "date": "04.12.2026",
     "session": "FN",
     "sessionLabel": "Forenoon",
     "time": "9:30 AM",
-    "name": "Athletics (Men and Women)",
-    "category": "Athletics",
+    "name": "Athletics (Men & Women)",
+    "category": "Combined",
+    "venue": "Main Stadium Track",
     "status": "Upcoming",
-    "liveScore": null,
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
     "results": {
       "first": null,
       "second": null,
@@ -1789,6 +1743,7 @@ const EMBEDDED_SCHEDULE = [
     }
   }
 ];
+
 const EMBEDDED_STATE = {
   "pointsSettings": {
     "first": 5,
@@ -4990,75 +4945,6 @@ class ImpulseApp {
             </button>
           </form>
         </div>
-        <!-- 3. ADD CUSTOM FIXTURE / MATCH TOOL -->
-        <div class="glass-card rounded-2xl p-4 border border-white/15 bg-white/5 space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="font-sports font-black text-xs sm:text-sm text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
-              <span>➕ Add New Custom Fixture / Ground Match</span>
-            </h3>
-            <span class="text-[9px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded font-mono">ON-THE-FLY</span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5">
-            <div>
-              <label class="block text-[10px] text-slate-300 font-medium mb-1">Sport / Match Name *</label>
-              <input id="admin-new-match-name" type="text" placeholder="e.g. Kabaddi (Men) - Round 2" class="w-full bg-slate-900 border border-white/20 rounded-lg p-2 text-xs text-white" />
-            </div>
-
-            <div>
-              <label class="block text-[10px] text-slate-300 font-medium mb-1">Venue / Ground</label>
-              <input id="admin-new-match-venue" type="text" placeholder="e.g. KPM Ground" value="KPM Ground" class="w-full bg-slate-900 border border-white/20 rounded-lg p-2 text-xs text-white" />
-            </div>
-
-            <div>
-              <label class="block text-[10px] text-slate-300 font-medium mb-1">Scheduled Time</label>
-              <input id="admin-new-match-time" type="text" placeholder="e.g. 10:30 AM" value="9:30 AM" class="w-full bg-slate-900 border border-white/20 rounded-lg p-2 text-xs text-white" />
-            </div>
-
-            <div>
-              <label class="block text-[10px] text-slate-300 font-medium mb-1">Category</label>
-              <select id="admin-new-match-cat" class="w-full bg-slate-900 border border-white/20 rounded-lg p-2 text-xs text-white">
-                <option value="Men">Men</option>
-                <option value="Women">Women</option>
-                <option value="Combined">Combined</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-[10px] text-slate-300 font-medium mb-1">Competing House A</label>
-              <select id="admin-new-match-teamA" class="w-full bg-slate-900 border border-white/20 rounded-lg p-2 text-xs text-white">
-                <option value="">TBD / Winner</option>
-                <option value="brahmos">BRAHMOS</option>
-                <option value="prithvi">PRITHVI</option>
-                <option value="trishul">TRISHUL</option>
-                <option value="agni">AGNI</option>
-              </select>
-            </div>
-
-            <div>
-              <label class="block text-[10px] text-slate-300 font-medium mb-1">Competing House B</label>
-              <select id="admin-new-match-teamB" class="w-full bg-slate-900 border border-white/20 rounded-lg p-2 text-xs text-white">
-                <option value="">TBD / Winner</option>
-                <option value="brahmos">BRAHMOS</option>
-                <option value="prithvi">PRITHVI</option>
-                <option value="trishul">TRISHUL</option>
-                <option value="agni">AGNI</option>
-              </select>
-            </div>
-          </div>
-
-          <button 
-            type="button" 
-            onclick="app.handleAdminAddNewMatch()" 
-            class="w-full py-2 bg-slate-800 hover:bg-slate-700 text-amber-300 font-sports font-bold text-xs uppercase tracking-wider rounded-lg border border-amber-400/30 transition-all flex items-center justify-center gap-1.5"
-          >
-            <span>➕ Create & Add Match to Live Schedule</span>
-          </button>
-        </div>
-
-
         <div class="glass-card rounded-2xl p-4 border border-white/10 space-y-3">
           <h2 class="font-sports font-bold text-sm text-white uppercase tracking-wider flex items-center gap-1.5">
             ${ICONS.settings}

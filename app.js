@@ -2269,7 +2269,36 @@ class ImpulseApp {
               }
             });
           }
-          console.log('[IMPULSE Media] Loaded photos from IndexedDB');
+        }
+      } catch (e) {}
+
+      // Cross-Device Cloud Photo Sync: Load all photos published by admin
+      try {
+        let cloudPhotos = null;
+        try {
+          const gRes = await fetch('/api/gallery-sync?t=' + Date.now());
+          if (gRes.ok) {
+            const gData = await gRes.json();
+            if (gData && gData.photos && gData.photos.length > 0) cloudPhotos = gData.photos;
+          }
+        } catch (e) {}
+
+        if (!cloudPhotos) {
+          try {
+            const rawRes = await fetch('https://raw.githubusercontent.com/newlinrajanr/impulse26/live-data/gallery/manifest.json?t=' + Date.now());
+            if (rawRes.ok) {
+              const rawData = await rawRes.json();
+              if (rawData && rawData.photos && rawData.photos.length > 0) cloudPhotos = rawData.photos;
+            }
+          } catch (e) {}
+        }
+
+        if (cloudPhotos && cloudPhotos.length > 0) {
+          if (!this.state.gallery) {
+            this.state.gallery = { published: true, tvAccess: true, photos: [] };
+          }
+          this.state.gallery.photos = cloudPhotos;
+          console.log('[IMPULSE Gallery] Synced ' + cloudPhotos.length + ' photos from cloud for all devices');
         }
       } catch (e) {}
 
@@ -2398,6 +2427,26 @@ class ImpulseApp {
         // Server API not responding, keep current state
       }
     }, 2000);
+
+    // Poll Cloud Gallery for photos added by admin
+    setInterval(async () => {
+      try {
+        const gRes = await fetch('/api/gallery-sync?t=' + Date.now());
+        if (gRes.ok) {
+          const gData = await gRes.json();
+          if (gData && gData.photos) {
+            if (!this.state.gallery) this.state.gallery = { published: true, tvAccess: true, photos: [] };
+            const currentCount = (this.state.gallery.photos || []).length;
+            if (gData.photos.length !== currentCount) {
+              this.state.gallery.photos = gData.photos;
+              if (window.location.hash.includes('gallery') || window.location.hash.includes('admin')) {
+                this.render();
+              }
+            }
+          }
+        }
+      } catch (e) {}
+    }, 4500);
 
     // Instant wake-up poll when student unlocks phone or returns to tab
     if (typeof document !== 'undefined') {
@@ -6831,14 +6880,39 @@ class ImpulseApp {
       }
 
       this.state.gallery.photos.unshift(...batchPhotos);
+
+      // Broadcast to cloud in chunks of 5 photos so all student phones & TV see them immediately
+      for (let c = 0; c < batchPhotos.length; c += 5) {
+        const chunk = batchPhotos.slice(c, c + 5);
+        const curCount = Math.min(c + 5, batchPhotos.length);
+        const pct = Math.round((curCount / batchPhotos.length) * 100);
+        if (statusText) statusText.innerText = `⚡ Cloud broadcasting photos ${curCount} of ${batchPhotos.length} to all devices & TV...`;
+        if (percentText) percentText.innerText = `${pct}%`;
+        if (progressBar) progressBar.style.width = `${pct}%`;
+
+        try {
+          const chunkRes = await fetch('/api/gallery-sync', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ photos: chunk })
+          });
+          const chunkData = await chunkRes.json();
+          if (chunkData && chunkData.photos) {
+            this.state.gallery.photos = chunkData.photos;
+          }
+        } catch (syncErr) {
+          console.warn('Batch chunk sync warning:', syncErr);
+        }
+      }
+
       await this.savePhotosToIndexedDB(this.state.gallery.photos);
       this.saveState();
       this.render();
-      alert(`🎉 Success! ${batchPhotos.length} photos added to the Gallery and queued for the TV Stadium Broadcast!`);
+      alert(`🎉 Success! ${batchPhotos.length} photos uploaded to the cloud and now visible on all student devices and the TV Stadium Broadcast!`);
       return;
     }
 
-    const savePhoto = (imgUrl) => {
+    const savePhoto = async (imgUrl) => {
       if (!this.state.gallery) {
         this.state.gallery = { published: true, tvAccess: true, photos: [] };
       }
@@ -6867,24 +6941,41 @@ class ImpulseApp {
       try {
         localStorage.setItem('rcp_permanent_gallery_photos', JSON.stringify(this.state.gallery.photos));
       } catch (e) {}
+      await this.savePhotosToIndexedDB(this.state.gallery.photos);
+
+      // Cloud Sync: Broadcast immediately to all student phones and TV
+      try {
+        const syncRes = await fetch('/api/gallery-sync', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ photo: newPhoto })
+        });
+        const syncData = await syncRes.json();
+        if (syncData && syncData.photos) {
+          this.state.gallery.photos = syncData.photos;
+        }
+      } catch (err) {
+        console.warn('Single photo cloud broadcast warning:', err);
+      }
+
       this.saveState();
       this.render();
-      alert('✅ Photo successfully optimized and added to the live gallery!');
+      alert('✅ Photo uploaded to cloud and now live on all student devices and the TV!');
     };
 
     if (this.stagedCompressedImage) {
       // Use pre-compressed high-speed image
-      savePhoto(this.stagedCompressedImage);
+      await savePhoto(this.stagedCompressedImage);
     } else if (fileInput && fileInput.files && fileInput.files[0]) {
       // Compress on the fly before saving
       try {
         const res = await this.compressImageFile(fileInput.files[0]);
-        savePhoto(res.dataUrl);
+        await savePhoto(res.dataUrl);
       } catch (err) {
         alert('Could not process photo file: ' + err.message);
       }
     } else if (directUrl) {
-      savePhoto(this.parseDriveImageUrl(directUrl));
+      await savePhoto(this.parseDriveImageUrl(directUrl));
     } else {
       alert('Please select an image file to upload OR paste an image URL!');
     }

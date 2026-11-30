@@ -584,13 +584,55 @@
       } catch (e) {}
     }
 
+    // Gallery Cross-Device Live Cloud Sync
+    function pollGalleryPhotos() {
+      var url = '/api/gallery-sync?t=' + Date.now();
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', url, true);
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState === 4) {
+          if (xhr.status === 200) {
+            try {
+              var data = JSON.parse(xhr.responseText);
+              if (data && data.photos && data.photos.length > 0) {
+                if (!liveState.gallery) liveState.gallery = { published: true, tvAccess: true, photos: [] };
+                liveState.gallery.photos = data.photos;
+              }
+            } catch (e) {}
+          } else {
+            fetchRawGalleryFallback();
+          }
+        }
+      };
+      xhr.send();
+    }
+
+    function fetchRawGalleryFallback() {
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', 'https://raw.githubusercontent.com/newlinrajanr/impulse26/live-data/gallery/manifest.json?t=' + Date.now(), true);
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState === 4 && xhr.status === 200) {
+          try {
+            var data = JSON.parse(xhr.responseText);
+            if (data && data.photos && data.photos.length > 0) {
+              if (!liveState.gallery) liveState.gallery = { published: true, tvAccess: true, photos: [] };
+              liveState.gallery.photos = data.photos;
+            }
+          } catch (e) {}
+        }
+      };
+      xhr.send();
+    }
+
     // Boot
     renderLeaderboard();
     renderMatches();
     renderSquads();
     startSlideCycle();
     setupKeepAwake();
+    pollGalleryPhotos();
     setInterval(pollLiveState, 3500);
+    setInterval(pollGalleryPhotos, 5000);
   </script>
 </body>
 </html>

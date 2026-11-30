@@ -1961,84 +1961,164 @@ const EMBEDDED_STATE = {
     "driveFolderId": "1RhhyqoE40mMMEubob-2hb_nIwtciHAux",
     "photos": [
       {
-        "id": "drive-1w2c-bYp1bBFV4TnM1eTKdES5Anc4Djdd",
-        "event": "Kabaddi Boys Team",
+        "id": "drive-1Q2GBP4dXgAvGnd6fSjWMBMjh8yQI1dyt",
+        "event": "KABADI GIRLS PRITHVI",
         "category": "Kabaddi",
-        "caption": "TEAM TRISHUL - KABADDI BOYS TEAM",
-        "url": "https://lh3.googleusercontent.com/d/1w2c-bYp1bBFV4TnM1eTKdES5Anc4Djdd=w1920",
+        "caption": "KABADI GIRLS PRITHVI",
+        "url": "https://lh3.googleusercontent.com/d/1Q2GBP4dXgAvGnd6fSjWMBMjh8yQI1dyt=w1920",
         "published": true,
         "showInTv": true,
-        "timestamp": 1764500000003
-      },
-      {
-        "id": "drive-1jgCOMSyT0HnWB3eY1iycyKQGwv5WjuU3",
-        "event": "Throwball Girls Team",
-        "category": "Throwball",
-        "caption": "TEAM TRISHUL - THROWBALL GIRLS TEAM",
-        "url": "https://lh3.googleusercontent.com/d/1jgCOMSyT0HnWB3eY1iycyKQGwv5WjuU3=w1920",
-        "published": true,
-        "showInTv": true,
-        "timestamp": 1764500000008
-      },
-      {
-        "id": "drive-1soHCVI1AKDC-NWEUy0ZugZPBB4_Jn9te",
-        "event": "Kabaddi Boys Team",
-        "category": "Kabaddi",
-        "caption": "TEAM BRAHMOS - KABADDI BOYS TEAM",
-        "url": "https://lh3.googleusercontent.com/d/1soHCVI1AKDC-NWEUy0ZugZPBB4_Jn9te=w1920",
-        "published": true,
-        "showInTv": true,
-        "timestamp": 1764500000002
-      },
-      {
-        "id": "drive-1hp1jXguDwGWMdR8tAJ1y16umTwJJaFkK",
-        "event": "Kabaddi Boys Team",
-        "category": "Kabaddi",
-        "caption": "TEAM AGNI - KABADDI BOYS TEAM",
-        "url": "https://lh3.googleusercontent.com/d/1hp1jXguDwGWMdR8tAJ1y16umTwJJaFkK=w1920",
-        "published": true,
-        "showInTv": true,
-        "timestamp": 1764500000001
-      },
-      {
-        "id": "drive-1zG0tlc-o1-HJSAlw7dObFa493CpdhtNp",
-        "event": "Kabaddi Boys Team",
-        "category": "Kabaddi",
-        "caption": "TEAM PRITHVI - KABADDI BOYS TEAM",
-        "url": "https://lh3.googleusercontent.com/d/1zG0tlc-o1-HJSAlw7dObFa493CpdhtNp=w1920",
-        "published": true,
-        "showInTv": true,
-        "timestamp": 1764500000004
-      },
-      {
-        "id": "drive-1tXyLtEjKvMukqzdDikrUMSrFfRldiUQY",
-        "event": "Throwball Girls Team",
-        "category": "Throwball",
-        "caption": "TEAM BRAHMOS - THROWBALL GIRLS TEAM",
-        "url": "https://lh3.googleusercontent.com/d/1tXyLtEjKvMukqzdDikrUMSrFfRldiUQY=w1920",
-        "published": true,
-        "showInTv": true,
-        "timestamp": 1764500000006
-      },
-      {
-        "id": "drive-1gh9BVY_tMHZYDgTDLp8v2FR-2oaUULMg",
-        "event": "Throwball Girls Team",
-        "category": "Throwball",
-        "caption": "TEAM AGNI - THROWBALL GIRLS TEAM",
-        "url": "https://lh3.googleusercontent.com/d/1gh9BVY_tMHZYDgTDLp8v2FR-2oaUULMg=w1920",
-        "published": true,
-        "showInTv": true,
-        "timestamp": 1764500000005
+        "timestamp": 1796038091692
       },
       {
         "id": "drive-1AvJ9dXtEOhky0BB6CMCaE33zPFh26T8f",
-        "event": "Throwball Girls Team",
+        "event": "THROWBALL PRITHVI",
         "category": "Throwball",
-        "caption": "TEAM PRITHVI - THROWBALL GIRLS TEAM",
+        "caption": "THROWBALL PRITHVI",
         "url": "https://lh3.googleusercontent.com/d/1AvJ9dXtEOhky0BB6CMCaE33zPFh26T8f=w1920",
         "published": true,
         "showInTv": true,
-        "timestamp": 1764500000007
+        "timestamp": 1796038091698
+      },
+      {
+        "id": "drive-1gh9BVY_tMHZYDgTDLp8v2FR-2oaUULMg",
+        "event": "THROWBALL AGNI",
+        "category": "Throwball",
+        "caption": "THROWBALL AGNI",
+        "url": "https://lh3.googleusercontent.com/d/1gh9BVY_tMHZYDgTDLp8v2FR-2oaUULMg=w1920",
+        "published": true,
+        "showInTv": true,
+        "timestamp": 1796038091696
+      },
+      {
+        "id": "drive-18dd-PUx6sH6viz2MPHu8KThLVLK59BoR",
+        "event": "KABADI GIRLS AGNI",
+        "category": "Kabaddi",
+        "caption": "KABADI GIRLS AGNI",
+        "url": "https://lh3.googleusercontent.com/d/18dd-PUx6sH6viz2MPHu8KThLVLK59BoR=w1920",
+        "published": true,
+        "showInTv": true,
+        "timestamp": 1796038091690
+      },
+      {
+        "id": "drive-1hp1jXguDwGWMdR8tAJ1y16umTwJJaFkK",
+        "event": "KABADDI AGNI",
+        "category": "Kabaddi",
+        "caption": "KABADDI AGNI",
+        "url": "https://lh3.googleusercontent.com/d/1hp1jXguDwGWMdR8tAJ1y16umTwJJaFkK=w1920",
+        "published": true,
+        "showInTv": true,
+        "timestamp": 1796038091687
+      },
+      {
+        "id": "drive-1ROdImDfzqrB-_xx7JpqAr6AEhtlfxTOH",
+        "event": "KABADI GIRLS BRAHMOS",
+        "category": "Kabaddi",
+        "caption": "KABADI GIRLS BRAHMOS",
+        "url": "https://lh3.googleusercontent.com/d/1ROdImDfzqrB-_xx7JpqAr6AEhtlfxTOH=w1920",
+        "published": true,
+        "showInTv": true,
+        "timestamp": 1796038091691
+      },
+      {
+        "id": "drive-1zG0tlc-o1-HJSAlw7dObFa493CpdhtNp",
+        "event": "KABADI PRITHVI",
+        "category": "Kabaddi",
+        "caption": "KABADI PRITHVI",
+        "url": "https://lh3.googleusercontent.com/d/1zG0tlc-o1-HJSAlw7dObFa493CpdhtNp=w1920",
+        "published": true,
+        "showInTv": true,
+        "timestamp": 1796038091694
+      },
+      {
+        "id": "drive-1jgCOMSyT0HnWB3eY1iycyKQGwv5WjuU3",
+        "event": "THROWBALL TRISHUL",
+        "category": "Throwball",
+        "caption": "THROWBALL TRISHUL",
+        "url": "https://lh3.googleusercontent.com/d/1jgCOMSyT0HnWB3eY1iycyKQGwv5WjuU3=w1920",
+        "published": true,
+        "showInTv": true,
+        "timestamp": 1796038091699
+      },
+      {
+        "id": "drive-1WNSx1yEua7GTJ1p9ljwkcjYBWkf1-IK8",
+        "event": "TRISHUL VOLLEYBALL BOYS",
+        "category": "Sports Meet",
+        "caption": "TRISHUL VOLLEYBALL BOYS",
+        "url": "https://lh3.googleusercontent.com/d/1WNSx1yEua7GTJ1p9ljwkcjYBWkf1-IK8=w1920",
+        "published": true,
+        "showInTv": true,
+        "timestamp": 1796038091700
+      },
+      {
+        "id": "drive-1tXyLtEjKvMukqzdDikrUMSrFfRldiUQY",
+        "event": "THROWBALL BRAHMOS",
+        "category": "Throwball",
+        "caption": "THROWBALL BRAHMOS",
+        "url": "https://lh3.googleusercontent.com/d/1tXyLtEjKvMukqzdDikrUMSrFfRldiUQY=w1920",
+        "published": true,
+        "showInTv": true,
+        "timestamp": 1796038091697
+      },
+      {
+        "id": "drive-1w2c-bYp1bBFV4TnM1eTKdES5Anc4Djdd",
+        "event": "KABADDI TRISHUL",
+        "category": "Kabaddi",
+        "caption": "KABADDI TRISHUL",
+        "url": "https://lh3.googleusercontent.com/d/1w2c-bYp1bBFV4TnM1eTKdES5Anc4Djdd=w1920",
+        "published": true,
+        "showInTv": true,
+        "timestamp": 1796038091689
+      },
+      {
+        "id": "drive-1soHCVI1AKDC-NWEUy0ZugZPBB4_Jn9te",
+        "event": "KABADDI BRAHMOS",
+        "category": "Kabaddi",
+        "caption": "KABADDI BRAHMOS",
+        "url": "https://lh3.googleusercontent.com/d/1soHCVI1AKDC-NWEUy0ZugZPBB4_Jn9te=w1920",
+        "published": true,
+        "showInTv": true,
+        "timestamp": 1796038091688
+      },
+      {
+        "id": "drive-118eeN19JiUbl1jdkU0r6VIO9SvICHc_s",
+        "event": "KABADI GIRLS TRISHUL",
+        "category": "Kabaddi",
+        "caption": "KABADI GIRLS TRISHUL",
+        "url": "https://lh3.googleusercontent.com/d/118eeN19JiUbl1jdkU0r6VIO9SvICHc_s=w1920",
+        "published": true,
+        "showInTv": true,
+        "timestamp": 1796038091693
+      },
+      {
+        "id": "drive-1SHoljKHrNO29Vi8KI7t9AIk6z_hwUi1R",
+        "event": "BHRAMOS VOLLEYBALL BOYS",
+        "category": "Sports Meet",
+        "caption": "BHRAMOS VOLLEYBALL BOYS",
+        "url": "https://lh3.googleusercontent.com/d/1SHoljKHrNO29Vi8KI7t9AIk6z_hwUi1R=w1920",
+        "published": true,
+        "showInTv": true,
+        "timestamp": 1796038091686
+      },
+      {
+        "id": "drive-1C4x_9YxxnyF55VPjl1UtKMtadD-daSs9",
+        "event": "PRITHVI VOLLEYBALL BOYS",
+        "category": "Sports Meet",
+        "caption": "PRITHVI VOLLEYBALL BOYS",
+        "url": "https://lh3.googleusercontent.com/d/1C4x_9YxxnyF55VPjl1UtKMtadD-daSs9=w1920",
+        "published": true,
+        "showInTv": true,
+        "timestamp": 1796038091695
+      },
+      {
+        "id": "drive-1rh7pTMJ4ciKUcQKVvCtTaIBpyvdQQSFW",
+        "event": "AGNI VOLLEYBALL BOYS",
+        "category": "Sports Meet",
+        "caption": "AGNI VOLLEYBALL BOYS",
+        "url": "https://lh3.googleusercontent.com/d/1rh7pTMJ4ciKUcQKVvCtTaIBpyvdQQSFW=w1920",
+        "published": true,
+        "showInTv": true,
+        "timestamp": 1796038091685
       }
     ]
   },
@@ -2800,10 +2880,6 @@ class ImpulseApp {
           this.state.gallery.photos = cloudPhotos;
           console.log('[IMPULSE Gallery] Synced ' + cloudPhotos.length + ' photos from cloud for all devices');
         }
-        if (gData && gData.driveFolderId) {
-          if (!this.state.gallery) this.state.gallery = { published: true, tvAccess: true, photos: [] };
-          this.state.gallery.driveFolderId = gData.driveFolderId;
-        }
       } catch (e) {}
 
       if (!this.state.gallery) {
@@ -3326,6 +3402,11 @@ class ImpulseApp {
       if (this.tvSlideIndex >= 2 && this.tvSlideIndex <= 5) {
         this.startTvRosterScroll();
       }
+      if (this.tvSlideIndex === 6) {
+        this.startTvPhotoShuffleTimer();
+      } else {
+        this.stopTvPhotoShuffleTimer();
+      }
       if (this.tvSlideIndex === 7) {
         setTimeout(() => {
           this.initTvVideoPlayback();
@@ -3814,6 +3895,7 @@ class ImpulseApp {
       this.tvRosterTimer = null;
     }
 
+    this.stopTvPhotoShuffleTimer();
     // Release Screen Wake Lock
     this.releaseWakeLock();
 
@@ -3924,6 +4006,11 @@ class ImpulseApp {
       this.tvRosterTimer = null;
     }
     this.tvSlideIndex = idx;
+    if (idx === 6) {
+      this.startTvPhotoShuffleTimer();
+    } else {
+      this.stopTvPhotoShuffleTimer();
+    }
     this.scheduleNextTvSlide();
     this.render();
   }
@@ -6681,18 +6768,116 @@ class ImpulseApp {
     return list;
   }
 
+  startTvPhotoShuffleTimer() {
+    this.stopTvPhotoShuffleTimer();
+    this.tvPhotoShuffleTimer = setInterval(() => {
+      this.nextTvPhoto();
+    }, 3500);
+  }
+
+  stopTvPhotoShuffleTimer() {
+    if (this.tvPhotoShuffleTimer) {
+      clearInterval(this.tvPhotoShuffleTimer);
+      this.tvPhotoShuffleTimer = null;
+    }
+  }
+
+  nextTvPhoto(event) {
+    if (event) event.stopPropagation();
+    const photos = this.getTvPhotos();
+    if (!photos || photos.length === 0) return;
+    this.tvGalleryPhotoIndex = ((this.tvGalleryPhotoIndex || 0) + 1) % photos.length;
+    this.updateTvGalleryPhotoDOM();
+  }
+
+  prevTvPhoto(event) {
+    if (event) event.stopPropagation();
+    const photos = this.getTvPhotos();
+    if (!photos || photos.length === 0) return;
+    this.tvGalleryPhotoIndex = ((this.tvGalleryPhotoIndex || 0) - 1 + photos.length) % photos.length;
+    this.updateTvGalleryPhotoDOM();
+  }
+
+  updateTvGalleryPhotoDOM() {
+    const photos = this.getTvPhotos();
+    if (!photos || photos.length === 0) return;
+    const photo = photos[this.tvGalleryPhotoIndex % photos.length];
+    if (!photo) return;
+
+    const img = document.getElementById('tvGalleryImg');
+    const counter = document.getElementById('tvGalleryCounter');
+    const eventEl = document.getElementById('tvGalleryEvent');
+    const captionEl = document.getElementById('tvGalleryCaption');
+    const catEl = document.getElementById('tvGalleryCategory');
+
+    if (!img) {
+      this.render();
+      return;
+    }
+
+    img.style.opacity = '0.2';
+    setTimeout(() => {
+      img.src = photo.url;
+      img.alt = photo.event;
+      img.style.opacity = '1';
+      if (counter) counter.innerText = `PHOTO ${(this.tvGalleryPhotoIndex % photos.length) + 1} OF ${photos.length}`;
+      if (eventEl) eventEl.innerText = photo.event || '';
+      if (captionEl) {
+        if (photo.caption) {
+          captionEl.innerText = photo.caption;
+          captionEl.style.display = 'block';
+        } else {
+          captionEl.style.display = 'none';
+        }
+      }
+      if (catEl) {
+        const isMedia = photo.category && photo.category.toLowerCase().includes('media');
+        catEl.innerText = isMedia ? '📢 MEDIA ANNOUNCEMENT' : (photo.category || 'Sports');
+      }
+    }, 150);
+  }
+
   renderTvSlideGallery() {
     const photos = this.getTvPhotos();
     if (!photos || photos.length === 0) return '';
-    const photo = photos[this.tvGalleryPhotoIndex % photos.length];
+    const curIdx = (this.tvGalleryPhotoIndex || 0) % photos.length;
+    const photo = photos[curIdx];
     return `
       <div class="w-full max-w-5xl h-full flex flex-col justify-center items-center animate-in fade-in zoom-in-95 duration-500">
         <div class="relative w-full h-[66vh] max-h-[620px] rounded-3xl overflow-hidden border-2 border-amber-500/50 shadow-[0_0_60px_rgba(0,0,0,0.95)] bg-black/90 flex items-center justify-center group">
           <img 
+            id="tvGalleryImg"
             src="${photo.url}" 
             alt="${photo.event}" 
-            class="w-full h-full object-contain filter drop-shadow-2xl" 
+            class="w-full h-full object-contain filter drop-shadow-2xl transition-opacity duration-300" 
           />
+
+          <!-- Photo Counter & Shuffle Indicator -->
+          <div class="absolute top-4 left-4 z-20 flex items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-black/80 border border-amber-500/60 text-amber-400 font-sports font-extrabold text-[11px] tracking-wider uppercase shadow-lg flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+              <span id="tvGalleryCounter">PHOTO ${curIdx + 1} OF ${photos.length}</span>
+            </span>
+            <span class="px-2.5 py-1 rounded-full bg-black/70 border border-white/20 text-slate-300 font-sports text-[10px] tracking-wider uppercase">
+              ⚡ AUTO-SHUFFLE 3.5S
+            </span>
+          </div>
+
+          <!-- Manual Navigation Arrows (Touch & Mouse) -->
+          <button 
+            onclick="app.prevTvPhoto(event)" 
+            title="Previous Photo"
+            class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/70 hover:bg-black/90 border border-white/30 text-white font-black text-lg flex items-center justify-center shadow-2xl active:scale-90 transition-all opacity-80 hover:opacity-100"
+          >
+            ◀
+          </button>
+          <button 
+            onclick="app.nextTvPhoto(event)" 
+            title="Next Photo"
+            class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/70 hover:bg-black/90 border border-white/30 text-white font-black text-lg flex items-center justify-center shadow-2xl active:scale-90 transition-all opacity-80 hover:opacity-100"
+          >
+            ▶
+          </button>
 
           <!-- Downside Event Highlight Banner (Requested: mention event downside) -->
           <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black via-black/85 to-transparent p-6 sm:p-8 pt-16 text-left">
@@ -6700,14 +6885,14 @@ class ImpulseApp {
               <span class="px-3.5 py-1 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-sports font-black text-xs uppercase tracking-wider shadow">
                 📸 STADIUM MOMENTS
               </span>
-              <span class="px-3 py-1 rounded-full font-sports font-bold text-xs uppercase tracking-wider backdrop-blur-md ${photo.category && photo.category.toLowerCase().includes('media') ? 'bg-sky-400 text-slate-950 font-black' : 'bg-white/20 text-white'}">
+              <span id="tvGalleryCategory" class="px-3 py-1 rounded-full font-sports font-bold text-xs uppercase tracking-wider backdrop-blur-md ${photo.category && photo.category.toLowerCase().includes('media') ? 'bg-sky-400 text-slate-950 font-black' : 'bg-white/20 text-white'}">
                 ${photo.category && photo.category.toLowerCase().includes('media') ? '📢 MEDIA ANNOUNCEMENT' : (photo.category || 'Sports')}
               </span>
             </div>
-            <h2 class="font-sports font-black text-2xl sm:text-4xl text-white tracking-wide uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
+            <h2 id="tvGalleryEvent" class="font-sports font-black text-2xl sm:text-4xl text-white tracking-wide uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
               ${photo.event}
             </h2>
-            ${photo.caption ? `<p class="text-sm sm:text-base text-amber-200/90 font-medium mt-1 font-sports">${photo.caption}</p>` : ''}
+            <p id="tvGalleryCaption" class="text-sm sm:text-base text-amber-200/90 font-medium mt-1 font-sports" style="${photo.caption ? '' : 'display:none;'}">${photo.caption || ''}</p>
             <div class="text-xs text-slate-400 font-sports mt-2">
               Rathinam College of Physiotherapy &bull; Official Meet Gallery
             </div>

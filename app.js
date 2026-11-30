@@ -2707,8 +2707,16 @@ class ImpulseApp {
       this.currentView = 'culturals';
     } else if (hash === '/scientific') {
       this.currentView = 'scientific';
-    } else if (hash === '/gallery') {
+    } else if (hash.startsWith('/gallery')) {
       this.currentView = 'gallery';
+      if (this.isTvMode) {
+        this.stopTvBroadcastMode();
+      }
+      if (hash.includes('tv=1') || window.location.search.includes('tv=1')) {
+        setTimeout(() => {
+          this.toggleGalleryTvFullscreen();
+        }, 500);
+      }
     } else if (hash === '/admin') {
       this.currentView = 'admin';
     } else {
@@ -2834,6 +2842,11 @@ class ImpulseApp {
     `;
 
     this.bindEvents();
+    if (this.currentView === 'gallery') {
+      setTimeout(() => { this.initGalleryTvPlayer(); }, 50);
+    } else {
+      this.stopGalleryTvShuffleTimer();
+    }
   }
 
   /* ----------------- 1. SPLASH SCREEN (CIRCULAR EMBLEM ➔ CELEBRATION SONG ➔ FULLSCREEN) ----------------- */
@@ -6243,6 +6256,280 @@ class ImpulseApp {
     this.render();
   }
 
+  /* ----------------- LIVE STADIUM TV SHOWCASE IN GALLERY ----------------- */
+  renderGalleryTvShowcase(photos) {
+    if (!photos || photos.length === 0) return '';
+    const idx = (this.galleryTvShuffleIndex || 0) % photos.length;
+    const p = photos[idx];
+    const isPlaying = this.galleryTvPlaying !== false;
+
+    return `
+      <!-- LIVE STADIUM TV & PHOTO SHUFFLE SHOWCASE -->
+      <div class="mb-8 w-full animate-in fade-in zoom-in-95 duration-500">
+        <div class="relative w-full rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-amber-500/50 shadow-[0_0_40px_rgba(245,158,11,0.25)] bg-[#030611] select-none">
+          
+          <!-- TOP STADIUM TV HUD -->
+          <div class="px-3.5 py-2 sm:px-6 sm:py-3 bg-black/85 border-b border-white/15 backdrop-blur-md flex items-center justify-between flex-wrap gap-2">
+            <div class="flex items-center gap-2 sm:gap-3">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-600 text-white font-sports font-extrabold text-[10px] sm:text-xs tracking-wider uppercase shadow-[0_0_12px_rgba(220,38,38,0.8)] animate-pulse">
+                <span class="w-2 h-2 rounded-full bg-white"></span>
+                <span>🔴 LIVE STADIUM BROADCAST</span>
+              </span>
+              <span class="text-[11px] sm:text-xs font-sports font-bold text-amber-400 uppercase tracking-widest hidden sm:inline">
+                Google Drive Live Shuffle
+              </span>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+              <!-- Photo Counter Badge -->
+              <span id="gallery-tv-counter" class="px-3 py-1 rounded-full bg-white/10 text-slate-200 font-sports font-bold text-[10px] sm:text-xs tracking-wider border border-white/10">
+                PHOTO ${idx + 1} OF ${photos.length}
+              </span>
+
+              <!-- TV Fullscreen Button -->
+              <button 
+                onclick="app.toggleGalleryTvFullscreen()" 
+                title="Fullscreen Stadium View"
+                class="px-3 py-1 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-sports font-black text-[10px] sm:text-xs tracking-wider uppercase transition-all shadow-md active:scale-95 flex items-center gap-1"
+              >
+                <span>⛶ FULLSCREEN TV</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- MAIN DISPLAY VIEWPORT -->
+          <div id="gallery-tv-viewport" class="relative w-full h-[52vw] min-h-[300px] max-h-[580px] bg-black flex items-center justify-center overflow-hidden group">
+            
+            <!-- Current Photo Image -->
+            <img 
+              id="gallery-tv-img" 
+              src="${p.url}" 
+              alt="${p.event}" 
+              class="w-full h-full object-contain filter drop-shadow-[0_10px_30px_rgba(0,0,0,0.95)] transition-opacity duration-300"
+            />
+
+            <!-- Navigation Arrows Overlay -->
+            <button 
+              onclick="app.prevGalleryTvPhoto()" 
+              title="Previous Photo" 
+              class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-black/60 hover:bg-black/90 text-amber-400 border border-amber-500/40 flex items-center justify-center text-base sm:text-xl font-black transition-all backdrop-blur-sm opacity-80 group-hover:opacity-100 active:scale-90"
+            >
+              ◀
+            </button>
+
+            <button 
+              onclick="app.nextGalleryTvPhoto(true)" 
+              title="Next Photo" 
+              class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-black/60 hover:bg-black/90 text-amber-400 border border-amber-500/40 flex items-center justify-center text-base sm:text-xl font-black transition-all backdrop-blur-sm opacity-80 group-hover:opacity-100 active:scale-90"
+            >
+              ▶
+            </button>
+
+            <!-- Bottom Gradient Event & Caption Overlay -->
+            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black via-black/85 to-transparent p-4 sm:p-6 pt-12 text-left pointer-events-none">
+              <div class="flex items-center gap-2 mb-1.5 flex-wrap">
+                <span id="gallery-tv-category" class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-sports font-black text-[10px] sm:text-xs uppercase tracking-wider shadow">
+                  ${p.category || 'Sports Meet'}
+                </span>
+                <span class="px-2 py-0.5 rounded-full bg-white/20 text-white font-sports font-bold text-[9px] sm:text-[10px] uppercase tracking-wider backdrop-blur-sm">
+                  Google Drive Cloud Sync
+                </span>
+              </div>
+              <h3 id="gallery-tv-caption" class="font-sports font-black text-lg sm:text-2xl md:text-3xl text-white tracking-wide uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] line-clamp-1">
+                ${p.caption || p.event}
+              </h3>
+              <p class="text-[10px] sm:text-xs text-slate-300 font-sports font-medium">
+                Rathinam College of Physiotherapy &bull; RCP IMPULSE '26 Live Stadium Broadcast
+              </p>
+            </div>
+
+          </div>
+
+          <!-- BOTTOM PROGRESS & CONTROLS STRIP -->
+          <div class="px-3.5 py-2.5 sm:px-6 sm:py-3 bg-black/90 border-t border-white/10 flex items-center justify-between text-xs font-sports flex-wrap gap-2">
+            <div class="flex items-center gap-2">
+              <button 
+                id="gallery-tv-playbtn"
+                onclick="app.toggleGalleryTvPlayPause()" 
+                class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-amber-400 font-bold uppercase transition-all flex items-center gap-1.5 active:scale-95"
+              >
+                <span>${isPlaying ? '⏸ PAUSE' : '▶ PLAY'}</span>
+              </button>
+              <button 
+                onclick="app.shuffleGalleryTvPhotos()" 
+                class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 font-bold uppercase transition-all flex items-center gap-1.5 active:scale-95"
+              >
+                <span>🔀 SHUFFLE</span>
+              </button>
+            </div>
+
+            <div class="text-[11px] text-slate-400 hidden md:block">
+              Continuous Shuffle &bull; 3.2s Auto-Advancing &bull; High Resolution
+            </div>
+
+            <button 
+              onclick="app.startTvBroadcastMode()" 
+              class="text-amber-400 hover:text-amber-300 font-bold tracking-wider uppercase underline underline-offset-4 active:scale-95 text-[11px] sm:text-xs"
+            >
+              Open Full Stadium Rotator ➔
+            </button>
+          </div>
+
+        </div>
+      </div>
+    `;
+  }
+
+  initGalleryTvPlayer() {
+    const g = this.state.gallery || { photos: [] };
+    const photos = (g.photos || []).filter(p => p.published || this.isAdminAuthenticated);
+    if (!photos || photos.length === 0) return;
+
+    if (this.galleryTvShuffleIndex === undefined) {
+      this.galleryTvShuffleIndex = 0;
+    }
+    if (this.galleryTvPlaying === undefined) {
+      this.galleryTvPlaying = true;
+    }
+
+    // Pre-cache photos in memory for seamless 0ms transitions
+    photos.forEach(p => {
+      if (p.url) {
+        const img = new Image();
+        img.src = p.url;
+      }
+    });
+
+    this.startGalleryTvShuffleTimer();
+  }
+
+  startGalleryTvShuffleTimer() {
+    this.stopGalleryTvShuffleTimer();
+    if (this.galleryTvPlaying === false) return;
+
+    this.galleryTvTimer = setInterval(() => {
+      this.nextGalleryTvPhoto(false);
+    }, 3200);
+  }
+
+  stopGalleryTvShuffleTimer() {
+    if (this.galleryTvTimer) {
+      clearInterval(this.galleryTvTimer);
+      this.galleryTvTimer = null;
+    }
+  }
+
+  nextGalleryTvPhoto(manual) {
+    const g = this.state.gallery || { photos: [] };
+    const photos = (g.photos || []).filter(p => p.published || this.isAdminAuthenticated);
+    if (!photos || photos.length === 0) return;
+
+    this.galleryTvShuffleIndex = (this.galleryTvShuffleIndex + 1) % photos.length;
+    this.updateGalleryTvDom(photos);
+
+    if (manual && this.galleryTvPlaying !== false) {
+      this.startGalleryTvShuffleTimer();
+    }
+  }
+
+  prevGalleryTvPhoto() {
+    const g = this.state.gallery || { photos: [] };
+    const photos = (g.photos || []).filter(p => p.published || this.isAdminAuthenticated);
+    if (!photos || photos.length === 0) return;
+
+    this.galleryTvShuffleIndex = (this.galleryTvShuffleIndex - 1 + photos.length) % photos.length;
+    this.updateGalleryTvDom(photos);
+
+    if (this.galleryTvPlaying !== false) {
+      this.startGalleryTvShuffleTimer();
+    }
+  }
+
+  toggleGalleryTvPlayPause() {
+    this.galleryTvPlaying = !this.galleryTvPlaying;
+    const btn = document.getElementById('gallery-tv-playbtn');
+    if (btn) {
+      btn.innerHTML = `<span>${this.galleryTvPlaying ? '⏸ PAUSE' : '▶ PLAY'}</span>`;
+    }
+    if (this.galleryTvPlaying) {
+      this.startGalleryTvShuffleTimer();
+    } else {
+      this.stopGalleryTvShuffleTimer();
+    }
+  }
+
+  shuffleGalleryTvPhotos() {
+    const g = this.state.gallery || { photos: [] };
+    const photos = (g.photos || []).filter(p => p.published || this.isAdminAuthenticated);
+    if (!photos || photos.length < 2) return;
+
+    let nextIdx = Math.floor(Math.random() * photos.length);
+    if (nextIdx === this.galleryTvShuffleIndex) {
+      nextIdx = (nextIdx + 1) % photos.length;
+    }
+    this.galleryTvShuffleIndex = nextIdx;
+    this.updateGalleryTvDom(photos);
+  }
+
+  updateGalleryTvDom(photos) {
+    if (!photos) {
+      const g = this.state.gallery || { photos: [] };
+      photos = (g.photos || []).filter(p => p.published || this.isAdminAuthenticated);
+    }
+    if (!photos || photos.length === 0) return;
+
+    const idx = (this.galleryTvShuffleIndex || 0) % photos.length;
+    const p = photos[idx];
+    if (!p) return;
+
+    const imgEl = document.getElementById('gallery-tv-img');
+    const counterEl = document.getElementById('gallery-tv-counter');
+    const captionEl = document.getElementById('gallery-tv-caption');
+    const catEl = document.getElementById('gallery-tv-category');
+
+    if (imgEl) {
+      imgEl.style.opacity = '0.3';
+      setTimeout(() => {
+        imgEl.src = p.url;
+        imgEl.alt = p.event || 'Stadium Highlight';
+        imgEl.style.opacity = '1';
+      }, 150);
+    }
+    if (counterEl) {
+      counterEl.innerText = `PHOTO ${idx + 1} OF ${photos.length}`;
+    }
+    if (captionEl) {
+      captionEl.innerText = p.caption || p.event || 'IMPULSE 26 Celebration';
+    }
+    if (catEl) {
+      catEl.innerText = p.category || 'Sports Meet';
+    }
+  }
+
+  toggleGalleryTvFullscreen() {
+    const el = document.getElementById('gallery-tv-viewport') || document.getElementById('app-root');
+    if (!el) {
+      this.startTvBroadcastMode();
+      return;
+    }
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+      if (el.requestFullscreen) {
+        el.requestFullscreen().catch(() => { this.startTvBroadcastMode(); });
+      } else if (el.webkitRequestFullscreen) {
+        el.webkitRequestFullscreen();
+      } else {
+        this.startTvBroadcastMode();
+      }
+    } else {
+      if (document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      } else if (document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+      }
+    }
+  }
+
+
   openLightbox(photoId) {
     const g = this.state.gallery || { photos: [] };
     const p = (g.photos || []).find(item => item.id === photoId);
@@ -6351,6 +6638,9 @@ class ImpulseApp {
             </button>
           </div>
         ` : `
+          <!-- LIVE STADIUM TV SHOWCASE -->
+          ${photos.length > 0 ? this.renderGalleryTvShowcase(photos) : ''}
+
           <!-- CATEGORY FILTERS -->
           <div class="flex items-center justify-center flex-wrap gap-2 pt-1">
             ${[
@@ -6524,6 +6814,12 @@ class ImpulseApp {
               <span>⚡ Sync & Broadcast Drive Folder</span>
             </button>
             ${g.driveFolderId ? `
+              <button 
+                onclick="app.refreshDriveFolderSync()" 
+                class="px-3.5 py-2 bg-blue-600 hover:bg-blue-500 text-white font-sports font-black text-xs rounded-xl shadow-lg transition-all shrink-0 flex items-center gap-1 active:scale-95"
+              >
+                <span>🔄 Sync New Photos Now</span>
+              </button>
               <button 
                 onclick="app.removeDriveFolderSync()" 
                 class="px-3 py-2 bg-slate-800 hover:bg-red-900/60 text-slate-300 hover:text-red-300 font-sports font-bold text-xs rounded-xl border border-slate-700 transition-all shrink-0"
@@ -6752,6 +7048,31 @@ class ImpulseApp {
     this.saveState();
     this.render();
     alert('🎉 Google Drive Folder connected successfully! All photos in this folder are now live on the Stadium TV Broadcast (Slide 7) and Student Portal!');
+  }
+
+  async refreshDriveFolderSync() {
+    if (!this.state.gallery || !this.state.gallery.driveFolderId) {
+      alert('Please connect a Google Drive folder first!');
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/gallery-sync', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ refreshDrive: true, driveFolderId: this.state.gallery.driveFolderId })
+      });
+      const data = await res.json();
+      if (data && data.photos) {
+        this.state.gallery.photos = data.photos;
+        alert('🎉 Synced! Successfully updated ' + data.photos.length + ' photos from your Google Drive folder!');
+      }
+    } catch (err) {
+      alert('Could not sync with Google Drive folder: ' + err.message);
+    }
+
+    this.saveState();
+    this.render();
   }
 
   async removeDriveFolderSync() {

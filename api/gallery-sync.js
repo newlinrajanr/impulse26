@@ -14,6 +14,7 @@ const MANIFEST_PATH = 'gallery/manifest.json';
 
 let cachedManifest = null;
 let lastFetchTime = 0;
+let lastDriveCheckTime = 0;
 
 function githubRequest(endpoint, options = {}) {
   return new Promise((resolve, reject) => {
@@ -126,10 +127,42 @@ export default async function handler(req, res) {
     return res.status(200).end();
   }
 
-  // GET: Return all photos for student phones & stadium TV
+  // GET: Return all photos for student phones & stadium TV with automatic Drive folder re-checking
   if (req.method === 'GET') {
     res.setHeader('Cache-Control', 'public, max-age=2, s-maxage=2, stale-while-revalidate=5');
     const manifest = await getManifest();
+    const now = Date.now();
+
+    // Auto-scan Drive folder every 45 seconds to pick up any newly dropped photos automatically
+    if (manifest.driveFolderId && (now - lastDriveCheckTime) > 45000) {
+      lastDriveCheckTime = now;
+      try {
+        const drivePhotos = await extractDriveFolderPhotos(manifest.driveFolderId);
+        if (drivePhotos && drivePhotos.length > 0) {
+          const existingIds = new Set((manifest.photos || []).map(p => p.id));
+          const hasNew = drivePhotos.some(dp => !existingIds.has(dp.id));
+          if (hasNew || drivePhotos.length !== (manifest.photos || []).length) {
+            const nonDrive = (manifest.photos || []).filter(p => !p.id.startsWith('drive-'));
+            manifest.photos = [...drivePhotos, ...nonDrive];
+            manifest.updatedAt = now;
+            cachedManifest = manifest;
+
+            // Save updated manifest in background
+            const jsonB64 = Buffer.from(JSON.stringify(manifest, null, 2)).toString('base64');
+            const savePayload = {
+              message: `Auto-sync ${manifest.photos.length} photos from Google Drive`,
+              content: jsonB64,
+              branch: BRANCH
+            };
+            if (manifest._sha) savePayload.sha = manifest._sha;
+            githubRequest(`/contents/${MANIFEST_PATH}`, { method: 'PUT', body: savePayload })
+              .then(res => { if (res.data && res.data.content) manifest._sha = res.data.content.sha; })
+              .catch(() => {});
+          }
+        }
+      } catch (e) {}
+    }
+
     return res.status(200).json({
       status: 'success',
       photos: manifest.photos || [],
@@ -146,8 +179,9 @@ export default async function handler(req, res) {
       const incomingPhotos = Array.isArray(body.photos) ? body.photos : (body.photo ? [body.photo] : []);
       const driveFolderId = body.driveFolderId !== undefined ? String(body.driveFolderId).trim() : null;
 
-      if (incomingPhotos.length === 0 && driveFolderId === null) {
-        return res.status(400).json({ error: 'No photos or driveFolderId provided in request' });
+      const refreshDrive = body.refreshDrive === true;
+      if (incomingPhotos.length === 0 && driveFolderId === null && !refreshDrive) {
+        return res.status(400).json({ error: 'No photos, driveFolderId, or refreshDrive flag provided' });
       }
 
       // Fetch latest manifest
@@ -155,13 +189,13 @@ export default async function handler(req, res) {
       let currentPhotos = manifest.photos || [];
       let updatedDriveFolderId = manifest.driveFolderId || '';
 
-      if (driveFolderId !== null) {
-        updatedDriveFolderId = driveFolderId;
-        if (driveFolderId) {
+      const targetFolderId = driveFolderId !== null ? driveFolderId : (refreshDrive ? updatedDriveFolderId : null);
+      if (targetFolderId !== null) {
+        updatedDriveFolderId = targetFolderId;
+        if (targetFolderId) {
           // Automatically extract and shuffle all photos from the Drive Folder!
-          const extractedPhotos = await extractDriveFolderPhotos(driveFolderId);
+          const extractedPhotos = await extractDriveFolderPhotos(targetFolderId);
           if (extractedPhotos.length > 0) {
-            // Merge extracted photos so they appear first and shuffled
             const existingNonDrive = currentPhotos.filter(p => !p.id.startsWith('drive-'));
             currentPhotos = [...extractedPhotos, ...existingNonDrive];
           }

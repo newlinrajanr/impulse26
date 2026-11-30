@@ -2253,9 +2253,21 @@ class ImpulseApp {
     const timestamp = Date.now();
     this.lastSyncedTimestamp = timestamp;
 
-    localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(this.state));
-    localStorage.setItem(STORAGE_KEY_SCHEDULE, JSON.stringify(this.schedule));
-    localStorage.setItem(STORAGE_KEY_TEAMS, JSON.stringify(this.teams));
+    try {
+      localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(this.state));
+    } catch (e) {
+      console.warn('[IMPULSE Storage] localStorage state quota reached, proceeding with server sync:', e);
+    }
+    try {
+      localStorage.setItem(STORAGE_KEY_SCHEDULE, JSON.stringify(this.schedule));
+    } catch (e) {
+      console.warn('[IMPULSE Storage] localStorage schedule quota reached:', e);
+    }
+    try {
+      localStorage.setItem(STORAGE_KEY_TEAMS, JSON.stringify(this.teams));
+    } catch (e) {
+      console.warn('[IMPULSE Storage] localStorage teams quota reached:', e);
+    }
 
     if (this.broadcastChannel) {
       this.broadcastChannel.postMessage({
@@ -6340,7 +6352,7 @@ class ImpulseApp {
   }
 
   /* ----------------- CLIENT-SIDE CANVAS PHOTO COMPRESSION (GROUND 4G OPTIMIZER) ----------------- */
-  compressImageFile(file, maxWidth = 2560, maxHeight = 2560, quality = 0.94) {
+  compressImageFile(file, maxWidth = 1600, maxHeight = 1600, quality = 0.82) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onerror = reject;
@@ -6424,16 +6436,12 @@ class ImpulseApp {
     const urlInput = document.getElementById('gallery-url-input');
     const tvCheckbox = document.getElementById('gallery-show-tv-checkbox');
 
-    const eventName = eventInput ? eventInput.value.trim() : '';
-    const category = catSelect ? catSelect.value : 'Sports';
     const caption = capInput ? capInput.value.trim() : '';
+    const rawEvent = eventInput ? eventInput.value.trim() : '';
+    const eventName = rawEvent || (caption ? caption.substring(0, 30) : 'IMPULSE 26 Highlight');
+    const category = catSelect ? catSelect.value : 'Sports';
     const showInTv = tvCheckbox ? tvCheckbox.checked : true;
     const directUrl = urlInput ? urlInput.value.trim() : '';
-
-    if (!eventName) {
-      alert('Please enter the Event Name (this is displayed on the downside of the photo)!');
-      return;
-    }
 
     const savePhoto = (imgUrl) => {
       if (!this.state.gallery) {
@@ -7381,7 +7389,7 @@ class ImpulseApp {
 
     if (isImg) {
       try {
-        const compressed = await this.compressImageFile(file, 2560, 2560, 0.94);
+        const compressed = await this.compressImageFile(file, 1600, 1600, 0.82);
         this.stagedAdminVideoFile = {
           file: file,
           dataUrl: compressed.dataUrl,

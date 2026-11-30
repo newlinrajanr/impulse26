@@ -1387,6 +1387,30 @@ const EMBEDDED_SCHEDULE = [
     "sno": 2,
     "day": 1,
     "date": "30.11.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "Throwball (Women)",
+    "category": "Women",
+    "venue": "RGU Ground",
+    "status": "Upcoming",
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null
+    }
+  },
+  {
+    "id": "game-03",
+    "sno": 3,
+    "day": 1,
+    "date": "30.11.2026",
     "session": "AN",
     "sessionLabel": "Afternoon",
     "time": "1:45 PM",
@@ -1407,8 +1431,8 @@ const EMBEDDED_SCHEDULE = [
     }
   },
   {
-    "id": "game-03",
-    "sno": 3,
+    "id": "game-04",
+    "sno": 4,
     "day": 1,
     "date": "30.11.2026",
     "session": "AN",
@@ -1431,200 +1455,8 @@ const EMBEDDED_SCHEDULE = [
     }
   },
   {
-    "id": "game-04",
-    "sno": 4,
-    "day": 1,
-    "date": "30.11.2026",
-    "session": "FN",
-    "sessionLabel": "Forenoon",
-    "time": "9:30 AM",
-    "name": "Throwball (Women)",
-    "category": "Women",
-    "venue": "RGU Ground",
-    "status": "Upcoming",
-    "liveScore": {
-      "teamA": "",
-      "teamB": "",
-      "scoreA": 0,
-      "scoreB": 0
-    },
-    "results": {
-      "first": null,
-      "second": null,
-      "third": null
-    }
-  },
-  {
     "id": "game-05",
     "sno": 5,
-    "day": 4,
-    "date": "03.12.2026",
-    "session": "FN",
-    "sessionLabel": "Forenoon",
-    "time": "9:30 AM",
-    "name": "Tennikoit (Women)",
-    "category": "Women",
-    "venue": "RGU Ground",
-    "status": "Upcoming",
-    "liveScore": {
-      "teamA": "",
-      "teamB": "",
-      "scoreA": 0,
-      "scoreB": 0
-    },
-    "results": {
-      "first": null,
-      "second": null,
-      "third": null
-    }
-  },
-  {
-    "id": "game-06",
-    "sno": 6,
-    "day": 4,
-    "date": "03.12.2026",
-    "session": "AN",
-    "sessionLabel": "Afternoon",
-    "time": "1:45 PM",
-    "name": "Kho-Kho (Women)",
-    "category": "Women",
-    "venue": "KPM Ground",
-    "status": "Upcoming",
-    "liveScore": {
-      "teamA": "",
-      "teamB": "",
-      "scoreA": 0,
-      "scoreB": 0
-    },
-    "results": {
-      "first": null,
-      "second": null,
-      "third": null
-    }
-  },
-  {
-    "id": "game-07",
-    "sno": 7,
-    "day": 3,
-    "date": "02.12.2026",
-    "session": "FN",
-    "sessionLabel": "Forenoon",
-    "time": "9:30 AM",
-    "name": "Football 5's (Men)",
-    "category": "Men",
-    "venue": "KPM Ground",
-    "status": "Upcoming",
-    "liveScore": {
-      "teamA": "",
-      "teamB": "",
-      "scoreA": 0,
-      "scoreB": 0
-    },
-    "results": {
-      "first": null,
-      "second": null,
-      "third": null
-    }
-  },
-  {
-    "id": "game-08",
-    "sno": 8,
-    "day": 3,
-    "date": "02.12.2026",
-    "session": "AN",
-    "sessionLabel": "Afternoon",
-    "time": "1:45 PM",
-    "name": "Cricket (Men)",
-    "category": "Men",
-    "venue": "Main Cricket Ground",
-    "status": "Upcoming",
-    "liveScore": {
-      "teamA": "",
-      "teamB": "",
-      "scoreA": 0,
-      "scoreB": 0
-    },
-    "results": {
-      "first": null,
-      "second": null,
-      "third": null
-    }
-  },
-  {
-    "id": "game-09",
-    "sno": 9,
-    "day": 3,
-    "date": "02.12.2026",
-    "session": "FN",
-    "sessionLabel": "Forenoon",
-    "time": "9:30 AM",
-    "name": "Badminton (Men)",
-    "category": "Men",
-    "venue": "Indoor Badminton Court",
-    "status": "Upcoming",
-    "liveScore": {
-      "teamA": "",
-      "teamB": "",
-      "scoreA": 0,
-      "scoreB": 0
-    },
-    "results": {
-      "first": null,
-      "second": null,
-      "third": null
-    }
-  },
-  {
-    "id": "game-10",
-    "sno": 10,
-    "day": 3,
-    "date": "02.12.2026",
-    "session": "FN",
-    "sessionLabel": "Forenoon",
-    "time": "9:30 AM",
-    "name": "Badminton (Women)",
-    "category": "Women",
-    "venue": "Indoor Badminton Court",
-    "status": "Upcoming",
-    "liveScore": {
-      "teamA": "",
-      "teamB": "",
-      "scoreA": 0,
-      "scoreB": 0
-    },
-    "results": {
-      "first": null,
-      "second": null,
-      "third": null
-    }
-  },
-  {
-    "id": "game-11",
-    "sno": 11,
-    "day": 3,
-    "date": "02.12.2026",
-    "session": "FN",
-    "sessionLabel": "Forenoon",
-    "time": "9:30 AM",
-    "name": "Badminton (Mixed Doubles)",
-    "category": "Combined",
-    "venue": "Indoor Badminton Court",
-    "status": "Upcoming",
-    "liveScore": {
-      "teamA": "",
-      "teamB": "",
-      "scoreA": 0,
-      "scoreB": 0
-    },
-    "results": {
-      "first": null,
-      "second": null,
-      "third": null
-    }
-  },
-  {
-    "id": "game-12",
-    "sno": 12,
     "day": 2,
     "date": "01.12.2026",
     "session": "FN",
@@ -1647,8 +1479,8 @@ const EMBEDDED_SCHEDULE = [
     }
   },
   {
-    "id": "game-13",
-    "sno": 13,
+    "id": "game-06",
+    "sno": 6,
     "day": 2,
     "date": "01.12.2026",
     "session": "FN",
@@ -1671,8 +1503,8 @@ const EMBEDDED_SCHEDULE = [
     }
   },
   {
-    "id": "game-14",
-    "sno": 14,
+    "id": "game-07",
+    "sno": 7,
     "day": 2,
     "date": "01.12.2026",
     "session": "AN",
@@ -1695,8 +1527,8 @@ const EMBEDDED_SCHEDULE = [
     }
   },
   {
-    "id": "game-15",
-    "sno": 15,
+    "id": "game-08",
+    "sno": 8,
     "day": 2,
     "date": "01.12.2026",
     "session": "AN",
@@ -1705,6 +1537,174 @@ const EMBEDDED_SCHEDULE = [
     "name": "Chess (Women)",
     "category": "Women",
     "venue": "Indoor Sports Arena",
+    "status": "Upcoming",
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null
+    }
+  },
+  {
+    "id": "game-09",
+    "sno": 9,
+    "day": 3,
+    "date": "02.12.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "Football 5's (Men)",
+    "category": "Men",
+    "venue": "KPM Ground",
+    "status": "Upcoming",
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null
+    }
+  },
+  {
+    "id": "game-10",
+    "sno": 10,
+    "day": 3,
+    "date": "02.12.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "Badminton (Men)",
+    "category": "Men",
+    "venue": "Indoor Badminton Court",
+    "status": "Upcoming",
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null
+    }
+  },
+  {
+    "id": "game-11",
+    "sno": 11,
+    "day": 3,
+    "date": "02.12.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "Badminton (Women)",
+    "category": "Women",
+    "venue": "Indoor Badminton Court",
+    "status": "Upcoming",
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null
+    }
+  },
+  {
+    "id": "game-12",
+    "sno": 12,
+    "day": 3,
+    "date": "02.12.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "Badminton (Mixed Doubles)",
+    "category": "Combined",
+    "venue": "Indoor Badminton Court",
+    "status": "Upcoming",
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null
+    }
+  },
+  {
+    "id": "game-13",
+    "sno": 13,
+    "day": 3,
+    "date": "02.12.2026",
+    "session": "AN",
+    "sessionLabel": "Afternoon",
+    "time": "1:45 PM",
+    "name": "Cricket (Men)",
+    "category": "Men",
+    "venue": "Main Cricket Ground",
+    "status": "Upcoming",
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null
+    }
+  },
+  {
+    "id": "game-14",
+    "sno": 14,
+    "day": 4,
+    "date": "03.12.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "Tennikoit (Women)",
+    "category": "Women",
+    "venue": "RGU Ground",
+    "status": "Upcoming",
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null
+    }
+  },
+  {
+    "id": "game-15",
+    "sno": 15,
+    "day": 4,
+    "date": "03.12.2026",
+    "session": "AN",
+    "sessionLabel": "Afternoon",
+    "time": "1:45 PM",
+    "name": "Kho-Kho (Women)",
+    "category": "Women",
+    "venue": "KPM Ground",
     "status": "Upcoming",
     "liveScore": {
       "teamA": "",
@@ -4371,12 +4371,10 @@ class ImpulseApp {
       const todayDateMatches = this.schedule.filter(m => m.date === todayStr);
 
       if (liveMatches.length > 0 || todayDateMatches.length > 0) {
-        // Unique union of live and today matches
         const map = new Map();
         [...liveMatches, ...todayDateMatches].forEach(m => map.set(m.id, m));
         matches = Array.from(map.values());
       } else {
-        // When viewing outside tournament dates, show Day 1 opening matches as featured
         matches = this.schedule.filter(m => m.day === 1);
       }
     } else {
@@ -4388,51 +4386,103 @@ class ImpulseApp {
       return `<div class="p-6 text-center text-xs text-slate-400">No events scheduled.</div>`;
     }
 
+    const fnMatches = matches.filter(m => m.session === 'FN');
+    const anMatches = matches.filter(m => m.session === 'AN');
+
+    const renderCard = (match) => {
+      let statusBadge = '';
+      if (match.status === 'Live') {
+        statusBadge = `<span class="bg-red-500/20 text-red-400 border border-red-500/40 text-[10px] font-sports font-bold px-2 py-0.5 rounded-full flex items-center gap-1.5 shadow-[0_0_8px_#ef4444]"><span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping"></span>LIVE</span>`;
+      } else if (match.status === 'Completed') {
+        statusBadge = `<span class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-[10px] font-sports font-bold px-2 py-0.5 rounded-full">COMPLETED</span>`;
+      } else {
+        statusBadge = `<span class="bg-slate-700/50 text-slate-300 border border-slate-600/50 text-[10px] font-sports font-bold px-2 py-0.5 rounded-full">UPCOMING</span>`;
+      }
+
+      return `
+        <div class="glass-card rounded-2xl p-3.5 sm:p-4 border border-white/10 hover:border-amber-400/30 transition-all bg-black/60 shadow-lg space-y-2">
+          <div class="flex items-center justify-between text-xs flex-wrap gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-sports font-bold px-2.5 py-0.5 rounded-full ${match.session === 'FN' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' : 'bg-sky-500/20 text-sky-300 border border-sky-500/40'}">
+                ${match.time || (match.session === 'FN' ? '9:30 AM' : '1:45 PM')}
+              </span>
+              <span class="text-[11px] text-amber-400 font-sports font-bold flex items-center gap-1">
+                <span>📍</span>
+                <span>${match.venue || 'Sports Ground'}</span>
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-sports font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-white/10 text-slate-300">
+                ${match.category || 'Sports'}
+              </span>
+              ${statusBadge}
+            </div>
+          </div>
+
+          <div class="font-sports font-black text-base sm:text-lg text-white tracking-wide uppercase pt-0.5">
+            ${match.name}
+          </div>
+
+          ${match.status === 'Completed' && match.results && match.results.first ? `
+            <div class="mt-2 pt-2 border-t border-white/10 flex items-center gap-3 text-xs flex-wrap">
+              <span class="text-amber-400 font-bold">🥇 ${(this.teams[match.results.first] && this.teams[match.results.first].name) || '-'}</span>
+              ${match.results.second ? `<span class="text-slate-300 font-medium">🥈 ${(this.teams[match.results.second] && this.teams[match.results.second].name) || '-'}</span>` : ''}
+              ${match.results.third ? `<span class="text-amber-700 font-medium">🥉 ${(this.teams[match.results.third] && this.teams[match.results.third].name) || '-'}</span>` : ''}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    };
+
     return `
       ${isTodayFilter ? `
         <div class="px-2 py-1 text-[11px] font-sports font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
-          <span>Showing Live & Featured Schedule</span>
+          <span>Showing Live & Today's Schedule</span>
         </div>
       ` : ''}
-      ${matches.map(match => {
-        let statusBadge = '';
-        if (match.status === 'Live') {
-          statusBadge = `<span class="bg-red-500/20 text-red-400 border border-red-500/40 text-[10px] font-sports font-bold px-2 py-0.5 rounded-full flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping"></span>LIVE</span>`;
-        } else if (match.status === 'Completed') {
-          statusBadge = `<span class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-[10px] font-sports font-bold px-2 py-0.5 rounded-full">COMPLETED</span>`;
-        } else {
-          statusBadge = `<span class="bg-slate-700/50 text-slate-300 border border-slate-600/50 text-[10px] font-sports font-bold px-2 py-0.5 rounded-full">UPCOMING</span>`;
-        }
 
-        const sessionColor = match.session === 'FN' ? 'text-amber-400 bg-amber-400/10' : 'text-sky-400 bg-sky-400/10';
-
-        return `
-          <div class="glass-card rounded-xl p-3 border border-white/10 hover:border-white/20 transition-all">
-            <div class="flex items-center justify-between text-xs mb-1.5">
-              <div class="flex items-center gap-2">
-                <span class="text-[10px] font-sports font-bold px-2 py-0.5 rounded ${sessionColor}">
-                  Day ${match.day} • ${match.session} (${match.time})
-                </span>
-                <span class="text-[10px] text-slate-400">${match.category}</span>
-              </div>
-              ${statusBadge}
+      ${fnMatches.length > 0 ? `
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between px-2 pt-1">
+            <div class="flex items-center gap-2">
+              <span class="text-base">🌅</span>
+              <h4 class="font-sports font-black text-xs sm:text-sm text-amber-300 uppercase tracking-wider">
+                Forenoon Session (FN • 9:30 AM)
+              </h4>
             </div>
-
-            <div class="font-sports font-bold text-sm text-white tracking-wide">
-              ${match.name}
-            </div>
-
-            ${match.status === 'Completed' && match.results && match.results.first ? `
-              <div class="mt-2 pt-2 border-t border-white/10 flex items-center gap-3 text-xs">
-                <span class="text-amber-400 font-bold">🥇 ${(this.teams[match.results.first] && this.teams[match.results.first].name) || '-'}</span>
-                ${match.results.second ? `<span class="text-slate-300 font-medium">🥈 ${(this.teams[match.results.second] && this.teams[match.results.second].name) || '-'}</span>` : ''}
-                ${match.results.third ? `<span class="text-amber-700 font-medium">🥉 ${(this.teams[match.results.third] && this.teams[match.results.third].name) || '-'}</span>` : ''}
-              </div>
+            ${fnMatches.length > 1 ? `
+              <span class="text-[9px] font-sports font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                ⚡ Simultaneous Grounds
+              </span>
             ` : ''}
           </div>
-        `;
-      }).join('')}
+          <div class="space-y-2">
+            ${fnMatches.map(renderCard).join('')}
+          </div>
+        </div>
+      ` : ''}
+
+      ${anMatches.length > 0 ? `
+        <div class="space-y-2.5 pt-3">
+          <div class="flex items-center justify-between px-2 pt-1">
+            <div class="flex items-center gap-2">
+              <span class="text-base">☀️</span>
+              <h4 class="font-sports font-black text-xs sm:text-sm text-sky-300 uppercase tracking-wider">
+                Afternoon Session (AN • 1:45 PM)
+              </h4>
+            </div>
+            ${anMatches.length > 1 ? `
+              <span class="text-[9px] font-sports font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/40">
+                ⚡ Simultaneous Grounds
+              </span>
+            ` : ''}
+          </div>
+          <div class="space-y-2">
+            ${anMatches.map(renderCard).join('')}
+          </div>
+        </div>
+      ` : ''}
     `;
   }
 

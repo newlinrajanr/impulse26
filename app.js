@@ -6754,10 +6754,6 @@ class ImpulseApp {
     }
     const file = files[0];
 
-    const statusBox = document.getElementById('gallery-compression-status');
-    const previewImg = document.getElementById('gallery-preview-img');
-    const infoText = document.getElementById('gallery-compression-info');
-
     if (statusBox) statusBox.classList.remove('hidden');
     if (infoText) infoText.innerHTML = '⚡ Compressing photo for high-speed ground 4G...';
 

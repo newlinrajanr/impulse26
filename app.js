@@ -4197,15 +4197,7 @@ class ImpulseApp {
           </div>
         </div>
 
-        <div class="space-y-2.5 pt-2">
-          <h3 class="font-sports font-bold text-sm tracking-wider uppercase text-slate-200 px-1">
-            HOUSE PERFORMANCE METRICS
-          </h3>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            ${['brahmos', 'prithvi', 'trishul', 'agni'].map(id => this.renderHouseStatCard(id)).join('')}
-          </div>
-        </div>
+        
 
       </div>
     `;
@@ -4262,41 +4254,7 @@ class ImpulseApp {
 
     // If no matches are currently live: show the featured standby banner
     if (activeLiveMatches.length === 0) {
-      return `
-        <div class="glass-card rounded-3xl p-5 sm:p-7 md:p-8 border border-amber-500/50 bg-gradient-to-r from-amber-950/45 via-slate-900/95 to-amber-950/45 shadow-2xl space-y-4">
-          <div class="flex items-center justify-between text-xs sm:text-sm pb-3 border-b border-white/15">
-            <div class="flex items-center gap-2.5">
-              <span class="w-3 h-3 rounded-full bg-amber-400 animate-pulse"></span>
-              <span class="font-sports font-black text-amber-400 tracking-wider uppercase text-xs sm:text-sm">
-                FEATURED MATCH
-              </span>
-            </div>
-            <span class="text-xs sm:text-sm text-amber-300 font-sports font-extrabold tracking-wide">
-              SPORTS MEET '26
-            </span>
-          </div>
-
-          <div class="py-6 sm:py-8 px-4 sm:px-6 rounded-2xl bg-black/70 border border-amber-400/25 text-center space-y-4 shadow-inner">
-            <!-- 3D METALLIC IMPULSE '26 LOGO (Enlarged) -->
-            <div class="w-52 sm:w-64 md:w-80 mx-auto relative light-sweep-effect">
-              <img 
-                src="assets/impulse-26-logo.png" 
-                alt="RCP IMPULSE '26" 
-                class="w-full h-auto object-contain mx-auto filter drop-shadow-[0_0_35px_rgba(245,158,11,0.7)]" 
-              />
-            </div>
-
-            <div class="space-y-1.5 pt-1">
-              <div class="font-sports font-black text-base sm:text-lg md:text-xl text-white tracking-wide uppercase">
-                FEATURED MATCH WILL BE ANNOUNCED BY THE ADMIN
-              </div>
-              <p class="text-xs sm:text-sm text-amber-400 font-sports font-bold max-w-lg mx-auto">
-                Competing Houses & Fixture Draw Declared On-Spot by Physical Education Director
-              </p>
-            </div>
-          </div>
-        </div>
-      `;
+      return '';
     }
 
     // Single Match Card Generator

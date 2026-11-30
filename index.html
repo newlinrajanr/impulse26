@@ -87,7 +87,17 @@
 
   <!-- Custom App Styles -->
   <link rel="stylesheet" href="style.css?v=35">
-</head>
+    <!-- Boot Fallback & Older TV Crash Guard -->
+    <script>
+      window.addEventListener('error', function(e) {
+        console.error('[PORTAL CRASH GUARD]', e.message, e.filename, e.lineno);
+        var root = document.getElementById('app-root');
+        if (root && (!root.innerHTML || root.innerHTML.trim() === '<!-- App rendered via app.js -->')) {
+          root.innerHTML = '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:24px;text-align:center;font-family:sans-serif;color:#f59e0b;background:#050814;"><img src="assets/impulse-26-logo.png" style="max-width:280px;margin-bottom:20px;" /><h2 style="font-size:20px;color:#fff;margin-bottom:8px;">RCP IMPULSE \'26 LIVE</h2><p style="color:#94a3b8;font-size:14px;margin-bottom:20px;">Click below to open live scoreboard</p><button onclick="location.reload(true)" style="padding:12px 28px;background:linear-gradient(to right,#f59e0b,#eab308);color:#020617;font-weight:bold;border:none;border-radius:9999px;font-size:14px;cursor:pointer;">ENTER LIVE PORTAL</button></div>';
+        }
+      });
+    </script>
+  </head>
 <body class="bg-[#050814] text-slate-100 min-h-screen selection:bg-amber-500 selection:text-slate-950">
   
   <!-- Atmospheric Multi-House Silk Ribbon Theme Background -->
@@ -105,7 +115,7 @@
   <script src="firebase-config.js"></script>
 
   <!-- Main Application Logic -->
-  <script src="app.js?v=45"></script>
+  <script src="app.js?v=46"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {

@@ -2322,7 +2322,7 @@ class ImpulseApp {
             }
           }
         } catch (e) {}
-      } else if (this.state.gallery?.photos && this.state.gallery.photos.length > 0) {
+      } else if (this.state.gallery && this.state.gallery.photos && this.state.gallery.photos.length > 0) {
         try {
           localStorage.setItem('rcp_permanent_gallery_photos', JSON.stringify(this.state.gallery.photos));
         } catch (e) {}
@@ -2363,9 +2363,9 @@ class ImpulseApp {
             );
             // In TV Mode, avoid interrupting an active video or running roster credits roll
             const isTvLockedSlide = this.isTvMode && (this.tvSlideIndex >= 2 && this.tvSlideIndex <= 7);
-            const isNewAnnouncement = liveData.state?.flashAnnouncement?.active && 
+            const isNewAnnouncement = (liveData.state && liveData.state.flashAnnouncement && liveData.state.flashAnnouncement.active) && 
               liveData.state.flashAnnouncement.text && 
-              (!this.state?.flashAnnouncement?.active || this.state.flashAnnouncement.text !== liveData.state.flashAnnouncement.text);
+              (!(this.state && this.state.flashAnnouncement && this.state.flashAnnouncement.active) || this.state.flashAnnouncement.text !== liveData.state.flashAnnouncement.text);
 
             if (isNewAnnouncement || (!isTyping && !isTvLockedSlide)) {
               this.render();
@@ -2494,7 +2494,14 @@ class ImpulseApp {
   }
 
   initSplashExperience() {
-    // Check if session already dismissed splash
+    // 1. Auto-bypass splash for Teachmint TV, TV route, or large smart TV display
+    const devInfo = this.getDevicePlatformInfo();
+    if (this.isTvMode || devInfo.category === 'Smart TV' || window.location.hash.includes('tv') || window.location.search.includes('tv')) {
+      this.isSplashActive = false;
+      return;
+    }
+
+    // 2. Check if session already dismissed splash
     const splashSeen = sessionStorage.getItem('rcp_splash_seen_v4');
     if (splashSeen) {
       this.isSplashActive = false;
@@ -2503,6 +2510,13 @@ class ImpulseApp {
 
     this.isSplashActive = true;
     this.splashPhase = 1;
+
+    // 3. Fallback auto-dismiss timer (3.5 seconds) so no screen stays permanently stuck on dark splash screen!
+    setTimeout(() => {
+      if (this.isSplashActive) {
+        this.dismissSplash();
+      }
+    }, 3500);
   }
 
   /**
@@ -2620,6 +2634,13 @@ class ImpulseApp {
 
   handleRouting() {
     const hash = window.location.hash.replace('#', '') || '/';
+    if (hash === '/tv' || hash === '/tv-mode' || hash === '/teachmint') {
+      this.currentView = 'tv';
+      this.isTvMode = true;
+      this.isSplashActive = false;
+      this.startTvBroadcastMode();
+      return;
+    }
     if (hash.startsWith('/team/')) {
       const teamId = hash.replace('/team/', '').toLowerCase();
       if (this.teams && this.teams[teamId]) {
@@ -2880,7 +2901,7 @@ class ImpulseApp {
               <span class="text-sm">🤝</span>
               <span>Scientific</span>
             </button>
-            ${(this.state?.gallery?.published || this.isAdminAuthenticated) ? `
+            ${((this.state && this.state.gallery && this.state.gallery.published) || this.isAdminAuthenticated) ? `
               <button 
                 onclick="app.navigateTo('/gallery')" 
                 class="px-3 py-1.5 rounded-lg text-xs font-sports font-bold tracking-wider uppercase transition-all flex items-center gap-1.5 ${this.currentView === 'gallery' ? 'bg-amber-500 text-slate-950 font-black shadow-[0_0_12px_rgba(245,158,11,0.5)]' : 'text-slate-300 hover:text-white hover:bg-white/10'}"
@@ -2932,7 +2953,7 @@ class ImpulseApp {
             </button>
 
             <!-- 4. Gallery Button (Visible if Published or Admin) -->
-            ${(this.state?.gallery?.published || this.isAdminAuthenticated) ? `
+            ${((this.state && this.state.gallery && this.state.gallery.published) || this.isAdminAuthenticated) ? `
               <button 
                 onclick="app.navigateTo('/gallery')" 
                 title="Event Photo Gallery"
@@ -2991,10 +3012,10 @@ class ImpulseApp {
   /* ----------------- OLYMPIC MEDAL TALLY (FEATURE #4) ----------------- */
   calculateMedalTally() {
     const tally = {
-      brahmos: { gold: 0, silver: 0, bronze: 0, points: this.state.housesPoints?.brahmos || 0 },
-      prithvi: { gold: 0, silver: 0, bronze: 0, points: this.state.housesPoints?.prithvi || 0 },
-      trishul: { gold: 0, silver: 0, bronze: 0, points: this.state.housesPoints?.trishul || 0 },
-      agni: { gold: 0, silver: 0, bronze: 0, points: this.state.housesPoints?.agni || 0 }
+      brahmos: { gold: 0, silver: 0, bronze: 0, points: (this.state.housesPoints && this.state.housesPoints.brahmos) || 0 },
+      prithvi: { gold: 0, silver: 0, bronze: 0, points: (this.state.housesPoints && this.state.housesPoints.prithvi) || 0 },
+      trishul: { gold: 0, silver: 0, bronze: 0, points: (this.state.housesPoints && this.state.housesPoints.trishul) || 0 },
+      agni: { gold: 0, silver: 0, bronze: 0, points: (this.state.housesPoints && this.state.housesPoints.agni) || 0 }
     };
 
     if (this.schedule) {
@@ -3465,7 +3486,7 @@ class ImpulseApp {
           ${sorted.map(([id, pts], index) => {
             const team = this.teams[id];
             const rankStyles = index === 0 ? 'border-amber-400 bg-amber-950/30 shadow-[0_0_25px_rgba(245,158,11,0.3)]' : 'border-white/15 bg-black/60';
-            const med = tally.find(item => item[0] === id)?.[1] || { gold: 0, silver: 0, bronze: 0 };
+            const foundItem = tally.find(item => item[0] === id); const med = (foundItem && foundItem[1]) || { gold: 0, silver: 0, bronze: 0 };
 
             return `
               <div class="glass-card rounded-2xl p-5 border ${rankStyles} text-center space-y-3 transform transition-all">
@@ -3532,15 +3553,15 @@ class ImpulseApp {
 
                 <div class="grid grid-cols-5 items-center text-center py-2">
                   <div class="col-span-2 space-y-1">
-                    <img src="assets/team-logo-${m.liveScore.teamA}.png?v=4" alt="${this.teams[m.liveScore.teamA]?.name || ''}" class="w-20 h-20 sm:w-24 sm:h-24 mx-auto object-contain filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]" />
-                    <div class="font-sports font-bold text-sm text-white">${this.teams[m.liveScore.teamA]?.name || ''}</div>
+                    <img src="assets/team-logo-${m.liveScore.teamA}.png?v=4" alt="${(this.teams[m.liveScore.teamA] && this.teams[m.liveScore.teamA].name) || ''}" class="w-20 h-20 sm:w-24 sm:h-24 mx-auto object-contain filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]" />
+                    <div class="font-sports font-bold text-sm text-white">${(this.teams[m.liveScore.teamA] && this.teams[m.liveScore.teamA].name) || ''}</div>
                   </div>
                   <div class="col-span-1">
                     <div class="font-sports font-black text-2xl text-amber-400">${m.liveScore.scoreA || 0} - ${m.liveScore.scoreB || 0}</div>
                   </div>
                   <div class="col-span-2 space-y-1">
-                    <img src="assets/team-logo-${m.liveScore.teamB}.png?v=4" alt="${this.teams[m.liveScore.teamB]?.name || ''}" class="w-20 h-20 sm:w-24 sm:h-24 mx-auto object-contain filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]" />
-                    <div class="font-sports font-bold text-sm text-white">${this.teams[m.liveScore.teamB]?.name || ''}</div>
+                    <img src="assets/team-logo-${m.liveScore.teamB}.png?v=4" alt="${(this.teams[m.liveScore.teamB] && this.teams[m.liveScore.teamB].name) || ''}" class="w-20 h-20 sm:w-24 sm:h-24 mx-auto object-contain filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]" />
+                    <div class="font-sports font-bold text-sm text-white">${(this.teams[m.liveScore.teamB] && this.teams[m.liveScore.teamB].name) || ''}</div>
                   </div>
                 </div>
               </div>
@@ -3582,7 +3603,7 @@ class ImpulseApp {
     const points = this.state.housesPoints[houseId] || 0;
     const allMembers = t.members || [];
     const tally = this.calculateMedalTally();
-    const med = tally.find(item => item[0] === houseId)?.[1] || { gold: 0, silver: 0, bronze: 0 };
+    const foundItem = tally.find(item => item[0] === houseId); const med = (foundItem && foundItem[1]) || { gold: 0, silver: 0, bronze: 0 };
 
     return `
       <div class="w-full max-w-6xl h-full flex flex-col justify-center animate-in fade-in zoom-in-95 duration-500">
@@ -3644,8 +3665,8 @@ class ImpulseApp {
 
             <!-- LEADERSHIP TEXT ONLY (NO PHOTOS) -->
             <div class="text-[11px] font-sports text-slate-300 bg-white/5 py-1.5 px-3 rounded-xl border border-white/10">
-              <span class="text-amber-400 font-bold">Captain:</span> ${t.captain?.name || 'Declared'} &bull; 
-              <span class="text-amber-400 font-bold">Vice-Captain:</span> ${t.viceCaptain?.name || 'Declared'}
+              <span class="text-amber-400 font-bold">Captain:</span> ${(t.captain && t.captain.name) || 'Declared'} &bull; 
+              <span class="text-amber-400 font-bold">Vice-Captain:</span> ${(t.viceCaptain && t.viceCaptain.name) || 'Declared'}
             </div>
           </div>
 
@@ -3829,78 +3850,7 @@ class ImpulseApp {
           </div>
         </div>
 
-        <!-- EVENTS AGENDA SECTION (3 Cards) -->
-        <div class="space-y-2.5 pt-2">
-          <h2 class="font-sports font-bold text-sm tracking-wider uppercase text-slate-300 px-1">
-            EVENTS AGENDA
-          </h2>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3.5">
-            <div 
-              onclick="app.navigateTo('/sports')" 
-              class="glass-card glass-card-hover rounded-2xl p-4 text-center cursor-pointer border border-blue-500/30 hover:border-blue-400/60 bg-gradient-to-b from-blue-950/40 to-slate-900/80 flex flex-col justify-between transition-all"
-            >
-              <div>
-                <div class="w-12 h-12 sm:w-14 sm:h-14 mx-auto rounded-full bg-blue-500/20 border border-blue-400/40 flex items-center justify-center text-blue-400 mb-2.5 text-xl sm:text-2xl shadow-inner">
-                  ${ICONS.trophy}
-                </div>
-                <div class="font-sports font-black text-sm sm:text-base text-slate-100 uppercase tracking-wide">Sports Meet</div>
-                <div class="text-xs text-amber-400 font-bold mt-1">30 Nov - 04 Dec</div>
-              </div>
-              <div class="mt-3 text-[10px] font-sports font-bold uppercase tracking-wider bg-blue-500/25 text-blue-300 py-1 px-2 rounded-lg border border-blue-500/40">Schedule & Live Action</div>
-            </div>
-
-            <div 
-              onclick="app.navigateTo('/culturals')" 
-              class="glass-card glass-card-hover rounded-2xl p-4 text-center cursor-pointer border border-purple-500/30 hover:border-purple-400/60 bg-gradient-to-b from-purple-950/40 to-slate-900/80 flex flex-col justify-between transition-all"
-            >
-              <div>
-                <div class="w-12 h-12 sm:w-14 sm:h-14 mx-auto rounded-full bg-purple-500/20 border border-purple-400/40 flex items-center justify-center text-purple-400 mb-2.5 text-xl sm:text-2xl shadow-inner">
-                  🎭
-                </div>
-                <div class="font-sports font-black text-sm sm:text-base text-slate-100 uppercase tracking-wide">Culturals</div>
-                <div class="text-xs text-purple-300 font-bold mt-1">Annual Gala</div>
-              </div>
-              <div class="mt-3 text-[10px] font-sports font-bold uppercase tracking-wider bg-purple-500/25 text-purple-300 py-1 px-2 rounded-lg border border-purple-500/40">Announcing Soon</div>
-            </div>
-
-            <div 
-              onclick="app.navigateTo('/scientific')" 
-              class="glass-card glass-card-hover rounded-2xl p-4 text-center cursor-pointer border border-emerald-500/30 hover:border-emerald-400/60 bg-gradient-to-b from-emerald-950/40 to-slate-900/80 flex flex-col justify-between transition-all"
-            >
-              <div>
-                <div class="w-12 h-12 sm:w-14 sm:h-14 mx-auto rounded-full bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400 mb-2.5 text-xl sm:text-2xl shadow-inner">
-                  🤝
-                </div>
-                <div class="font-sports font-black text-sm sm:text-base text-slate-100 uppercase tracking-wide">Scientific</div>
-                <div class="text-xs text-emerald-300 font-bold mt-1">Symposium</div>
-              </div>
-              <div class="mt-3 text-[10px] font-sports font-bold uppercase tracking-wider bg-emerald-500/25 text-emerald-300 py-1 px-2 rounded-lg border border-emerald-500/40">Announcing Soon</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- PROMINENT COUNTDOWN BANNER -->
-        <div class="glass-card rounded-2xl p-5 sm:p-6 border border-amber-500/40 shadow-2xl relative overflow-hidden bg-gradient-to-br from-slate-900/90 via-[#070e28]/95 to-slate-950/90">
-          <div class="absolute -right-16 -top-16 w-44 h-44 rounded-full bg-amber-500/15 filter blur-3xl pointer-events-none"></div>
-          <div class="absolute -left-16 -bottom-16 w-44 h-44 rounded-full bg-blue-600/15 filter blur-3xl pointer-events-none"></div>
-
-          <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left relative z-10">
-            <div>
-              <div class="inline-flex items-center gap-2 bg-amber-500/20 border border-amber-400/40 px-3 py-1 rounded-full text-amber-300 text-xs sm:text-sm font-sports font-extrabold tracking-wider uppercase mb-1.5">
-                ${ICONS.calendar}
-                <span>SPORTS MEET: 30 NOV - 04 DEC 2026</span>
-              </div>
-              <div class="text-sm sm:text-base text-white font-sports font-black tracking-wide uppercase">
-                GEAR UP. THE COUNTDOWN BEGINS!
-              </div>
-              <div class="text-[11px] text-slate-400 mt-0.5">
-                Official sports meet commences at 9:30 AM IST
-              </div>
-            </div>
-            
-            <div id="live-countdown-display" class="w-full md:w-auto"></div>
-          </div>
+        
         </div>
 
       </div>
@@ -4355,8 +4305,8 @@ class ImpulseApp {
 
       const teamA = this.teams[match.liveScore.teamA] || { name: match.liveScore.teamA.toUpperCase() };
       const teamB = this.teams[match.liveScore.teamB] || { name: match.liveScore.teamB.toUpperCase() };
-      const scoreA = match.liveScore?.scoreA || 0;
-      const scoreB = match.liveScore?.scoreB || 0;
+      const scoreA = (match.liveScore && match.liveScore.scoreA) || 0;
+      const scoreB = (match.liveScore && match.liveScore.scoreB) || 0;
 
       return `
         <div class="glass-card rounded-3xl p-5 sm:p-6 border border-red-500/50 bg-gradient-to-r from-red-950/40 via-slate-900/90 to-red-950/40 shadow-2xl space-y-3">
@@ -4492,9 +4442,9 @@ class ImpulseApp {
 
             ${match.status === 'Completed' && match.results && match.results.first ? `
               <div class="mt-2 pt-2 border-t border-white/10 flex items-center gap-3 text-xs">
-                <span class="text-amber-400 font-bold">🥇 ${this.teams[match.results.first]?.name || '-'}</span>
-                ${match.results.second ? `<span class="text-slate-300 font-medium">🥈 ${this.teams[match.results.second]?.name || '-'}</span>` : ''}
-                ${match.results.third ? `<span class="text-amber-700 font-medium">🥉 ${this.teams[match.results.third]?.name || '-'}</span>` : ''}
+                <span class="text-amber-400 font-bold">🥇 ${(this.teams[match.results.first] && this.teams[match.results.first].name) || '-'}</span>
+                ${match.results.second ? `<span class="text-slate-300 font-medium">🥈 ${(this.teams[match.results.second] && this.teams[match.results.second].name) || '-'}`</span>` : ''}
+                ${match.results.third ? `<span class="text-amber-700 font-medium">🥉 ${(this.teams[match.results.third] && this.teams[match.results.third].name) || '-'}`</span>` : ''}
               </div>
             ` : ''}
           </div>
@@ -4531,17 +4481,17 @@ class ImpulseApp {
           <div class="grid grid-cols-3 gap-2 mt-2 pt-2 border-t border-white/10 text-center text-xs">
             <div class="bg-amber-500/10 border border-amber-500/30 rounded-lg p-1.5">
               <div class="text-base">🥇</div>
-              <div class="font-sports font-bold text-amber-400 text-xs truncate">${t1?.name || '-'}</div>
+              <div class="font-sports font-bold text-amber-400 text-xs truncate">${(t1 && t1.name) || '-'}</div>
               <div class="text-[9px] text-slate-400">1st Place</div>
             </div>
             <div class="bg-slate-300/10 border border-slate-300/30 rounded-lg p-1.5">
               <div class="text-base">🥈</div>
-              <div class="font-sports font-bold text-slate-200 text-xs truncate">${t2?.name || '-'}</div>
+              <div class="font-sports font-bold text-slate-200 text-xs truncate">${(t2 && t2.name) || '-'}</div>
               <div class="text-[9px] text-slate-400">2nd Place</div>
             </div>
             <div class="bg-amber-800/10 border border-amber-800/30 rounded-lg p-1.5">
               <div class="text-base">🥉</div>
-              <div class="font-sports font-bold text-amber-600 text-xs truncate">${t3?.name || '-'}</div>
+              <div class="font-sports font-bold text-amber-600 text-xs truncate">${(t3 && t3.name) || '-'}</div>
               <div class="text-[9px] text-slate-400">3rd Place</div>
             </div>
           </div>
@@ -4553,7 +4503,7 @@ class ImpulseApp {
   renderHouseStatCard(teamId) {
     const t = this.teams[teamId];
     const points = this.state.housesPoints[teamId] || 0;
-    const wins = this.schedule.filter(m => m.status === 'Completed' && m.results?.first === teamId).length;
+    const wins = this.schedule.filter(m => m.status === 'Completed' && m.results && m.results.first === teamId).length;
 
     return `
       <div class="glass-card rounded-xl p-3.5 border border-white/10 flex items-center justify-between">
@@ -4735,7 +4685,7 @@ class ImpulseApp {
             >
               <span class="text-base">📢</span>
               <span>Flash Alerts</span>
-              ${this.state?.flashAnnouncement?.active ? '<span class="w-2.5 h-2.5 rounded-full bg-amber-300 animate-ping absolute top-2 right-2"></span>' : ''}
+              ${(this.state && this.state.flashAnnouncement && this.state.flashAnnouncement.active) ? '<span class="w-2.5 h-2.5 rounded-full bg-amber-300 animate-ping absolute top-2 right-2"></span>' : ''}
             </button>
 
             <button 
@@ -4792,8 +4742,8 @@ class ImpulseApp {
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
             ${['brahmos', 'prithvi', 'trishul', 'agni'].map(houseId => {
-              const currentPts = this.state.housesPoints?.[houseId] || 0;
-              const teamInfo = this.teams?.[houseId] || { name: houseId.toUpperCase() };
+              const currentPts = (this.state.housesPoints && this.state.housesPoints[houseId]) || 0;
+              const teamInfo = (this.teams && this.teams[houseId]) || { name: houseId.toUpperCase() };
               const dotColor = houseId === 'brahmos' ? 'bg-blue-400 shadow-[0_0_8px_#60a5fa]' : houseId === 'prithvi' ? 'bg-emerald-400 shadow-[0_0_8px_#34d399]' : houseId === 'trishul' ? 'bg-cyan-400 shadow-[0_0_8px_#22d3ee]' : 'bg-red-400 shadow-[0_0_8px_#f87171]';
               return `
                 <div class="p-3 rounded-xl bg-black/50 border border-white/10 space-y-2">
@@ -4930,7 +4880,7 @@ class ImpulseApp {
               
               <div class="grid grid-cols-3 gap-2">
                 <div>
-                  <label class="text-[10px] text-amber-400 font-bold block mb-0.5">🥇 1st Place (+${this.state.pointsSettings?.first || 5} pts):</label>
+                  <label class="text-[10px] text-amber-400 font-bold block mb-0.5">🥇 1st Place (+${(this.state.pointsSettings && this.state.pointsSettings.first) || 5} pts):</label>
                   <select id="admin-pos-first" class="w-full bg-slate-900 border border-amber-500/40 rounded p-1.5 text-xs text-white font-semibold">
                     <option value="">None</option>
                     <option value="brahmos">Brahmos</option>
@@ -4940,7 +4890,7 @@ class ImpulseApp {
                   </select>
                 </div>
                 <div>
-                  <label class="text-[10px] text-slate-300 font-bold block mb-0.5">🥈 2nd Place (+${this.state.pointsSettings?.second || 3} pts):</label>
+                  <label class="text-[10px] text-slate-300 font-bold block mb-0.5">🥈 2nd Place (+${(this.state.pointsSettings && this.state.pointsSettings.second) || 3} pts):</label>
                   <select id="admin-pos-second" class="w-full bg-slate-900 border border-slate-400/40 rounded p-1.5 text-xs text-white font-semibold">
                     <option value="">None</option>
                     <option value="brahmos">Brahmos</option>
@@ -4950,7 +4900,7 @@ class ImpulseApp {
                   </select>
                 </div>
                 <div>
-                  <label class="text-[10px] text-amber-700 font-bold block mb-0.5">🥉 3rd Place (+${this.state.pointsSettings?.third || 1} pts):</label>
+                  <label class="text-[10px] text-amber-700 font-bold block mb-0.5">🥉 3rd Place (+${(this.state.pointsSettings && this.state.pointsSettings.third) || 1} pts):</label>
                   <select id="admin-pos-third" class="w-full bg-slate-900 border border-amber-800/40 rounded p-1.5 text-xs text-white font-semibold">
                     <option value="">None</option>
                     <option value="brahmos">Brahmos</option>
@@ -5048,15 +4998,15 @@ class ImpulseApp {
           <div class="grid grid-cols-3 gap-2">
             <div>
               <label class="text-[10px] text-slate-400 block mb-1">1st Place Points:</label>
-              <input id="admin-pts-first" type="number" min="0" value="${this.state.pointsSettings?.first || 5}" class="w-full bg-slate-900 border border-white/20 rounded p-2 text-xs text-white text-center font-bold" />
+              <input id="admin-pts-first" type="number" min="0" value="${(this.state.pointsSettings && this.state.pointsSettings.first) || 5}" class="w-full bg-slate-900 border border-white/20 rounded p-2 text-xs text-white text-center font-bold" />
             </div>
             <div>
               <label class="text-[10px] text-slate-400 block mb-1">2nd Place Points:</label>
-              <input id="admin-pts-second" type="number" min="0" value="${this.state.pointsSettings?.second || 3}" class="w-full bg-slate-900 border border-white/20 rounded p-2 text-xs text-white text-center font-bold" />
+              <input id="admin-pts-second" type="number" min="0" value="${(this.state.pointsSettings && this.state.pointsSettings.second) || 3}" class="w-full bg-slate-900 border border-white/20 rounded p-2 text-xs text-white text-center font-bold" />
             </div>
             <div>
               <label class="text-[10px] text-slate-400 block mb-1">3rd Place Points:</label>
-              <input id="admin-pts-third" type="number" min="0" value="${this.state.pointsSettings?.third || 1}" class="w-full bg-slate-900 border border-white/20 rounded p-2 text-xs text-white text-center font-bold" />
+              <input id="admin-pts-third" type="number" min="0" value="${(this.state.pointsSettings && this.state.pointsSettings.third) || 1}" class="w-full bg-slate-900 border border-white/20 rounded p-2 text-xs text-white text-center font-bold" />
             </div>
           </div>
 
@@ -5082,8 +5032,8 @@ class ImpulseApp {
             <h2 class="font-sports font-extrabold text-sm text-red-400 uppercase tracking-wider flex items-center gap-1.5">
               <span>🚨 Flash Official Announcement Controller</span>
             </h2>
-            <span class="text-[10px] ${this.state.flashAnnouncement?.active ? 'bg-red-500 text-white font-bold animate-pulse shadow-[0_0_8px_#ef4444]' : 'bg-slate-800 text-slate-400'} px-2.5 py-0.5 rounded font-mono">
-              ${this.state.flashAnnouncement?.active ? 'LIVE ON ALL SCREENS 🔴' : 'OFFLINE'}
+            <span class="text-[10px] ${(this.state.flashAnnouncement && this.state.flashAnnouncement.active) ? 'bg-red-500 text-white font-bold animate-pulse shadow-[0_0_8px_#ef4444]' : 'bg-slate-800 text-slate-400'} px-2.5 py-0.5 rounded font-mono">
+              ${(this.state.flashAnnouncement && this.state.flashAnnouncement.active) ? 'LIVE ON ALL SCREENS 🔴' : 'OFFLINE'}
             </span>
           </div>
 
@@ -5095,13 +5045,13 @@ class ImpulseApp {
             <div>
               <label class="block text-[10px] text-slate-400 font-medium mb-1">Announcement Authority / Header:</label>
               <select id="admin-flash-sender" class="w-full bg-slate-900 border border-white/20 rounded p-2 text-xs text-white">
-                <option value="FROM THE PRINCIPAL'S DESK" ${(this.state.flashAnnouncement?.sender === "FROM THE PRINCIPAL'S DESK") ? 'selected' : ''}>FROM THE PRINCIPAL'S DESK</option>
-                <option value="PRINCIPAL SIR'S INSTRUCTION" ${(this.state.flashAnnouncement?.sender === "PRINCIPAL SIR'S INSTRUCTION") ? 'selected' : ''}>PRINCIPAL SIR'S INSTRUCTION</option>
-                <option value="FROM VICE PRINCIPAL INSTRUCTION" ${(this.state.flashAnnouncement?.sender === "FROM VICE PRINCIPAL INSTRUCTION") ? 'selected' : ''}>FROM VICE PRINCIPAL INSTRUCTION</option>
-                <option value="VICE PRINCIPAL'S INSTRUCTION" ${(this.state.flashAnnouncement?.sender === "VICE PRINCIPAL'S INSTRUCTION") ? 'selected' : ''}>VICE PRINCIPAL'S INSTRUCTION</option>
-                <option value="URGENT GROUND NOTICE" ${(this.state.flashAnnouncement?.sender === "URGENT GROUND NOTICE") ? 'selected' : ''}>URGENT GROUND NOTICE</option>
-                <option value="SPORTS COMMITTEE NOTICE" ${(this.state.flashAnnouncement?.sender === "SPORTS COMMITTEE NOTICE") ? 'selected' : ''}>SPORTS COMMITTEE NOTICE</option>
-                <option value="CULTURAL COMMITTEE" ${(this.state.flashAnnouncement?.sender === "CULTURAL COMMITTEE") ? 'selected' : ''}>CULTURAL COMMITTEE</option>
+                <option value="FROM THE PRINCIPAL'S DESK" ${((this.state.flashAnnouncement && this.state.flashAnnouncement.sender) === "FROM THE PRINCIPAL'S DESK") ? 'selected' : ''}>FROM THE PRINCIPAL'S DESK</option>
+                <option value="PRINCIPAL SIR'S INSTRUCTION" ${((this.state.flashAnnouncement && this.state.flashAnnouncement.sender) === "PRINCIPAL SIR'S INSTRUCTION") ? 'selected' : ''}>PRINCIPAL SIR'S INSTRUCTION</option>
+                <option value="FROM VICE PRINCIPAL INSTRUCTION" ${((this.state.flashAnnouncement && this.state.flashAnnouncement.sender) === "FROM VICE PRINCIPAL INSTRUCTION") ? 'selected' : ''}>FROM VICE PRINCIPAL INSTRUCTION</option>
+                <option value="VICE PRINCIPAL'S INSTRUCTION" ${((this.state.flashAnnouncement && this.state.flashAnnouncement.sender) === "VICE PRINCIPAL'S INSTRUCTION") ? 'selected' : ''}>VICE PRINCIPAL'S INSTRUCTION</option>
+                <option value="URGENT GROUND NOTICE" ${((this.state.flashAnnouncement && this.state.flashAnnouncement.sender) === "URGENT GROUND NOTICE") ? 'selected' : ''}>URGENT GROUND NOTICE</option>
+                <option value="SPORTS COMMITTEE NOTICE" ${((this.state.flashAnnouncement && this.state.flashAnnouncement.sender) === "SPORTS COMMITTEE NOTICE") ? 'selected' : ''}>SPORTS COMMITTEE NOTICE</option>
+                <option value="CULTURAL COMMITTEE" ${((this.state.flashAnnouncement && this.state.flashAnnouncement.sender) === "CULTURAL COMMITTEE") ? 'selected' : ''}>CULTURAL COMMITTEE</option>
               </select>
             </div>
 
@@ -5112,7 +5062,7 @@ class ImpulseApp {
                 rows="2" 
                 placeholder="E.g.: All students and house captains must assemble at the main ground immediately for Principal Sir's special address."
                 class="w-full bg-slate-900 border border-white/20 rounded-lg p-2.5 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-red-400"
-              >${this.state.flashAnnouncement?.text || ''}</textarea>
+              >${(this.state.flashAnnouncement && this.state.flashAnnouncement.text) || ''}</textarea>
             </div>
           </div>
 
@@ -5326,7 +5276,7 @@ class ImpulseApp {
   }
 
   saveCustomFirebaseConfig() {
-    const raw = document.getElementById('custom-firebase-input')?.value.trim();
+    const raw = (document.getElementById('custom-firebase-input') ? document.getElementById('custom-firebase-input').value.trim() : '');
     if (!raw) {
       alert('Please paste your Firebase Web App configuration object.');
       return;
@@ -5426,8 +5376,8 @@ class ImpulseApp {
       return;
     }
 
-    const teamA = teamASelect?.value || null;
-    const teamB = teamBSelect?.value || null;
+    const teamA = (teamASelect ? teamASelect.value : null) || null;
+    const teamB = (teamBSelect ? teamBSelect.value : null) || null;
 
     const newMatch = {
       id: 'sp-' + Date.now(),
@@ -5435,10 +5385,10 @@ class ImpulseApp {
       date: '30.11.2026',
       session: 'FN',
       sessionLabel: 'Forenoon',
-      time: timeInput?.value.trim() || '9:30 AM',
+      time: (timeInput ? timeInput.value.trim() : '') || '9:30 AM',
       name: name,
-      category: catSelect?.value || 'Men',
-      venue: venueInput?.value.trim() || 'KPM Ground',
+      category: (catSelect ? catSelect.value : 'Men') || 'Men',
+      venue: (venueInput ? venueInput.value.trim() : 'KPM Ground') || 'KPM Ground',
       status: 'Upcoming',
       liveScore: {
         teamA: teamA,
@@ -5475,25 +5425,25 @@ class ImpulseApp {
     // Note: Matches marked 'Live' remain active together in Featured Matches
 
     const wasCompleted = match.status === 'Completed';
-    const prevFirst = wasCompleted ? match.results?.first : null;
-    const prevSecond = wasCompleted ? match.results?.second : null;
-    const prevThird = wasCompleted ? match.results?.third : null;
+    const prevFirst = wasCompleted ? (match.results ? match.results.first : null) : null;
+    const prevSecond = wasCompleted ? (match.results ? match.results.second : null) : null;
+    const prevThird = wasCompleted ? (match.results ? match.results.third : null) : null;
 
     match.status = selectedStatus;
 
-    const teamAVal = document.getElementById('admin-teamA')?.value || 'tbd';
-    const teamBVal = document.getElementById('admin-teamB')?.value || 'tbd';
+    const teamAVal = (document.getElementById('admin-teamA') ? document.getElementById('admin-teamA').value : 'tbd') || 'tbd';
+    const teamBVal = (document.getElementById('admin-teamB') ? document.getElementById('admin-teamB').value : 'tbd') || 'tbd';
 
     match.liveScore = {
       teamA: (teamAVal === 'tbd' || !teamAVal) ? null : teamAVal,
       teamB: (teamBVal === 'tbd' || !teamBVal) ? null : teamBVal,
-      scoreA: Number(document.getElementById('admin-scoreA')?.value || 0),
-      scoreB: Number(document.getElementById('admin-scoreB')?.value || 0)
+      scoreA: Number((document.getElementById('admin-scoreA') ? document.getElementById('admin-scoreA').value : 0) || 0),
+      scoreB: Number((document.getElementById('admin-scoreB') ? document.getElementById('admin-scoreB').value : 0) || 0)
     };
 
-    const first = document.getElementById('admin-pos-first')?.value || null;
-    const second = document.getElementById('admin-pos-second')?.value || null;
-    const third = document.getElementById('admin-pos-third')?.value || null;
+    const first = (document.getElementById('admin-pos-first') ? document.getElementById('admin-pos-first').value : null) || null;
+    const second = (document.getElementById('admin-pos-second') ? document.getElementById('admin-pos-second').value : null) || null;
+    const third = (document.getElementById('admin-pos-third') ? document.getElementById('admin-pos-third').value : null) || null;
 
     match.results = { first, second, third };
 
@@ -5564,8 +5514,8 @@ class ImpulseApp {
   }
 
   publishFlashAnnouncement() {
-    const sender = document.getElementById('admin-flash-sender')?.value || "FROM THE PRINCIPAL'S DESK";
-    const text = document.getElementById('admin-flash-text')?.value?.trim();
+    const sender = (document.getElementById('admin-flash-sender') ? document.getElementById('admin-flash-sender').value : "FROM THE PRINCIPAL'S DESK") || "FROM THE PRINCIPAL'S DESK";
+    const text = (document.getElementById('admin-flash-text') && document.getElementById('admin-flash-text').value ? document.getElementById('admin-flash-text').value.trim() : '');
 
     if (!text) {
       alert('Please enter an announcement or instruction before publishing.');
@@ -5637,9 +5587,9 @@ class ImpulseApp {
   }
 
   updatePointsSettings() {
-    const f = Number(document.getElementById('admin-pts-first')?.value || 5);
-    const s = Number(document.getElementById('admin-pts-second')?.value || 3);
-    const t = Number(document.getElementById('admin-pts-third')?.value || 1);
+    const f = Number((document.getElementById('admin-pts-first') ? document.getElementById('admin-pts-first').value : 5) || 5);
+    const s = Number((document.getElementById('admin-pts-second') ? document.getElementById('admin-pts-second').value : 3) || 3);
+    const t = Number((document.getElementById('admin-pts-third') ? document.getElementById('admin-pts-third').value : 1) || 1);
 
     this.state.pointsSettings = { first: f, second: s, third: t };
     this.recalculateTotalPoints();
@@ -5932,10 +5882,10 @@ class ImpulseApp {
     if (!this.state[meetKey]) this.state[meetKey] = { events: [] };
     if (!this.state[meetKey].chiefGuest) this.state[meetKey].chiefGuest = {};
 
-    const name = document.getElementById('admin-cg-name')?.value.trim() || '';
-    const desig = document.getElementById('admin-cg-desig')?.value.trim() || '';
-    const org = document.getElementById('admin-cg-org')?.value.trim() || '';
-    const topic = document.getElementById('admin-cg-topic')?.value.trim() || '';
+    const name = (document.getElementById('admin-cg-name') ? document.getElementById('admin-cg-name').value.trim() : '') || '';
+    const desig = (document.getElementById('admin-cg-desig') ? document.getElementById('admin-cg-desig').value.trim() : '') || '';
+    const org = (document.getElementById('admin-cg-org') ? document.getElementById('admin-cg-org').value.trim() : '') || '';
+    const topic = (document.getElementById('admin-cg-topic') ? document.getElementById('admin-cg-topic').value.trim() : '') || '';
 
     this.state[meetKey].chiefGuest = {
       name,
@@ -5954,19 +5904,19 @@ class ImpulseApp {
     if (!this.state[meetKey]) this.state[meetKey] = { events: [] };
     if (!this.state[meetKey].events) this.state[meetKey].events = [];
 
-    const name = document.getElementById('admin-ev-name')?.value.trim();
+    const name = (document.getElementById('admin-ev-name') ? document.getElementById('admin-ev-name').value.trim() : '');
     if (!name) {
       alert('Please enter an event or session title.');
       return;
     }
 
-    const cat = document.getElementById('admin-ev-cat')?.value.trim() || 'General';
-    const date = document.getElementById('admin-ev-date')?.value.trim() || '01.12.2026';
-    const day = Number(document.getElementById('admin-ev-day')?.value || 1);
-    const time = document.getElementById('admin-ev-time')?.value.trim() || '10:00 AM';
-    const session = document.getElementById('admin-ev-session')?.value || 'FN';
-    const venue = document.getElementById('admin-ev-venue')?.value.trim() || 'Main Auditorium';
-    const incharge = document.getElementById('admin-ev-incharge')?.value.trim() || '';
+    const cat = (document.getElementById('admin-ev-cat') ? document.getElementById('admin-ev-cat').value.trim() : 'General') || 'General';
+    const date = (document.getElementById('admin-ev-date') ? document.getElementById('admin-ev-date').value.trim() : '01.12.2026') || '01.12.2026';
+    const day = Number((document.getElementById('admin-ev-day') ? document.getElementById('admin-ev-day').value : 1) || 1);
+    const time = (document.getElementById('admin-ev-time') ? document.getElementById('admin-ev-time').value.trim() : '10:00 AM') || '10:00 AM';
+    const session = (document.getElementById('admin-ev-session') ? document.getElementById('admin-ev-session').value : 'FN') || 'FN';
+    const venue = (document.getElementById('admin-ev-venue') ? document.getElementById('admin-ev-venue').value.trim() : 'Main Auditorium') || 'Main Auditorium';
+    const incharge = (document.getElementById('admin-ev-incharge') ? document.getElementById('admin-ev-incharge').value.trim() : '') || '';
 
     const newEvent = {
       id: `${meetKey === 'scientificEvents' ? 'sci' : 'cult'}-${Date.now().toString().slice(-4)}`,
@@ -6019,8 +5969,8 @@ class ImpulseApp {
   }
 
   updateEventAnnouncements() {
-    const cHead = document.getElementById('admin-cultural-heading')?.value || '';
-    const sHead = document.getElementById('admin-scientific-heading')?.value || '';
+    const cHead = (document.getElementById('admin-cultural-heading') ? document.getElementById('admin-cultural-heading').value : '') || '';
+    const sHead = (document.getElementById('admin-scientific-heading') ? document.getElementById('admin-scientific-heading').value : '') || '';
 
     if (!this.state.culturalEvents) this.state.culturalEvents = {};
     if (!this.state.scientificEvents) this.state.scientificEvents = {};
@@ -6994,7 +6944,7 @@ class ImpulseApp {
 
   /* ----------------- 10. ANNOUNCEMENT ALERT CHIME (STRICTLY ONCE PER NOTICE) ----------------- */
   checkAndPlayAnnouncementChime(isInitial = false) {
-    const ann = this.state?.flashAnnouncement;
+    const ann = this.state && this.state.flashAnnouncement;
     if (!ann || !ann.active || !ann.text || !ann.timestamp) return;
 
     // If initial page load and the notice was posted over 2 minutes ago, don't blast sound on entry
@@ -7322,8 +7272,15 @@ class ImpulseApp {
     let model = '';
     let osVersion = '';
 
-    // 1. Android Phones & Tablets
-    if (uaLower.includes('android') || platLower.includes('android')) {
+    // 1. Smart TV (Teachmint X, Android IFP, Smart TVs - checked FIRST before generic Android)
+    if (uaLower.includes('teachmint') || uaLower.includes('smart-tv') || uaLower.includes('smarttv') || uaLower.includes('tv') || platLower.includes('teachmint') || window.location.hash.includes('tv') || window.location.search.includes('tv')) {
+      category = 'Smart TV';
+      brand = 'Teachmint X TV';
+      model = 'Classroom Screen';
+      osVersion = 'Teachmint OS';
+
+    // 2. Android Phones & Tablets
+    } else if (uaLower.includes('android') || platLower.includes('android')) {
       category = 'Android';
       brand = 'Android Phone';
 
@@ -7732,7 +7689,7 @@ class ImpulseApp {
   }
 
   getTvVideos() {
-    return (this.state?.tvVideos || []).filter(v => v.showInTv);
+    return ((this.state && this.state.tvVideos) || []).filter(v => v.showInTv);
   }
 
   addTvVideo() {

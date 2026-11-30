@@ -225,21 +225,20 @@
           <div style="margin-top: 8px; font-size: 18px; font-weight: 800; color: #ffffff; text-align: center; letter-spacing: 1px;" id="tvVideoTitle">TEAM DISCUSSION</div>
         </div>
       </section>
-          <!-- SLIDE 7: STADIUM PHOTO HIGHLIGHTS (100+ PHOTOS CYCLE) -->
+          <!-- SLIDE 7: STADIUM PHOTO HIGHLIGHTS (AUTO-SHUFFLE SLIDESHOW) -->
       <section id="slide-7" class="tv-slide">
         <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%;">
           <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 1200px; margin-bottom: 8px;">
             <div style="display: flex; align-items: center; gap: 8px;">
               <span style="font-size: 16px;">📸</span>
-              <span style="font-size: 14px; font-weight: 900; color: #f59e0b; letter-spacing: 1.5px; text-transform: uppercase;">STADIUM MOMENTS • LIVE GALLERY</span>
+              <span style="font-size: 14px; font-weight: 900; color: #f59e0b; letter-spacing: 1.5px; text-transform: uppercase;">STADIUM MOMENTS • LIVE SHUFFLE GALLERY</span>
             </div>
             <div style="font-size: 12px; font-weight: 800; color: #94a3b8; background: rgba(0,0,0,0.6); padding: 4px 12px; border-radius: 9999px; border: 1px solid rgba(255,255,255,0.15);" id="tvPhotoCounter">
               PHOTO 1
             </div>
           </div>
           <div style="position: relative; width: 100%; max-width: 1200px; height: 70vh; border-radius: 16px; overflow: hidden; background: #000; border: 2px solid rgba(245,158,11,0.4); box-shadow: 0 16px 40px rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center;">
-            <img id="tvHtmlGalleryImg" src="assets/theme-bg.jpg" alt="Stadium Highlight" style="width: 100%; height: 100%; object-fit: contain; background: #000;" />
-            <iframe id="tvHtmlDriveFolderIframe" style="width: 100%; height: 100%; border: 0; display: none; background: #111;" allow="autoplay *; fullscreen *"></iframe>
+            <img id="tvHtmlGalleryImg" src="assets/theme-bg.jpg" alt="Stadium Highlight" style="width: 100%; height: 100%; object-fit: contain; background: #000; transition: opacity 0.5s ease-in-out;" />
             <div id="tvPhotoCaptionOverlay" style="position: absolute; bottom: 0; inset-x: 0; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); padding: 24px; text-align: left;">
               <div style="font-size: 12px; font-weight: 800; color: #f59e0b; text-transform: uppercase;" id="tvPhotoCategory">SPORTS MOMENT</div>
               <div style="font-size: 24px; font-weight: 900; color: #ffffff; text-transform: uppercase;" id="tvPhotoCaption">IMPULSE '26 Celebration</div>
@@ -402,12 +401,16 @@
         dots[j].classList.toggle('active', j === currentSlide);
       }
       if (currentSlide === 6) {
+        if (tvPhotoInterval) { clearInterval(tvPhotoInterval); tvPhotoInterval = null; }
         playTvHtmlVideo();
       } else if (currentSlide === 7) {
-        updateTvHtmlPhoto();
         var vPlayer = document.getElementById('tvHtmlVideoPlayer');
         if (vPlayer) { vPlayer.pause(); }
+        updateTvHtmlPhoto();
+        if (tvPhotoInterval) clearInterval(tvPhotoInterval);
+        tvPhotoInterval = setInterval(updateTvHtmlPhoto, 3500);
       } else {
+        if (tvPhotoInterval) { clearInterval(tvPhotoInterval); tvPhotoInterval = null; }
         var vPlayer = document.getElementById('tvHtmlVideoPlayer');
         if (vPlayer) { vPlayer.pause(); }
       }
@@ -560,48 +563,45 @@
     }
 
     
+    var tvShuffledPhotos = [];
+    var tvPhotoInterval = null;
+
+    function shuffleTvArray(arr) {
+      var shuffled = arr.slice();
+      for (var i = shuffled.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var temp = shuffled[i];
+        shuffled[i] = shuffled[j];
+        shuffled[j] = temp;
+      }
+      return shuffled;
+    }
+
     function updateTvHtmlPhoto() {
-      var dIframe = document.getElementById('tvHtmlDriveFolderIframe');
       var img = document.getElementById('tvHtmlGalleryImg');
-      var overlay = document.getElementById('tvPhotoCaptionOverlay');
+      var cap = document.getElementById('tvPhotoCaption');
+      var cat = document.getElementById('tvPhotoCategory');
       var counter = document.getElementById('tvPhotoCounter');
 
-      // If Google Drive Folder is connected by Admin
-      if (liveState.gallery && liveState.gallery.driveFolderId) {
-        var folderId = liveState.gallery.driveFolderId;
-        var folderEmbedUrl = 'https://drive.google.com/embeddedfolderview?id=' + folderId + '#grid';
-        if (dIframe) {
-          if (dIframe.src.indexOf(folderId) === -1) {
-            dIframe.src = folderEmbedUrl;
-          }
-          dIframe.style.display = 'block';
-        }
-        if (img) img.style.display = 'none';
-        if (overlay) overlay.style.display = 'none';
-        if (counter) counter.innerText = 'OFFICIAL GOOGLE DRIVE ALBUM';
-        return;
-      }
-
-      // Otherwise cycle individual photos
-      if (dIframe) dIframe.style.display = 'none';
-      if (img) img.style.display = 'block';
-      if (overlay) overlay.style.display = 'block';
-
-      var photos = (liveState.gallery && liveState.gallery.photos) ? liveState.gallery.photos.filter(function(p){ return p.showInTv; }) : [];
-      if (photos.length === 0) {
-        photos = [
+      var rawPhotos = (liveState.gallery && liveState.gallery.photos) ? liveState.gallery.photos.filter(function(p){ return p.showInTv; }) : [];
+      if (rawPhotos.length === 0) {
+        rawPhotos = [
           { url: 'assets/theme-bg.jpg', caption: 'Ignite the Spirit. Launch the Legacy.', category: 'IMPULSE 26' },
           { url: 'assets/rathinam-header-banner.jpg', caption: 'Rathinam College of Physiotherapy', category: 'Annual Sports Meet' }
         ];
       }
-      var photo = photos[tvPhotoIndex % photos.length];
-      var cap = document.getElementById('tvPhotoCaption');
-      var cat = document.getElementById('tvPhotoCategory');
 
-      if (img && photo.url) img.src = photo.url;
-      if (cap) cap.innerText = photo.caption || photo.event || 'IMPULSE Moment';
-      if (cat) cat.innerText = photo.category || 'Stadium Highlights';
-      if (counter) counter.innerText = 'PHOTO ' + ((tvPhotoIndex % photos.length) + 1) + ' OF ' + photos.length;
+      if (tvShuffledPhotos.length !== rawPhotos.length) {
+        tvShuffledPhotos = shuffleTvArray(rawPhotos);
+      }
+
+      var photo = tvShuffledPhotos[tvPhotoIndex % tvShuffledPhotos.length];
+      if (img && photo && photo.url) {
+        img.src = photo.url;
+      }
+      if (cap && photo) cap.innerText = photo.caption || photo.event || 'IMPULSE Moment';
+      if (cat && photo) cat.innerText = photo.category || 'Stadium Highlights';
+      if (counter) counter.innerText = 'PHOTO ' + ((tvPhotoIndex % tvShuffledPhotos.length) + 1) + ' OF ' + tvShuffledPhotos.length;
       tvPhotoIndex++;
     }
 

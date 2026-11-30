@@ -1,5 +1,5 @@
 // Vercel Serverless Function: /api/gallery-sync
-// Persists photos to GitHub live-data branch and serves via high-speed global Edge CDN
+// Automatically extracts Google Drive folder photos, persists to GitHub live-data branch, and serves via high-speed global Edge CDN
 
 import https from 'https';
 
@@ -12,7 +12,6 @@ const REPO = 'impulse26';
 const BRANCH = 'live-data';
 const MANIFEST_PATH = 'gallery/manifest.json';
 
-// In-memory cache for ultra-fast 10ms responses
 let cachedManifest = null;
 let lastFetchTime = 0;
 
@@ -51,10 +50,55 @@ function githubRequest(endpoint, options = {}) {
   });
 }
 
+// Fetch photos directly from a public Google Drive folder
+function extractDriveFolderPhotos(folderId) {
+  return new Promise((resolve) => {
+    const url = `https://drive.google.com/embeddedfolderview?id=${folderId}#grid`;
+    const req = https.get(url, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'
+      }
+    }, (res) => {
+      let html = '';
+      res.on('data', chunk => { html += chunk; });
+      res.on('end', () => {
+        try {
+          const regex = /href="https:\/\/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)\/view.*?<div[^>]*class="[^"]*flip-entry-title[^"]*"[^>]*>([^<]+)<\/div>/gs;
+          const photos = [];
+          let match;
+          while ((match = regex.exec(html)) !== null) {
+            const fid = match[1];
+            const rawTitle = match[2].trim();
+            const cleanTitle = rawTitle.replace(/\.(png|jpg|jpeg|webp)$/i, '');
+            const cat = cleanTitle.toUpperCase().includes('KABAD') ? 'Kabaddi' : (cleanTitle.toUpperCase().includes('THROW') ? 'Throwball' : 'Sports Meet');
+            photos.push({
+              id: `drive-${fid}`,
+              event: cleanTitle,
+              category: cat,
+              caption: cleanTitle,
+              url: `https://lh3.googleusercontent.com/d/${fid}=w1920`,
+              published: true,
+              showInTv: true,
+              timestamp: Date.now() + photos.length
+            });
+          }
+          // Shuffle photos randomly
+          photos.sort(() => 0.5 - Math.random());
+          resolve(photos);
+        } catch (err) {
+          resolve([]);
+        }
+      });
+    });
+    req.on('error', () => resolve([]));
+    req.setTimeout(8000, () => { req.abort(); resolve([]); });
+  });
+}
+
 // Fetch current manifest from live-data branch
 async function getManifest() {
   const now = Date.now();
-  if (cachedManifest && (now - lastFetchTime) < 5000) {
+  if (cachedManifest && (now - lastFetchTime) < 3000) {
     return cachedManifest;
   }
 
@@ -70,7 +114,6 @@ async function getManifest() {
     }
   } catch (e) {}
 
-  // Fallback default
   return { photos: [], _sha: null };
 }
 
@@ -83,7 +126,7 @@ export default async function handler(req, res) {
     return res.status(200).end();
   }
 
-  // GET: Return all photos & Google Drive Folder ID for student phones & stadium TV
+  // GET: Return all photos for student phones & stadium TV
   if (req.method === 'GET') {
     res.setHeader('Cache-Control', 'public, max-age=2, s-maxage=2, stale-while-revalidate=5');
     const manifest = await getManifest();
@@ -114,14 +157,22 @@ export default async function handler(req, res) {
 
       if (driveFolderId !== null) {
         updatedDriveFolderId = driveFolderId;
+        if (driveFolderId) {
+          // Automatically extract and shuffle all photos from the Drive Folder!
+          const extractedPhotos = await extractDriveFolderPhotos(driveFolderId);
+          if (extractedPhotos.length > 0) {
+            // Merge extracted photos so they appear first and shuffled
+            const existingNonDrive = currentPhotos.filter(p => !p.id.startsWith('drive-'));
+            currentPhotos = [...extractedPhotos, ...existingNonDrive];
+          }
+        }
       }
 
-      // Process each incoming photo
+      // Process any direct incoming photos
       for (const p of incomingPhotos) {
         const photoId = p.id || ('photo-' + Date.now() + '-' + Math.random().toString(36).substring(2, 7));
         let photoUrl = p.url || '';
 
-        // If photo contains base64 image data, push to GitHub live-data branch as a permanent blob/file
         if (photoUrl.startsWith('data:image/')) {
           const base64Data = photoUrl.replace(/^data:image\/[a-z]+;base64,/, '');
           const filePath = `gallery/${photoId}.jpg`;
@@ -137,7 +188,6 @@ export default async function handler(req, res) {
             });
 
             if (putRes.status === 200 || putRes.status === 201) {
-              // Use super-fast CDN URL for zero latency across campus
               photoUrl = `https://cdn.jsdelivr.net/gh/${OWNER}/${REPO}@${BRANCH}/${filePath}`;
             }
           } catch (uploadErr) {
@@ -156,7 +206,6 @@ export default async function handler(req, res) {
           timestamp: p.timestamp || Date.now()
         };
 
-        // Prepend so newest appears first
         const existingIdx = currentPhotos.findIndex(x => x.id === photoId);
         if (existingIdx >= 0) {
           currentPhotos[existingIdx] = newPhotoItem;
@@ -174,7 +223,7 @@ export default async function handler(req, res) {
       const manifestJsonBase64 = Buffer.from(JSON.stringify(updatedManifestData, null, 2)).toString('base64');
 
       const manifestPayload = {
-        message: `Update gallery manifest (${currentPhotos.length} photos)`,
+        message: `Update gallery manifest (${currentPhotos.length} photos, driveFolder: ${updatedDriveFolderId})`,
         content: manifestJsonBase64,
         branch: BRANCH
       };
@@ -194,7 +243,7 @@ export default async function handler(req, res) {
       return res.status(200).json({
         status: 'success',
         message: driveFolderId !== null 
-          ? `Google Drive folder successfully broadcasted to all devices!` 
+          ? `Extracted ${currentPhotos.length} photos from Google Drive and broadcasted to all devices!` 
           : `Uploaded & synchronized ${incomingPhotos.length} photos to cloud!`,
         driveFolderId: updatedDriveFolderId,
         totalPhotos: currentPhotos.length,

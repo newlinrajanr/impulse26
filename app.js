@@ -6315,24 +6315,6 @@ class ImpulseApp {
 
     return `
       <div class="space-y-6 animate-in fade-in duration-300 pb-12">
-        ${g.driveFolderId ? `
-          <!-- OFFICIAL GOOGLE DRIVE ALBUM -->
-          <div class="p-4 rounded-2xl border border-blue-500/40 bg-blue-950/30 space-y-3">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <span class="text-lg">📁</span>
-                <span class="font-sports font-black text-xs sm:text-sm uppercase text-white">Official Google Drive Album (100+ Photos)</span>
-              </div>
-              <a href="https://drive.google.com/drive/folders/${g.driveFolderId}" target="_blank" class="px-3 py-1 rounded-lg bg-blue-500 hover:bg-blue-400 text-slate-950 font-sports font-bold text-xs flex items-center gap-1 shadow">
-                <span>Open in Drive ↗</span>
-              </a>
-            </div>
-            <div class="w-full h-80 sm:h-96 rounded-xl overflow-hidden border border-white/10 bg-black">
-              <iframe src="https://drive.google.com/embeddedfolderview?id=${g.driveFolderId}#grid" class="w-full h-full border-0" allow="autoplay"></iframe>
-            </div>
-          </div>
-        ` : ''}
-
         <!-- HEADER -->
         <div class="text-center space-y-2 pt-2">
           <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-sports font-black uppercase tracking-widest shadow">

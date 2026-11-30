@@ -7780,18 +7780,14 @@ class ImpulseApp {
     const video = document.getElementById('tvDirectVideoPlayer');
     if (!video) return;
 
-    // Autoplay strategy: Try unmuted first; if Teachmint/browser blocks unmuted, immediately switch to muted so video plays automatically without staying stuck!
-    video.muted = false;
+    // Guaranteed Autoplay Strategy: Start MUTED so modern browser policies (Chrome/Android TV) NEVER block autoplay!
+    video.muted = true;
     video.play().then(() => {
-      this.updateTvVideoSoundBtn(true);
-    }).catch(() => {
-      console.log('[TV VIDEO] Unmuted autoplay blocked by browser policy, switching to muted autoplay!');
-      video.muted = true;
-      video.play().then(() => {
-        this.updateTvVideoSoundBtn(false);
-      }).catch(err => {
-        console.warn('[TV VIDEO] Autoplay error:', err);
-      });
+      console.log('[TV VIDEO] Muted autoplay started successfully!');
+      this.updateTvVideoSoundBtn(false);
+    }).catch((err) => {
+      console.warn('[TV VIDEO] Direct play error, switching to fallback:', err);
+      this.handleTvVideoError();
     });
   }
 
@@ -7878,17 +7874,20 @@ class ImpulseApp {
             />
           ` : directUrl ? `
             <video 
-              id="tvDirectVideoPlayer"
-              src="${directUrl}" 
-              autoplay 
-              playsinline
-              class="w-full h-full object-contain bg-black pointer-events-auto"
-              style="max-height: 74vh;"
-              controlsList="nodownload nofullscreen noremoteplayback"
-              disablePictureInPicture
-              onended="app.handleTvVideoEnded()"
-              onerror="app.handleTvVideoError()"
-            ></video>
+                id="tvDirectVideoPlayer"
+                src="${directUrl}" 
+                autoplay 
+                muted 
+                playsinline 
+                webkit-playsinline 
+                preload="auto"
+                class="w-full h-full object-contain bg-black pointer-events-auto"
+                style="max-height: 74vh;"
+                controlsList="nodownload nofullscreen noremoteplayback"
+                disablePictureInPicture
+                onended="app.handleTvVideoEnded()"
+                onerror="app.handleTvVideoError()"
+              ></video>
           ` : ''}
 
           <!-- Standby Fallback Iframe (Only if direct stream is unsupported or private) -->

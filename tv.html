@@ -208,6 +208,23 @@
       <section id="slide-5" class="tv-slide">
         <div class="squad-container" id="squadAgni"></div>
       </section>
+          <!-- SLIDE 6: OFFICIAL EVENT VIDEO REEL -->
+      <section id="slide-6" class="tv-slide">
+        <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%;">
+          <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 1200px; margin-bottom: 8px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="display: inline-block; width: 10px; height: 10px; border-radius: 9999px; background: #dc2626; animation: livePulse 1.2s infinite;"></span>
+              <span style="font-size: 14px; font-weight: 900; color: #f59e0b; letter-spacing: 1.5px; text-transform: uppercase;" id="tvVideoCategory">EVENT HIGHLIGHT REEL</span>
+            </div>
+            <button id="tvHtmlSoundBtn" onclick="toggleTvHtmlSound()" style="background: rgba(0,0,0,0.85); color: #f59e0b; border: 1px solid rgba(245,158,11,0.5); padding: 5px 16px; border-radius: 9999px; font-size: 12px; font-weight: 800; cursor: pointer;">🔊 SOUND ON</button>
+          </div>
+          <div style="position: relative; width: 100%; max-width: 1200px; height: 70vh; border-radius: 16px; overflow: hidden; background: #000; border: 2px solid rgba(245,158,11,0.4); box-shadow: 0 16px 40px rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center;">
+            <video id="tvHtmlVideoPlayer" autoplay muted playsinline webkit-playsinline preload="auto" style="width: 100%; height: 100%; object-fit: contain; background: #000;" onended="handleTvHtmlVideoEnded()" onerror="handleTvHtmlVideoError()"></video>
+            <iframe id="tvHtmlVideoIframe" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: none;" allow="autoplay *; fullscreen *; encrypted-media *"></iframe>
+          </div>
+          <div style="margin-top: 8px; font-size: 18px; font-weight: 800; color: #ffffff; text-align: center; letter-spacing: 1px;" id="tvVideoTitle">TEAM DISCUSSION</div>
+        </div>
+      </section>
     </main>
 
     <!-- Footer HUD -->
@@ -215,6 +232,7 @@
       <div>RATHINAM COLLEGE OF PHYSIOTHERAPY, COIMBATORE • TEACHMINT X BROADCAST MODE</div>
       <div class="slide-dots" id="slideDots">
         <div class="dot active"></div>
+        <div class="dot"></div>
         <div class="dot"></div>
         <div class="dot"></div>
         <div class="dot"></div>
@@ -228,8 +246,10 @@
   <!-- Bulletproof Self-Contained TV Engine -->
   <script>
     var currentSlide = 0;
-    var totalSlides = 6;
+    var totalSlides = 7;
     var slideTimer = null;
+    var defaultVideoUrl = "https://drive.usercontent.google.com/download?id=1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl&export=download";
+    var defaultEmbedUrl = "https://drive.google.com/file/d/1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl/preview?autoplay=1";
     var liveState = {
       housesPoints: { brahmos: 0, prithvi: 0, trishul: 0, agni: 0 },
       matches: [
@@ -357,6 +377,12 @@
       for (var j = 0; j < dots.length; j++) {
         dots[j].classList.toggle('active', j === currentSlide);
       }
+      if (currentSlide === 6) {
+        playTvHtmlVideo();
+      } else {
+        var vPlayer = document.getElementById('tvHtmlVideoPlayer');
+        if (vPlayer) { vPlayer.pause(); }
+      }
     }
 
     function nextSlide() {
@@ -441,6 +467,62 @@
         }
       };
       xhr.send();
+    }
+
+    
+    function playTvHtmlVideo() {
+      var vPlayer = document.getElementById('tvHtmlVideoPlayer');
+      var vIframe = document.getElementById('tvHtmlVideoIframe');
+      if (!vPlayer) return;
+
+      var vUrl = defaultVideoUrl;
+      var vTitle = "TEAM DISCUSSION";
+      var vCat = "Media Announcement";
+
+      if (liveState.tvVideos && liveState.tvVideos.length > 0) {
+        var vid = liveState.tvVideos[0];
+        if (vid.directUrl) vUrl = vid.directUrl;
+        if (vid.title) vTitle = vid.title;
+        if (vid.category) vCat = vid.category;
+      }
+
+      var titleEl = document.getElementById('tvVideoTitle');
+      var catEl = document.getElementById('tvVideoCategory');
+      if (titleEl) titleEl.innerText = vTitle;
+      if (catEl) catEl.innerText = vCat;
+
+      vPlayer.src = vUrl;
+      vPlayer.muted = true;
+      vPlayer.style.display = 'block';
+      if (vIframe) vIframe.style.display = 'none';
+
+      // Start muted autoplay
+      vPlayer.play().catch(function(err) {
+        console.warn('tvHtmlVideo play error:', err);
+        handleTvHtmlVideoError();
+      });
+    }
+
+    function toggleTvHtmlSound() {
+      var vPlayer = document.getElementById('tvHtmlVideoPlayer');
+      var btn = document.getElementById('tvHtmlSoundBtn');
+      if (!vPlayer) return;
+      vPlayer.muted = !vPlayer.muted;
+      if (btn) btn.innerText = vPlayer.muted ? "🔇 SOUND OFF (CLICK FOR SOUND)" : "🔊 SOUND ON";
+    }
+
+    function handleTvHtmlVideoEnded() {
+      nextSlide();
+    }
+
+    function handleTvHtmlVideoError() {
+      var vPlayer = document.getElementById('tvHtmlVideoPlayer');
+      var vIframe = document.getElementById('tvHtmlVideoIframe');
+      if (vPlayer) vPlayer.style.display = 'none';
+      if (vIframe) {
+        vIframe.src = defaultEmbedUrl;
+        vIframe.style.display = 'block';
+      }
     }
 
     function toggleFullScreen() {

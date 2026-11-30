@@ -2838,10 +2838,14 @@ class ImpulseApp {
         <div class="max-w-xl sm:max-w-2xl md:max-w-5xl lg:max-w-6xl xl:max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4 md:gap-6">
           <div class="flex items-center gap-2 sm:gap-3 md:gap-4 cursor-pointer shrink-0" onclick="app.navigateTo('/')">
             <img 
-              src="assets/rcp-seal-logo.png?v=36" 
-              alt="RCP" 
-              class="w-14 h-14 sm:w-16 sm:h-16 md:w-18 md:h-18 lg:w-20 lg:h-20 rounded-full shadow-2xl object-contain shrink-0 transition-transform hover:scale-105 filter drop-shadow-[0_0_14px_rgba(245,158,11,0.55)]" 
-            />
+                src="assets/rcp-seal-logo.png?v=50" 
+                alt="RCP" 
+                width="72"
+                height="72"
+                style="width: 72px; height: 72px; min-width: 72px; min-height: 72px; max-width: 72px; max-height: 72px; object-fit: contain; display: block; border-radius: 9999px; flex-shrink: 0;"
+                class="rounded-full shadow-2xl object-contain shrink-0 transition-transform hover:scale-105"
+                onerror="this.onerror=null; this.src='assets/favicon.png';"
+              />
             <div>
               <div class="font-sports font-black text-sm sm:text-lg md:text-xl lg:text-2xl leading-tight text-white tracking-wide flex items-center gap-1.5 sm:gap-2">
                 <span>RCP IMPULSE ’26</span>
@@ -3339,7 +3343,7 @@ class ImpulseApp {
         <!-- TV TOP BAR -->
         <div class="relative z-20 px-6 py-3.5 bg-black/75 border-b border-white/15 backdrop-blur-xl flex items-center justify-between">
           <div class="flex items-center gap-3">
-            <img src="assets/rcp-seal-logo.png?v=36" alt="RCP" class="w-16 h-16 sm:w-20 sm:h-20 object-contain rounded-full shadow-2xl filter drop-shadow-[0_0_12px_rgba(245,158,11,0.5)] shrink-0" />
+            <img src="assets/rcp-seal-logo.png?v=50" alt="RCP" width="80" height="80" style="width: 80px; height: 80px; min-width: 80px; min-height: 80px; max-width: 80px; max-height: 80px; object-fit: contain; display: block; border-radius: 9999px; flex-shrink: 0;" class="rounded-full shadow-2xl shrink-0" onerror="this.onerror=null; this.src='assets/favicon.png';" />
             <div>
               <div class="font-sports font-black text-lg sm:text-xl text-white tracking-wider flex items-center gap-2">
                 <span>RCP IMPULSE ’26</span>

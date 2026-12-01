@@ -346,9 +346,9 @@
       ]
     },
     "audioMaster": {
-      "isPlaying": true,
+      "isPlaying": false,
       "volume": 100,
-      "updatedAt": 1796112763391
+      "updatedAt": 1796112801124
     },
     "tvVideos": [
       {
@@ -2541,5 +2541,5 @@
       "logo": "assets/team-logo-agni.png"
     }
   },
-  "timestamp": 1796112763644
+  "timestamp": 1796112801124
 }

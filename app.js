@@ -3046,7 +3046,18 @@ class ImpulseApp {
             const currentCount = (this.state.gallery.photos || []).length;
             if (gData.photos.length !== currentCount) {
               this.state.gallery.photos = gData.photos;
-              if (window.location.hash.includes('gallery') || window.location.hash.includes('admin')) {
+              if (window.location.hash.includes('gallery') || window.location.hash.includes('admin') || this.isTvMode) {
+                this.render();
+              }
+            }
+          }
+          if (gData && gData.videos && gData.videos.length > 0) {
+            const currentVids = this.state.tvVideos || [];
+            const changedVids = gData.videos.length !== currentVids.length || gData.videos.some((v, i) => !currentVids[i] || currentVids[i].id !== v.id);
+            if (changedVids) {
+              this.state.tvVideos = gData.videos;
+              try { localStorage.setItem('rcp_permanent_tv_videos', JSON.stringify(gData.videos)); } catch (e) {}
+              if (window.location.hash.includes('admin') || (this.isTvMode && this.tvSlideIndex !== 7)) {
                 this.render();
               }
             }

@@ -1473,7 +1473,7 @@ const EMBEDDED_SCHEDULE = [
     "name": "Chess (Men)",
     "category": "Men",
     "venue": "Indoor Sports Arena",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -1481,10 +1481,10 @@ const EMBEDDED_SCHEDULE = [
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
-      "fourth": null
+      "first": "trishul",
+      "second": "agni",
+      "third": "agni",
+      "fourth": "brahmos"
     },
     "gameType": "individual"
   },
@@ -1499,7 +1499,7 @@ const EMBEDDED_SCHEDULE = [
     "name": "Carrom (Women)",
     "category": "Women",
     "venue": "Indoor Sports Arena",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -1507,12 +1507,12 @@ const EMBEDDED_SCHEDULE = [
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
-      "fourth": null
+      "first": "brahmos",
+      "second": "prithvi",
+      "third": "prithvi",
+      "fourth": "trishul"
     },
-    "gameType": "individual"
+    "gameType": "group"
   },
   {
     "id": "game-07",
@@ -1924,27 +1924,31 @@ const EMBEDDED_STATE = {
     ]
   },
   "housesPoints": {
-    "brahmos": 26,
-    "prithvi": 17,
-    "trishul": 34,
-    "agni": 15
+    "brahmos": 37,
+    "prithvi": 28,
+    "trishul": 41,
+    "agni": 20
   },
   "pointsHistory": {
     "brahmos": [
       0,
-      26
+      26,
+      37
     ],
     "prithvi": [
       0,
-      17
+      17,
+      28
     ],
     "trishul": [
       0,
-      34
+      34,
+      41
     ],
     "agni": [
       0,
-      15
+      15,
+      20
     ]
   },
   "results": [],
@@ -2275,7 +2279,7 @@ const EMBEDDED_STATE = {
       "name": "Chess (Men)",
       "category": "Men",
       "venue": "Indoor Sports Arena",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -2283,10 +2287,10 @@ const EMBEDDED_STATE = {
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
-        "fourth": null
+        "first": "trishul",
+        "second": "agni",
+        "third": "agni",
+        "fourth": "brahmos"
       },
       "gameType": "individual"
     },
@@ -2301,7 +2305,7 @@ const EMBEDDED_STATE = {
       "name": "Carrom (Women)",
       "category": "Women",
       "venue": "Indoor Sports Arena",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -2309,12 +2313,12 @@ const EMBEDDED_STATE = {
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
-        "fourth": null
+        "first": "brahmos",
+        "second": "prithvi",
+        "third": "prithvi",
+        "fourth": "trishul"
       },
-      "gameType": "individual"
+      "gameType": "group"
     },
     {
       "id": "game-07",

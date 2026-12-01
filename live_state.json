@@ -174,9 +174,9 @@
     "liveMatch": null,
     "flashAnnouncement": {
       "active": true,
-      "sender": "FROM THE PRINCIPAL'S DESK",
+      "sender": "SPORTS COMMITTEE NOTICE",
       "text": "AFTERNOON  MATCH FOR (CHESS WOMEN) AND (CARROM MEN)",
-      "timestamp": 1796112339971
+      "timestamp": 1796112359208
     },
     "gallery": {
       "published": true,
@@ -2541,5 +2541,5 @@
       "logo": "assets/team-logo-agni.png"
     }
   },
-  "timestamp": 1796112339971
+  "timestamp": 1796112359208
 }

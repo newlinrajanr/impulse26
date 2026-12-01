@@ -173,10 +173,10 @@
     "results": [],
     "liveMatch": null,
     "flashAnnouncement": {
-      "active": true,
-      "sender": "SPORTS COMMITTEE NOTICE",
-      "text": "chess (men) and carrom (women)",
-      "timestamp": 1796106570819
+      "active": false,
+      "sender": "",
+      "text": "",
+      "timestamp": 1796106597141
     },
     "gallery": {
       "published": true,
@@ -2541,5 +2541,5 @@
       "logo": "assets/team-logo-agni.png"
     }
   },
-  "timestamp": 1796106570823
+  "timestamp": 1796106597141
 }

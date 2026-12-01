@@ -177,10 +177,10 @@
     "results": [],
     "liveMatch": null,
     "flashAnnouncement": {
-      "active": false,
-      "sender": "",
-      "text": "",
-      "timestamp": 1796121127058
+      "active": true,
+      "sender": "SPORTS COMMITTEE NOTICE",
+      "text": "🏆 CHESS (GIRLS) RESULTS: 🥇 1st – AGNI | 🥈 2nd – BRAHMOS | 🥉 3rd – PRITHVI! ♟️  \n\n🏆 CARROM (BOYS) RESULTS: 🥇 1st – TRISHUL | 🥈 2nd – BRAHMOS | 🥉 3rd – PRITHVI!",
+      "timestamp": 1796121170699
     },
     "gallery": {
       "published": true,
@@ -2545,5 +2545,5 @@
       "logo": "assets/team-logo-agni.png"
     }
   },
-  "timestamp": 1796121127058
+  "timestamp": 1796121170699
 }

@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796048567148,
+  "updatedAt": 1796100560483,
   "driveFolderId": "1RhhyqoE40mMMEubob-2hb_nIwtciHAux",
   "photos": [
     {
@@ -162,5 +162,39 @@
       "showInTv": true,
       "timestamp": 1796048567147
     }
-  ]
+  ],
+  "_sha": "3d270b5643010d4bea2e2d581f3c51c8fa42acc7",
+  "videos": [
+    {
+      "id": "vid_1KZFjHZKrtSzaf1Jdmu1Bgyz--6N1Ljvw",
+      "title": "Kabbadi & volleyball boys",
+      "category": "Event Video",
+      "url": "https://drive.google.com/file/d/1KZFjHZKrtSzaf1Jdmu1Bgyz--6N1Ljvw/view?usp=sharing",
+      "embedUrl": "https://drive.google.com/file/d/1KZFjHZKrtSzaf1Jdmu1Bgyz--6N1Ljvw/preview?autoplay=1",
+      "showInTv": true,
+      "durationSeconds": 122,
+      "timestamp": 1796100565228
+    },
+    {
+      "id": "vid_1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl",
+      "title": "TEAM DISCUSSION",
+      "category": "Event Video",
+      "url": "https://drive.google.com/file/d/1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl/view?usp=sharing",
+      "embedUrl": "https://drive.google.com/file/d/1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl/preview?autoplay=1",
+      "showInTv": true,
+      "durationSeconds": 63,
+      "timestamp": 1796100568291
+    },
+    {
+      "id": "vid_1wdWXwmcrh_xTfNH64swfyuItG1hJDCW6",
+      "title": "Throw ball & kabbadi girls",
+      "category": "Event Video",
+      "url": "https://drive.google.com/file/d/1wdWXwmcrh_xTfNH64swfyuItG1hJDCW6/view?usp=sharing",
+      "embedUrl": "https://drive.google.com/file/d/1wdWXwmcrh_xTfNH64swfyuItG1hJDCW6/preview?autoplay=1",
+      "showInTv": true,
+      "durationSeconds": 102,
+      "timestamp": 1796100565797
+    }
+  ],
+  "videoFolderId": "1QSF23QyvRfXSGIwE3wLuxpmBwCQswRJ9"
 }

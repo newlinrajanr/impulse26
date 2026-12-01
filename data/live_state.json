@@ -3055,21 +3055,33 @@
   "tvVideos": [
     {
       "id": "vid_1KZFjHZKrtSzaf1Jdmu1Bgyz--6N1Ljvw",
-      "title": "RCP IMPULSE '26 \u2014 CELEBRATION REEL",
+      "title": "Kabbadi & volleyball boys",
       "category": "Event Video",
       "url": "https://drive.google.com/file/d/1KZFjHZKrtSzaf1Jdmu1Bgyz--6N1Ljvw/view?usp=sharing",
       "embedUrl": "https://drive.google.com/file/d/1KZFjHZKrtSzaf1Jdmu1Bgyz--6N1Ljvw/preview?autoplay=1",
       "showInTv": true,
+      "durationSeconds": 122,
       "timestamp": 1795945761490
     },
     {
       "id": "vid_1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl",
-      "title": "TEAM DISCUSSION & SPORTS ACTION",
+      "title": "TEAM DISCUSSION.MOV",
       "category": "Event Video",
       "url": "https://drive.google.com/file/d/1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl/view?usp=sharing",
       "embedUrl": "https://drive.google.com/file/d/1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl/preview?autoplay=1",
       "showInTv": true,
+      "durationSeconds": 63,
       "timestamp": 1795945761491
+    },
+    {
+      "id": "vid_1wdWXwmcrh_xTfNH64swfyuItG1hJDCW6",
+      "title": "Throw ball & kabbadi girls",
+      "category": "Event Video",
+      "url": "https://drive.google.com/file/d/1wdWXwmcrh_xTfNH64swfyuItG1hJDCW6/view?usp=sharing",
+      "embedUrl": "https://drive.google.com/file/d/1wdWXwmcrh_xTfNH64swfyuItG1hJDCW6/preview?autoplay=1",
+      "showInTv": true,
+      "durationSeconds": 102,
+      "timestamp": 1795945761492
     }
   ]
 }

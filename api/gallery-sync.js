@@ -11,6 +11,7 @@ const OWNER = 'newlinrajanr';
 const REPO = 'impulse26';
 const BRANCH = 'live-data';
 const MANIFEST_PATH = 'gallery/manifest.json';
+const DEFAULT_VIDEO_FOLDER_ID = '1QSF23QyvRfXSGIwE3wLuxpmBwCQswRJ9';
 
 let cachedManifest = null;
 let lastFetchTime = 0;
@@ -96,6 +97,114 @@ function extractDriveFolderPhotos(folderId) {
   });
 }
 
+function rangeGetBuffer(url, start, end, redirects = 3) {
+  return new Promise((resolve) => {
+    const req = https.get(url, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
+        'Range': `bytes=${start}-${end}`
+      }
+    }, (res) => {
+      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location && redirects > 0) {
+        res.resume();
+        return resolve(rangeGetBuffer(res.headers.location, start, end, redirects - 1));
+      }
+      const chunks = [];
+      res.on('data', c => chunks.push(c));
+      res.on('end', () => resolve({
+        buf: Buffer.concat(chunks),
+        contentRange: res.headers['content-range'] || ''
+      }));
+    });
+    req.on('error', () => resolve(null));
+    req.setTimeout(6000, () => { req.abort(); resolve(null); });
+  });
+}
+
+async function getDriveVideoDurationSeconds(fid) {
+  try {
+    const url = `https://drive.usercontent.google.com/download?id=${fid}&export=download&confirm=t`;
+    let offset = 0;
+    let totalSize = 0;
+    for (let i = 0; i < 12; i++) {
+      const res = await rangeGetBuffer(url, offset, offset + 15);
+      if (!res || !res.buf || res.buf.length < 8) break;
+      if (!totalSize && res.contentRange.includes('/')) {
+        totalSize = parseInt(res.contentRange.split('/')[1], 10) || 0;
+      }
+      let size = res.buf.readUInt32BE(0);
+      const tag = res.buf.slice(4, 8).toString('latin1');
+      let hdrLen = 8;
+      if (size === 1 && res.buf.length >= 16) {
+        size = Number(res.buf.readBigUInt64BE(8));
+        hdrLen = 16;
+      } else if (size === 0 && totalSize) {
+        size = totalSize - offset;
+      }
+      if (tag === 'moov') {
+        const moov = await rangeGetBuffer(url, offset + hdrLen, offset + hdrLen + Math.min(512, size - hdrLen - 1));
+        if (!moov || !moov.buf) return null;
+        const idx = moov.buf.indexOf('mvhd');
+        if (idx >= 4 && moov.buf.length >= idx + 28) {
+          const mvhd = moov.buf.slice(idx + 4);
+          const version = mvhd[0];
+          const timescale = version === 0 ? mvhd.readUInt32BE(12) : mvhd.readUInt32BE(20);
+          const duration = version === 0 ? mvhd.readUInt32BE(16) : Number(mvhd.readBigUInt64BE(24));
+          if (timescale > 0) return Math.ceil(duration / timescale);
+        }
+        return null;
+      }
+      if (!size || size < 8) break;
+      offset += size;
+      if (totalSize && offset >= totalSize) break;
+    }
+  } catch (e) {}
+  return null;
+}
+
+function extractDriveFolderVideos(folderId) {
+  return new Promise((resolve) => {
+    const url = `https://drive.google.com/embeddedfolderview?id=${folderId}#grid`;
+    const req = https.get(url, {
+      headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)' }
+    }, (res) => {
+      let html = '';
+      res.on('data', chunk => { html += chunk; });
+      res.on('end', async () => {
+        try {
+          const regex = /href="https:\/\/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)\/view.*?<div[^>]*class="[^"]*flip-entry-title[^"]*"[^>]*>([^<]+)<\/div>/gs;
+          const items = [];
+          let match;
+          while ((match = regex.exec(html)) !== null) {
+            const fid = match[1];
+            const rawTitle = match[2].trim().replace(/&amp;/g, '&');
+            const cleanTitle = rawTitle.replace(/\.(mp4|mov|webm|mkv|avi)$/i, '').trim();
+            items.push({ fid, cleanTitle });
+          }
+          const videos = await Promise.all(items.map(async (it, idx) => {
+            const dur = await getDriveVideoDurationSeconds(it.fid);
+            return {
+              id: `vid_${it.fid}`,
+              title: it.cleanTitle || `Event Video ${idx + 1}`,
+              category: 'Event Video',
+              url: `https://drive.google.com/file/d/${it.fid}/view?usp=sharing`,
+              embedUrl: `https://drive.google.com/file/d/${it.fid}/preview?autoplay=1`,
+              showInTv: true,
+              durationSeconds: dur || 90,
+              timestamp: Date.now() + idx
+            };
+          }));
+          resolve(videos);
+        } catch (err) {
+          resolve([]);
+        }
+      });
+    });
+    req.on('error', () => resolve([]));
+    req.setTimeout(8000, () => { req.abort(); resolve([]); });
+  });
+}
+
 // Fetch current manifest from live-data branch
 async function getManifest() {
   const now = Date.now();
@@ -133,32 +242,52 @@ export default async function handler(req, res) {
     const manifest = await getManifest();
     const now = Date.now();
 
-    // Auto-scan Drive folder every 45 seconds to pick up any newly dropped photos automatically
-    if (manifest.driveFolderId && (now - lastDriveCheckTime) > 45000) {
+    // Auto-scan Drive folders every 45 seconds to pick up any newly dropped photos & videos automatically
+    const videoFolderId = manifest.videoFolderId || DEFAULT_VIDEO_FOLDER_ID;
+    if ((manifest.driveFolderId || videoFolderId) && (now - lastDriveCheckTime) > 45000) {
       lastDriveCheckTime = now;
       try {
-        const drivePhotos = await extractDriveFolderPhotos(manifest.driveFolderId);
-        if (drivePhotos && drivePhotos.length > 0) {
-          const existingIds = new Set((manifest.photos || []).map(p => p.id));
-          const hasNew = drivePhotos.some(dp => !existingIds.has(dp.id));
-          if (hasNew || drivePhotos.length !== (manifest.photos || []).length) {
-            const nonDrive = (manifest.photos || []).filter(p => !p.id.startsWith('drive-'));
-            manifest.photos = [...drivePhotos, ...nonDrive];
-            manifest.updatedAt = now;
-            cachedManifest = manifest;
-
-            // Save updated manifest in background
-            const jsonB64 = Buffer.from(JSON.stringify(manifest, null, 2)).toString('base64');
-            const savePayload = {
-              message: `Auto-sync ${manifest.photos.length} photos from Google Drive`,
-              content: jsonB64,
-              branch: BRANCH
-            };
-            if (manifest._sha) savePayload.sha = manifest._sha;
-            githubRequest(`/contents/${MANIFEST_PATH}`, { method: 'PUT', body: savePayload })
-              .then(res => { if (res.data && res.data.content) manifest._sha = res.data.content.sha; })
-              .catch(() => {});
+        let changed = false;
+        if (manifest.driveFolderId) {
+          const drivePhotos = await extractDriveFolderPhotos(manifest.driveFolderId);
+          if (drivePhotos && drivePhotos.length > 0) {
+            const existingIds = new Set((manifest.photos || []).map(p => p.id));
+            const hasNew = drivePhotos.some(dp => !existingIds.has(dp.id));
+            if (hasNew || drivePhotos.length !== (manifest.photos || []).length) {
+              const nonDrive = (manifest.photos || []).filter(p => !p.id.startsWith('drive-'));
+              manifest.photos = [...drivePhotos, ...nonDrive];
+              changed = true;
+            }
           }
+        }
+        if (videoFolderId) {
+          const driveVideos = await extractDriveFolderVideos(videoFolderId);
+          if (driveVideos && driveVideos.length > 0) {
+            const existingVids = manifest.videos || [];
+            const existingVidIds = new Set(existingVids.map(v => v.id));
+            const hasNewVid = driveVideos.some(dv => !existingVidIds.has(dv.id));
+            if (hasNewVid || driveVideos.length !== existingVids.length) {
+              manifest.videos = driveVideos;
+              manifest.videoFolderId = videoFolderId;
+              changed = true;
+            }
+          }
+        }
+        if (changed) {
+          manifest.updatedAt = now;
+          cachedManifest = manifest;
+
+          // Save updated manifest in background
+          const jsonB64 = Buffer.from(JSON.stringify(manifest, null, 2)).toString('base64');
+          const savePayload = {
+            message: `Auto-sync ${(manifest.photos || []).length} photos & ${(manifest.videos || []).length} videos from Google Drive`,
+            content: jsonB64,
+            branch: BRANCH
+          };
+          if (manifest._sha) savePayload.sha = manifest._sha;
+          githubRequest(`/contents/${MANIFEST_PATH}`, { method: 'PUT', body: savePayload })
+            .then(res => { if (res.data && res.data.content) manifest._sha = res.data.content.sha; })
+            .catch(() => {});
         }
       } catch (e) {}
     }
@@ -166,8 +295,11 @@ export default async function handler(req, res) {
     return res.status(200).json({
       status: 'success',
       photos: manifest.photos || [],
+      videos: manifest.videos || [],
       driveFolderId: manifest.driveFolderId || '',
+      videoFolderId: videoFolderId,
       count: (manifest.photos || []).length,
+      videoCount: (manifest.videos || []).length,
       timestamp: manifest.updatedAt || Date.now()
     });
   }

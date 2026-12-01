@@ -2130,21 +2130,33 @@ const EMBEDDED_STATE = {
   "tvVideos": [
     {
       "id": "vid_1KZFjHZKrtSzaf1Jdmu1Bgyz--6N1Ljvw",
-      "title": "RCP IMPULSE '26 \u2014 CELEBRATION REEL",
+      "title": "Kabbadi & volleyball boys",
       "category": "Event Video",
       "url": "https://drive.google.com/file/d/1KZFjHZKrtSzaf1Jdmu1Bgyz--6N1Ljvw/view?usp=sharing",
       "embedUrl": "https://drive.google.com/file/d/1KZFjHZKrtSzaf1Jdmu1Bgyz--6N1Ljvw/preview?autoplay=1",
       "showInTv": true,
+      "durationSeconds": 122,
       "timestamp": 1795945761490
     },
     {
       "id": "vid_1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl",
-      "title": "TEAM DISCUSSION & SPORTS ACTION",
+      "title": "TEAM DISCUSSION.MOV",
       "category": "Event Video",
       "url": "https://drive.google.com/file/d/1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl/view?usp=sharing",
       "embedUrl": "https://drive.google.com/file/d/1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl/preview?autoplay=1",
       "showInTv": true,
+      "durationSeconds": 63,
       "timestamp": 1795945761491
+    },
+    {
+      "id": "vid_1wdWXwmcrh_xTfNH64swfyuItG1hJDCW6",
+      "title": "Throw ball & kabbadi girls",
+      "category": "Event Video",
+      "url": "https://drive.google.com/file/d/1wdWXwmcrh_xTfNH64swfyuItG1hJDCW6/view?usp=sharing",
+      "embedUrl": "https://drive.google.com/file/d/1wdWXwmcrh_xTfNH64swfyuItG1hJDCW6/preview?autoplay=1",
+      "showInTv": true,
+      "durationSeconds": 102,
+      "timestamp": 1795945761492
     }
   ],
   "matches": [
@@ -2863,11 +2875,13 @@ class ImpulseApp {
       // Cross-Device Cloud Photo Sync: Load all photos published by admin
       try {
         let cloudPhotos = null;
+        let cloudVideos = null;
         try {
           const gRes = await fetch('/api/gallery-sync?t=' + Date.now());
           if (gRes.ok) {
             const gData = await gRes.json();
             if (gData && gData.photos && gData.photos.length > 0) cloudPhotos = gData.photos;
+            if (gData && gData.videos && gData.videos.length > 0) cloudVideos = gData.videos;
           }
         } catch (e) {}
 
@@ -2887,6 +2901,11 @@ class ImpulseApp {
           }
           this.state.gallery.photos = cloudPhotos;
           console.log('[IMPULSE Gallery] Synced ' + cloudPhotos.length + ' photos from cloud for all devices');
+        }
+        if (cloudVideos && cloudVideos.length > 0) {
+          this.state.tvVideos = cloudVideos;
+          try { localStorage.setItem('rcp_permanent_tv_videos', JSON.stringify(cloudVideos)); } catch (e) {}
+          console.log('[IMPULSE Videos] Synced ' + cloudVideos.length + ' videos from Drive folder');
         }
       } catch (e) {}
 
@@ -3777,7 +3796,7 @@ class ImpulseApp {
       this.tvGalleryPhotoIndex = (this.tvGalleryPhotoIndex + 1);
     }
     if (this.tvSlideIndex === 7) {
-      this.tvVideoIndex = ((this.tvVideoIndex || 0) + 1);
+      this.tvVideoIndex = 0;
     }
     this.scheduleNextTvSlide();
     this.render();
@@ -3813,9 +3832,9 @@ class ImpulseApp {
       const photoCount = Math.max(1, (this.getTvPhotos() || []).length);
       duration = (photoCount * 3500) + 1000;
     } else if (this.tvSlideIndex === 7) {
-      // DYNAMIC: Plays through all videos in the reel; 90s per video or advances on video ended
-      const videoCount = Math.max(1, (this.getTvVideos() || []).length);
-      duration = Math.max(60000, videoCount * 85000);
+      // Per-video shuffle engine handles advancing Video 1 -> Video 2 -> ... -> Standings
+      this.scheduleNextTvVideo();
+      return;
     }
 
     this.tvTimer = setTimeout(() => {
@@ -3823,6 +3842,47 @@ class ImpulseApp {
         this.advanceTvSlide();
       }
     }, duration);
+  }
+
+  stopTvVideoTimer() {
+    if (this.tvVideoTimer) {
+      clearTimeout(this.tvVideoTimer);
+      this.tvVideoTimer = null;
+    }
+  }
+
+  scheduleNextTvVideo() {
+    this.stopTvVideoTimer();
+    if (!this.isTvMode || this.tvSlideIndex !== 7) return;
+    const videos = this.getTvVideos();
+    if (!videos || videos.length === 0) return;
+    const idx = (this.tvVideoIndex || 0) % videos.length;
+    const currentVid = videos[idx];
+    const durSec = Number(currentVid && currentVid.durationSeconds) || 90;
+    const waitMs = (durSec + 3) * 1000;
+
+    this.tvVideoTimer = setTimeout(() => {
+      if (!this.isTvMode || this.tvSlideIndex !== 7) return;
+      this.handleTvVideoEnded();
+    }, waitMs);
+  }
+
+  nextTvVideo(event) {
+    if (event) event.stopPropagation();
+    const videos = this.getTvVideos();
+    if (!videos || videos.length === 0) return;
+    this.tvVideoIndex = ((this.tvVideoIndex || 0) + 1) % videos.length;
+    this.scheduleNextTvVideo();
+    this.render();
+  }
+
+  prevTvVideo(event) {
+    if (event) event.stopPropagation();
+    const videos = this.getTvVideos();
+    if (!videos || videos.length === 0) return;
+    this.tvVideoIndex = ((this.tvVideoIndex || 0) - 1 + videos.length) % videos.length;
+    this.scheduleNextTvVideo();
+    this.render();
   }
 
   startTvRosterScroll() {
@@ -3908,6 +3968,7 @@ class ImpulseApp {
     }
 
     this.stopTvPhotoShuffleTimer();
+    this.stopTvVideoTimer();
     // Release Screen Wake Lock
     this.releaseWakeLock();
 
@@ -4022,6 +4083,9 @@ class ImpulseApp {
       this.startTvPhotoShuffleTimer();
     } else {
       this.stopTvPhotoShuffleTimer();
+    }
+    if (idx !== 7) {
+      this.stopTvVideoTimer();
     }
     this.scheduleNextTvSlide();
     this.render();
@@ -9189,7 +9253,8 @@ class ImpulseApp {
     }
 
     const currentVid = videos[(this.tvVideoIndex || 0) % videos.length];
-    const directUrl = currentVid.directUrl || this.parseVideoDirectUrl(currentVid.url || currentVid.embedUrl);
+    const isDriveVid = Boolean((currentVid.embedUrl && currentVid.embedUrl.includes('drive.google.com')) || (currentVid.url && currentVid.url.includes('drive.google.com')));
+    const directUrl = isDriveVid ? '' : (currentVid.directUrl || this.parseVideoDirectUrl(currentVid.url || currentVid.embedUrl));
     let embedUrl = currentVid.embedUrl || '';
     if (embedUrl.includes('drive.google.com') && !embedUrl.includes('autoplay=1')) {
       embedUrl += (embedUrl.includes('?') ? '&' : '?') + 'autoplay=1';
@@ -9226,7 +9291,7 @@ class ImpulseApp {
               ></video>
           ` : ''}
 
-          <!-- Standby Fallback Iframe (Only if direct stream is unsupported or private) -->
+          <!-- Smooth Hardware-Accelerated Google Drive 1080p Player -->
           <div id="tvVideoIframeContainer" class="relative w-full h-full overflow-hidden flex items-center justify-center ${directUrl ? 'hidden' : ''}">
             <iframe 
               id="tvVideoIframe"
@@ -9237,6 +9302,24 @@ class ImpulseApp {
               allowfullscreen
             ></iframe>
           </div>
+
+          <!-- Manual Video Navigation Arrows -->
+          ${videos.length > 1 ? `
+            <button 
+              onclick="app.prevTvVideo(event)" 
+              title="Previous Video"
+              class="absolute left-3 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-black/75 hover:bg-black/95 border border-white/30 text-white font-black text-lg flex items-center justify-center shadow-2xl active:scale-90 transition-all opacity-80 hover:opacity-100"
+            >
+              ◀
+            </button>
+            <button 
+              onclick="app.nextTvVideo(event)" 
+              title="Next Video"
+              class="absolute right-3 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-black/75 hover:bg-black/95 border border-white/30 text-white font-black text-lg flex items-center justify-center shadow-2xl active:scale-90 transition-all opacity-80 hover:opacity-100"
+            >
+              ▶
+            </button>
+          ` : ''}
 
           <!-- Top Watermark Shield: Displays TV Broadcast HUD & Controls -->
           <div class="absolute top-0 inset-x-0 h-16 bg-gradient-to-b from-black/95 via-black/60 to-transparent flex items-center justify-between px-6 z-20 pointer-events-auto select-none">

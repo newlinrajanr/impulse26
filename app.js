@@ -2893,12 +2893,13 @@ class ImpulseApp {
           }
         } catch (e) {}
 
-        if (!cloudPhotos) {
+        if (!cloudPhotos || !cloudVideos) {
           try {
             const rawRes = await fetch('https://raw.githubusercontent.com/newlinrajanr/impulse26/live-data/gallery/manifest.json?t=' + Date.now());
             if (rawRes.ok) {
               const rawData = await rawRes.json();
-              if (rawData && rawData.photos && rawData.photos.length > 0) cloudPhotos = rawData.photos;
+              if (!cloudPhotos && rawData && rawData.photos && rawData.photos.length > 0) cloudPhotos = rawData.photos;
+              if (!cloudVideos && rawData && rawData.videos && rawData.videos.length > 0) cloudVideos = rawData.videos;
             }
           } catch (e) {}
         }
@@ -3046,9 +3047,18 @@ class ImpulseApp {
     // Poll Cloud Gallery for photos added by admin
     setInterval(async () => {
       try {
-        const gRes = await fetch('/api/gallery-sync?t=' + Date.now());
-        if (gRes.ok) {
-          const gData = await gRes.json();
+        let gData = null;
+        try {
+          const gRes = await fetch('/api/gallery-sync?t=' + Date.now());
+          if (gRes.ok) gData = await gRes.json();
+        } catch (e) {}
+        if (!gData) {
+          try {
+            const rawRes = await fetch('https://raw.githubusercontent.com/newlinrajanr/impulse26/live-data/gallery/manifest.json?t=' + Date.now());
+            if (rawRes.ok) gData = await rawRes.json();
+          } catch (e) {}
+        }
+        if (gData) {
           if (gData && gData.photos) {
             if (!this.state.gallery) this.state.gallery = { published: true, tvAccess: true, photos: [] };
             const currentCount = (this.state.gallery.photos || []).length;

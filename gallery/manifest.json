@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796132584709,
+  "updatedAt": 1796184364742,
   "driveFolderId": "1RhhyqoE40mMMEubob-2hb_nIwtciHAux",
   "photos": [
     {
@@ -323,8 +323,18 @@
       "timestamp": 1796132584919
     }
   ],
-  "_sha": "50ffc010bb4f479359c919703e5415e4f1a5b7eb",
+  "_sha": "5dffd82381010eecbb1f9ca3e6a4d440ccefe3e8",
   "videos": [
+    {
+      "id": "vid_1iJX9SNVaH5GkazZc_R3EVdgww8WDLkT4",
+      "title": "Chess & carrom girls",
+      "category": "Event Video",
+      "url": "https://drive.google.com/file/d/1iJX9SNVaH5GkazZc_R3EVdgww8WDLkT4/view?usp=sharing",
+      "embedUrl": "https://drive.google.com/file/d/1iJX9SNVaH5GkazZc_R3EVdgww8WDLkT4/preview?autoplay=1",
+      "showInTv": true,
+      "durationSeconds": 61,
+      "timestamp": 1796184375648
+    },
     {
       "id": "vid_1KZFjHZKrtSzaf1Jdmu1Bgyz--6N1Ljvw",
       "title": "Kabbadi & volleyball boys",
@@ -333,7 +343,7 @@
       "embedUrl": "https://drive.google.com/file/d/1KZFjHZKrtSzaf1Jdmu1Bgyz--6N1Ljvw/preview?autoplay=1",
       "showInTv": true,
       "durationSeconds": 122,
-      "timestamp": 1796100565228
+      "timestamp": 1796184368630
     },
     {
       "id": "vid_1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl",
@@ -343,7 +353,7 @@
       "embedUrl": "https://drive.google.com/file/d/1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl/preview?autoplay=1",
       "showInTv": true,
       "durationSeconds": 63,
-      "timestamp": 1796100568291
+      "timestamp": 1796184371559
     },
     {
       "id": "vid_1wdWXwmcrh_xTfNH64swfyuItG1hJDCW6",
@@ -353,7 +363,7 @@
       "embedUrl": "https://drive.google.com/file/d/1wdWXwmcrh_xTfNH64swfyuItG1hJDCW6/preview?autoplay=1",
       "showInTv": true,
       "durationSeconds": 102,
-      "timestamp": 1796100565797
+      "timestamp": 1796184368751
     }
   ],
   "videoFolderId": "1QSF23QyvRfXSGIwE3wLuxpmBwCQswRJ9"

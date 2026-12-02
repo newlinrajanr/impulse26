@@ -166,7 +166,7 @@
     "name": "Carrom (Men)",
     "category": "Men",
     "venue": "Indoor Sports Arena",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -174,12 +174,12 @@
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
-      "fourth": null
+      "first": "trishul",
+      "second": "brahmos",
+      "third": "prithvi",
+      "fourth": "agni"
     },
-    "gameType": "individual"
+    "gameType": "group"
   },
   {
     "id": "game-08",
@@ -192,7 +192,7 @@
     "name": "Chess (Women)",
     "category": "Women",
     "venue": "Indoor Sports Arena",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -200,10 +200,10 @@
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
-      "fourth": null
+      "first": "agni",
+      "second": "brahmos",
+      "third": "prithvi",
+      "fourth": "agni"
     },
     "gameType": "individual"
   },

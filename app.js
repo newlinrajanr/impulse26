@@ -1525,7 +1525,7 @@ const EMBEDDED_SCHEDULE = [
     "name": "Carrom (Men)",
     "category": "Men",
     "venue": "Indoor Sports Arena",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -1533,12 +1533,12 @@ const EMBEDDED_SCHEDULE = [
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
-      "fourth": null
+      "first": "trishul",
+      "second": "brahmos",
+      "third": "prithvi",
+      "fourth": "agni"
     },
-    "gameType": "individual"
+    "gameType": "group"
   },
   {
     "id": "game-08",
@@ -1551,7 +1551,7 @@ const EMBEDDED_SCHEDULE = [
     "name": "Chess (Women)",
     "category": "Women",
     "venue": "Indoor Sports Arena",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -1559,10 +1559,10 @@ const EMBEDDED_SCHEDULE = [
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
-      "fourth": null
+      "first": "agni",
+      "second": "brahmos",
+      "third": "prithvi",
+      "fourth": "agni"
     },
     "gameType": "individual"
   },
@@ -1924,31 +1924,35 @@ const EMBEDDED_STATE = {
     ]
   },
   "housesPoints": {
-    "brahmos": 37,
-    "prithvi": 28,
-    "trishul": 41,
-    "agni": 20
+    "brahmos": 47,
+    "prithvi": 34,
+    "trishul": 51,
+    "agni": 28
   },
   "pointsHistory": {
     "brahmos": [
       0,
       26,
-      37
+      37,
+      47
     ],
     "prithvi": [
       0,
       17,
-      28
+      28,
+      34
     ],
     "trishul": [
       0,
       34,
-      41
+      41,
+      51
     ],
     "agni": [
       0,
       15,
-      20
+      20,
+      28
     ]
   },
   "results": [],
@@ -2331,7 +2335,7 @@ const EMBEDDED_STATE = {
       "name": "Carrom (Men)",
       "category": "Men",
       "venue": "Indoor Sports Arena",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -2339,12 +2343,12 @@ const EMBEDDED_STATE = {
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
-        "fourth": null
+        "first": "trishul",
+        "second": "brahmos",
+        "third": "prithvi",
+        "fourth": "agni"
       },
-      "gameType": "individual"
+      "gameType": "group"
     },
     {
       "id": "game-08",
@@ -2357,7 +2361,7 @@ const EMBEDDED_STATE = {
       "name": "Chess (Women)",
       "category": "Women",
       "venue": "Indoor Sports Arena",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -2365,10 +2369,10 @@ const EMBEDDED_STATE = {
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
-        "fourth": null
+        "first": "agni",
+        "second": "brahmos",
+        "third": "prithvi",
+        "fourth": "agni"
       },
       "gameType": "individual"
     },

@@ -183,8 +183,8 @@
     "flashAnnouncement": {
       "active": true,
       "sender": "SPORTS COMMITTEE NOTICE",
-      "text": "ALL STUDENTS GO TO RPS SCHOOL",
-      "timestamp": 1796185441116
+      "text": "ALL STUDENTS GO TO RPS SCHOOL GROUND",
+      "timestamp": 1796185471861
     },
     "gallery": {
       "published": true,
@@ -2729,5 +2729,5 @@
       "logo": "assets/team-logo-agni.png"
     }
   },
-  "timestamp": 1796185441117
+  "timestamp": 1796185471862
 }

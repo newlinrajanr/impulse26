@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796184364742,
+  "updatedAt": 1796184869089,
   "driveFolderId": "1RhhyqoE40mMMEubob-2hb_nIwtciHAux",
   "photos": [
     {
@@ -323,8 +323,18 @@
       "timestamp": 1796132584919
     }
   ],
-  "_sha": "5dffd82381010eecbb1f9ca3e6a4d440ccefe3e8",
+  "_sha": "7f7dbd1f6e2cc712e8ae3165af4eaa5d6d0a07b8",
   "videos": [
+    {
+      "id": "vid_17y0IdPyyX0MIYrFrZBt9UdDS3XQ69hxy",
+      "title": "Chess & carrom boys",
+      "category": "Event Video",
+      "url": "https://drive.google.com/file/d/17y0IdPyyX0MIYrFrZBt9UdDS3XQ69hxy/view?usp=sharing",
+      "embedUrl": "https://drive.google.com/file/d/17y0IdPyyX0MIYrFrZBt9UdDS3XQ69hxy/preview?autoplay=1",
+      "showInTv": true,
+      "durationSeconds": 92,
+      "timestamp": 1796184873891
+    },
     {
       "id": "vid_1iJX9SNVaH5GkazZc_R3EVdgww8WDLkT4",
       "title": "Chess & carrom girls",
@@ -333,7 +343,7 @@
       "embedUrl": "https://drive.google.com/file/d/1iJX9SNVaH5GkazZc_R3EVdgww8WDLkT4/preview?autoplay=1",
       "showInTv": true,
       "durationSeconds": 61,
-      "timestamp": 1796184375648
+      "timestamp": 1796184876720
     },
     {
       "id": "vid_1KZFjHZKrtSzaf1Jdmu1Bgyz--6N1Ljvw",
@@ -343,7 +353,7 @@
       "embedUrl": "https://drive.google.com/file/d/1KZFjHZKrtSzaf1Jdmu1Bgyz--6N1Ljvw/preview?autoplay=1",
       "showInTv": true,
       "durationSeconds": 122,
-      "timestamp": 1796184368630
+      "timestamp": 1796184873028
     },
     {
       "id": "vid_1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl",
@@ -353,7 +363,7 @@
       "embedUrl": "https://drive.google.com/file/d/1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl/preview?autoplay=1",
       "showInTv": true,
       "durationSeconds": 63,
-      "timestamp": 1796184371559
+      "timestamp": 1796184876620
     },
     {
       "id": "vid_1wdWXwmcrh_xTfNH64swfyuItG1hJDCW6",
@@ -363,7 +373,7 @@
       "embedUrl": "https://drive.google.com/file/d/1wdWXwmcrh_xTfNH64swfyuItG1hJDCW6/preview?autoplay=1",
       "showInTv": true,
       "durationSeconds": 102,
-      "timestamp": 1796184368751
+      "timestamp": 1796184873006
     }
   ],
   "videoFolderId": "1QSF23QyvRfXSGIwE3wLuxpmBwCQswRJ9"

@@ -183,8 +183,8 @@
     "flashAnnouncement": {
       "active": true,
       "sender": "SPORTS COMMITTEE NOTICE",
-      "text": "RCP IMPULSE ’26 – FORENOON SPORTS SCHEDULE (9:30 AM): Football 5’s (Men) – RPS TRUF | Badminton (Men) – Indoor Badminton Court | Badminton (Women) – Indoor Badminton Court | Badminton (Mixed Doubles) – Indoor Badminton Court. All events will be conducted simultaneously.",
-      "timestamp": 1796184921026
+      "text": "RCP IMPULSE ’26 – FORENOON SPORTS SCHEDULE (9:30 AM): Football 5’s (Men) – RPS TURF | Badminton (Men) – Indoor Badminton Court | Badminton (Women) – Indoor Badminton Court | Badminton (Mixed Doubles) – Indoor Badminton Court. All events will be conducted simultaneously.",
+      "timestamp": 1796185416622
     },
     "gallery": {
       "published": true,
@@ -2729,5 +2729,5 @@
       "logo": "assets/team-logo-agni.png"
     }
   },
-  "timestamp": 1796184921027
+  "timestamp": 1796185416622
 }

@@ -1577,7 +1577,7 @@ const EMBEDDED_SCHEDULE = [
     "name": "Football 5's (Men)",
     "category": "Men",
     "venue": "KPM Ground",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -1585,10 +1585,10 @@ const EMBEDDED_SCHEDULE = [
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
-      "fourth": null
+      "first": "brahmos",
+      "second": "agni",
+      "third": "prithvi",
+      "fourth": "trishul"
     },
     "gameType": "group"
   },
@@ -1603,7 +1603,7 @@ const EMBEDDED_SCHEDULE = [
     "name": "Badminton (Men)",
     "category": "Men",
     "venue": "Indoor Badminton Court",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -1611,12 +1611,12 @@ const EMBEDDED_SCHEDULE = [
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
-      "fourth": null
+      "first": "prithvi",
+      "second": "brahmos",
+      "third": "trishul",
+      "fourth": "agni"
     },
-    "gameType": "individual"
+    "gameType": "group"
   },
   {
     "id": "game-11",
@@ -1629,7 +1629,7 @@ const EMBEDDED_SCHEDULE = [
     "name": "Badminton (Women)",
     "category": "Women",
     "venue": "Indoor Badminton Court",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -1637,12 +1637,12 @@ const EMBEDDED_SCHEDULE = [
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
-      "fourth": null
+      "first": "trishul",
+      "second": "brahmos",
+      "third": "agni",
+      "fourth": "prithvi"
     },
-    "gameType": "individual"
+    "gameType": "group"
   },
   {
     "id": "game-12",
@@ -1655,7 +1655,7 @@ const EMBEDDED_SCHEDULE = [
     "name": "Badminton (Mixed Doubles)",
     "category": "Combined",
     "venue": "Indoor Badminton Court",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -1663,10 +1663,10 @@ const EMBEDDED_SCHEDULE = [
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
-      "fourth": null
+      "first": "brahmos",
+      "second": "prithvi",
+      "third": "trishul",
+      "fourth": "agni"
     },
     "gameType": "group"
   },
@@ -1681,7 +1681,7 @@ const EMBEDDED_SCHEDULE = [
     "name": "Cricket (Men)",
     "category": "Men",
     "venue": "Main Cricket Ground",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -1689,10 +1689,10 @@ const EMBEDDED_SCHEDULE = [
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
-      "fourth": null
+      "first": "prithvi",
+      "second": "brahmos",
+      "third": "trishul",
+      "fourth": "agni"
     },
     "gameType": "group"
   },
@@ -1924,35 +1924,39 @@ const EMBEDDED_STATE = {
     ]
   },
   "housesPoints": {
-    "brahmos": 47,
-    "prithvi": 34,
-    "trishul": 51,
-    "agni": 28
+    "brahmos": 88,
+    "prithvi": 67,
+    "trishul": 75,
+    "agni": 45
   },
   "pointsHistory": {
     "brahmos": [
       0,
       26,
       37,
-      47
+      47,
+      88
     ],
     "prithvi": [
       0,
       17,
       28,
-      34
+      34,
+      67
     ],
     "trishul": [
       0,
       34,
       41,
-      51
+      51,
+      75
     ],
     "agni": [
       0,
       15,
       20,
-      28
+      28,
+      45
     ]
   },
   "results": [],
@@ -2387,7 +2391,7 @@ const EMBEDDED_STATE = {
       "name": "Football 5's (Men)",
       "category": "Men",
       "venue": "KPM Ground",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -2395,10 +2399,10 @@ const EMBEDDED_STATE = {
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
-        "fourth": null
+        "first": "brahmos",
+        "second": "agni",
+        "third": "prithvi",
+        "fourth": "trishul"
       },
       "gameType": "group"
     },
@@ -2413,7 +2417,7 @@ const EMBEDDED_STATE = {
       "name": "Badminton (Men)",
       "category": "Men",
       "venue": "Indoor Badminton Court",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -2421,12 +2425,12 @@ const EMBEDDED_STATE = {
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
-        "fourth": null
+        "first": "prithvi",
+        "second": "brahmos",
+        "third": "trishul",
+        "fourth": "agni"
       },
-      "gameType": "individual"
+      "gameType": "group"
     },
     {
       "id": "game-11",
@@ -2439,7 +2443,7 @@ const EMBEDDED_STATE = {
       "name": "Badminton (Women)",
       "category": "Women",
       "venue": "Indoor Badminton Court",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -2447,12 +2451,12 @@ const EMBEDDED_STATE = {
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
-        "fourth": null
+        "first": "trishul",
+        "second": "brahmos",
+        "third": "agni",
+        "fourth": "prithvi"
       },
-      "gameType": "individual"
+      "gameType": "group"
     },
     {
       "id": "game-12",
@@ -2465,7 +2469,7 @@ const EMBEDDED_STATE = {
       "name": "Badminton (Mixed Doubles)",
       "category": "Combined",
       "venue": "Indoor Badminton Court",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -2473,10 +2477,10 @@ const EMBEDDED_STATE = {
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
-        "fourth": null
+        "first": "brahmos",
+        "second": "prithvi",
+        "third": "trishul",
+        "fourth": "agni"
       },
       "gameType": "group"
     },
@@ -2491,7 +2495,7 @@ const EMBEDDED_STATE = {
       "name": "Cricket (Men)",
       "category": "Men",
       "venue": "Main Cricket Ground",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -2499,10 +2503,10 @@ const EMBEDDED_STATE = {
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
-        "fourth": null
+        "first": "prithvi",
+        "second": "brahmos",
+        "third": "trishul",
+        "fourth": "agni"
       },
       "gameType": "group"
     },

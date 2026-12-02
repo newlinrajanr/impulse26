@@ -2444,35 +2444,39 @@
     "updatedAt": 1732800000000
   },
   "housesPoints": {
-    "brahmos": 47,
-    "prithvi": 34,
-    "trishul": 51,
-    "agni": 28
+    "brahmos": 88,
+    "prithvi": 67,
+    "trishul": 75,
+    "agni": 45
   },
   "pointsHistory": {
     "brahmos": [
       0,
       26,
       37,
-      47
+      47,
+      88
     ],
     "prithvi": [
       0,
       17,
       28,
-      34
+      34,
+      67
     ],
     "trishul": [
       0,
       34,
       41,
-      51
+      51,
+      75
     ],
     "agni": [
       0,
       15,
       20,
-      28
+      28,
+      45
     ]
   },
   "matches": [
@@ -2695,7 +2699,7 @@
       "name": "Football 5's (Men)",
       "category": "Men",
       "venue": "KPM Ground",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -2703,10 +2707,10 @@
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
-        "fourth": null
+        "first": "brahmos",
+        "second": "agni",
+        "third": "prithvi",
+        "fourth": "trishul"
       },
       "gameType": "group"
     },
@@ -2721,7 +2725,7 @@
       "name": "Badminton (Men)",
       "category": "Men",
       "venue": "Indoor Badminton Court",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -2729,12 +2733,12 @@
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
-        "fourth": null
+        "first": "prithvi",
+        "second": "brahmos",
+        "third": "trishul",
+        "fourth": "agni"
       },
-      "gameType": "individual"
+      "gameType": "group"
     },
     {
       "id": "game-11",
@@ -2747,7 +2751,7 @@
       "name": "Badminton (Women)",
       "category": "Women",
       "venue": "Indoor Badminton Court",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -2755,12 +2759,12 @@
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
-        "fourth": null
+        "first": "trishul",
+        "second": "brahmos",
+        "third": "agni",
+        "fourth": "prithvi"
       },
-      "gameType": "individual"
+      "gameType": "group"
     },
     {
       "id": "game-12",
@@ -2773,7 +2777,7 @@
       "name": "Badminton (Mixed Doubles)",
       "category": "Combined",
       "venue": "Indoor Badminton Court",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -2781,10 +2785,10 @@
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
-        "fourth": null
+        "first": "brahmos",
+        "second": "prithvi",
+        "third": "trishul",
+        "fourth": "agni"
       },
       "gameType": "group"
     },
@@ -2799,7 +2803,7 @@
       "name": "Cricket (Men)",
       "category": "Men",
       "venue": "Main Cricket Ground",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -2807,10 +2811,10 @@
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
-        "fourth": null
+        "first": "prithvi",
+        "second": "brahmos",
+        "third": "trishul",
+        "fourth": "agni"
       },
       "gameType": "group"
     },

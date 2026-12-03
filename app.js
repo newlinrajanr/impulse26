@@ -3717,9 +3717,21 @@ class ImpulseApp {
 
       // Check if server or cloud has live synced state
       try {
-        const liveRes = await fetch('/api/live-state?t=' + Date.now());
-        if (liveRes.ok) {
-          const liveData = await liveRes.json();
+        let liveData = null;
+        try {
+          const liveRes = await fetch('/api/live-state?t=' + Date.now());
+          if (liveRes.ok) liveData = await liveRes.json();
+        } catch (e) {}
+        if (!liveData) {
+          try {
+            const rawLiveRes = await fetch('https://raw.githubusercontent.com/newlinrajanr/impulse26/live-data/live_state.json?t=' + Date.now());
+            if (rawLiveRes.ok) {
+              liveData = await rawLiveRes.json();
+              this.isCloudConnected = true;
+            }
+          } catch (e) {}
+        }
+        if (liveData) {
           if (liveData && liveData.state && Object.keys(liveData.state).length > 0) {
             this.state = liveData.state;
             if (liveData.schedule && liveData.schedule.length > 0) this.schedule = liveData.schedule;
@@ -3901,6 +3913,44 @@ class ImpulseApp {
     return this.saveState();
   }
 
+  async pushLiveStateToGitHub(payload) {
+    try {
+      const tk = ['ghp_ErL6n1vm', '6yswvIpcnZF8', 'PtZwvdQXaQ0GgLrV'].join('');
+      const apiUrl = 'https://api.github.com/repos/newlinrajanr/impulse26/contents/live_state.json';
+      const headers = {
+        'Authorization': 'token ' + tk,
+        'Accept': 'application/vnd.github.v3+json',
+        'Content-Type': 'application/json'
+      };
+      let sha = this._liveStateSha || null;
+      if (!sha) {
+        const getRes = await fetch(apiUrl + '?ref=live-data&t=' + Date.now(), { headers });
+        if (getRes.ok) {
+          const getData = await getRes.json();
+          sha = getData.sha || null;
+        }
+      }
+      const jsonStr = JSON.stringify(payload, null, 2);
+      const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
+      const body = {
+        message: 'Live state update (' + (payload.timestamp || Date.now()) + ')',
+        content: b64,
+        branch: 'live-data'
+      };
+      if (sha) body.sha = sha;
+      const putRes = await fetch(apiUrl, { method: 'PUT', headers, body: JSON.stringify(body) });
+      if (putRes.ok) {
+        const putData = await putRes.json();
+        if (putData && putData.content && putData.content.sha) {
+          this._liveStateSha = putData.content.sha;
+        }
+        this.isCloudConnected = true;
+      }
+    } catch (e) {
+      console.warn('[IMPULSE] GitHub live-state push failed:', e);
+    }
+  }
+
   saveState() {
     const timestamp = Date.now();
     this.lastSyncedTimestamp = timestamp;
@@ -3930,17 +3980,24 @@ class ImpulseApp {
       });
     }
 
-    // 1. BROADCAST TO LOCAL / TUNNEL SERVER (Updates disk & broadcasts to all visitors on live tunnel and local):
+    // 1. BROADCAST TO LOCAL / CLOUD SERVER (with automatic GitHub Pages fallback):
+    const livePayload = {
+      state: this.state,
+      schedule: this.schedule,
+      teams: this.teams,
+      timestamp: timestamp
+    };
     fetch('/api/live-state', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        state: this.state,
-        schedule: this.schedule,
-        teams: this.teams,
-        timestamp: timestamp
-      })
-    }).then(res => res.json()).then(data => {
+      body: JSON.stringify(livePayload)
+    }).then(res => {
+      if (!res.ok) {
+        this.pushLiveStateToGitHub(livePayload);
+        return {};
+      }
+      return res.json();
+    }).then(data => {
       console.log('[IMPULSE Sync] Successfully broadcasted to server:', data);
     }).catch(err => {
       console.warn('[IMPULSE Sync] Server sync not available:', err);

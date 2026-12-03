@@ -147,44 +147,56 @@
       ]
     },
     "housesPoints": {
-      "brahmos": 47,
-      "prithvi": 34,
-      "trishul": 51,
-      "agni": 28
+      "brahmos": 108,
+      "prithvi": 75,
+      "trishul": 84,
+      "agni": 54
     },
     "pointsHistory": {
       "brahmos": [
         0,
         26,
         37,
-        47
+        47,
+        88,
+        98,
+        108
       ],
       "prithvi": [
         0,
         17,
         28,
-        34
+        34,
+        67,
+        71,
+        75
       ],
       "trishul": [
         0,
         34,
         41,
-        51
+        51,
+        75,
+        82,
+        84
       ],
       "agni": [
         0,
         15,
         20,
-        28
+        28,
+        45,
+        47,
+        54
       ]
     },
     "results": [],
     "liveMatch": null,
     "flashAnnouncement": {
-      "active": true,
-      "sender": "SPORTS COMMITTEE NOTICE",
-      "text": "ALL STUDENTS GO TO RPS SCHOOL GROUND",
-      "timestamp": 1796287427425
+      "active": false,
+      "sender": "FROM THE PRINCIPAL'S DESK",
+      "text": "",
+      "timestamp": 0
     },
     "gallery": {
       "published": true,
@@ -192,483 +204,173 @@
       "driveFolderId": "1RhhyqoE40mMMEubob-2hb_nIwtciHAux",
       "photos": [
         {
-          "id": "drive-1Is9ff0WRw2yttvVMYjIKSNYG7juzNhyw",
-          "event": "AGNI BADMINTON TEAM",
-          "category": "Sports Meet",
-          "caption": "AGNI BADMINTON TEAM",
-          "url": "https://lh3.googleusercontent.com/d/1Is9ff0WRw2yttvVMYjIKSNYG7juzNhyw=w1920",
-          "published": true,
-          "showInTv": true,
-          "timestamp": 1796284727988
-        },
-        {
-          "id": "drive-18KZDvILdVGD_zJBsrhcdQq8EYcvJN_C6",
-          "event": "AGNI CARROM BOYS",
-          "category": "Carrom",
-          "caption": "AGNI CARROM BOYS",
-          "url": "https://lh3.googleusercontent.com/d/18KZDvILdVGD_zJBsrhcdQq8EYcvJN_C6=w1920",
-          "published": true,
-          "showInTv": true,
-          "timestamp": 1796284727989
-        },
-        {
-          "id": "drive-1gCkRNZVTmPqqO_E_97DKEjOY5Miwmhcr",
-          "event": "AGNI CARROM GIRLS",
-          "category": "Carrom",
-          "caption": "AGNI CARROM GIRLS",
-          "url": "https://lh3.googleusercontent.com/d/1gCkRNZVTmPqqO_E_97DKEjOY5Miwmhcr=w1920",
-          "published": true,
-          "showInTv": true,
-          "timestamp": 1796284727990
-        },
-        {
-          "id": "drive-135T_4rJtudOLygcSrxFEs4INxldp_Xmy",
-          "event": "AGNI CHESS BOYS",
-          "category": "Chess",
-          "caption": "AGNI CHESS BOYS",
-          "url": "https://lh3.googleusercontent.com/d/135T_4rJtudOLygcSrxFEs4INxldp_Xmy=w1920",
-          "published": true,
-          "showInTv": true,
-          "timestamp": 1796284727991
-        },
-        {
-          "id": "drive-1A_-m6pScRTipjbAkO-8RAhlkOJdGUaq-",
-          "event": "AGNI CHESS GIRLS",
-          "category": "Chess",
-          "caption": "AGNI CHESS GIRLS",
-          "url": "https://lh3.googleusercontent.com/d/1A_-m6pScRTipjbAkO-8RAhlkOJdGUaq-=w1920",
-          "published": true,
-          "showInTv": true,
-          "timestamp": 1796284727992
-        },
-        {
-          "id": "drive-1HX45cGHctVnSIESnIndIWPuINa6VIPgP",
-          "event": "AGNI FOOTBALL TEAM",
-          "category": "Sports Meet",
-          "caption": "AGNI FOOTBALL TEAM",
-          "url": "https://lh3.googleusercontent.com/d/1HX45cGHctVnSIESnIndIWPuINa6VIPgP=w1920",
-          "published": true,
-          "showInTv": true,
-          "timestamp": 1796284727993
-        },
-        {
-          "id": "drive-1BovvJ-7tYAtytUmGLku2zjvlAwTNoFuJ",
-          "event": "AGNI GIRLS KHO KHO",
-          "category": "Sports Meet",
-          "caption": "AGNI GIRLS KHO KHO",
-          "url": "https://lh3.googleusercontent.com/d/1BovvJ-7tYAtytUmGLku2zjvlAwTNoFuJ=w1920",
-          "published": true,
-          "showInTv": true,
-          "timestamp": 1796284727994
-        },
-        {
-          "id": "drive-1hp1jXguDwGWMdR8tAJ1y16umTwJJaFkK",
-          "event": "AGNI KABADDI BOYS",
-          "category": "Kabaddi",
-          "caption": "AGNI KABADDI BOYS",
-          "url": "https://lh3.googleusercontent.com/d/1hp1jXguDwGWMdR8tAJ1y16umTwJJaFkK=w1920",
-          "published": true,
-          "showInTv": true,
-          "timestamp": 1796284727995
-        },
-        {
-          "id": "drive-18dd-PUx6sH6viz2MPHu8KThLVLK59BoR",
-          "event": "AGNI KABADI GIRLS",
-          "category": "Kabaddi",
-          "caption": "AGNI KABADI GIRLS",
-          "url": "https://lh3.googleusercontent.com/d/18dd-PUx6sH6viz2MPHu8KThLVLK59BoR=w1920",
-          "published": true,
-          "showInTv": true,
-          "timestamp": 1796284727996
-        },
-        {
-          "id": "drive-1gh9BVY_tMHZYDgTDLp8v2FR-2oaUULMg",
-          "event": "AGNI THROWBALL GIRLS",
-          "category": "Throwball",
-          "caption": "AGNI THROWBALL GIRLS",
-          "url": "https://lh3.googleusercontent.com/d/1gh9BVY_tMHZYDgTDLp8v2FR-2oaUULMg=w1920",
-          "published": true,
-          "showInTv": true,
-          "timestamp": 1796284727997
-        },
-        {
-          "id": "drive-1rh7pTMJ4ciKUcQKVvCtTaIBpyvdQQSFW",
-          "event": "AGNI VOLLEYBALL BOYS",
-          "category": "Volleyball",
-          "caption": "AGNI VOLLEYBALL BOYS",
-          "url": "https://lh3.googleusercontent.com/d/1rh7pTMJ4ciKUcQKVvCtTaIBpyvdQQSFW=w1920",
-          "published": true,
-          "showInTv": true,
-          "timestamp": 1796284727998
-        },
-        {
-          "id": "drive-1vbcPz9Ccfagj7gpLITEYTB9JE6cFyA_V",
-          "event": "BHRAMOS CARROM BOYS",
-          "category": "Carrom",
-          "caption": "BHRAMOS CARROM BOYS",
-          "url": "https://lh3.googleusercontent.com/d/1vbcPz9Ccfagj7gpLITEYTB9JE6cFyA_V=w1920",
-          "published": true,
-          "showInTv": true,
-          "timestamp": 1796284727999
-        },
-        {
-          "id": "drive-1pNadhv3VC-OYdPn1dkUbNdGsFwwkkACC",
-          "event": "BHRAMOS CARROM GIRLS",
-          "category": "Carrom",
-          "caption": "BHRAMOS CARROM GIRLS",
-          "url": "https://lh3.googleusercontent.com/d/1pNadhv3VC-OYdPn1dkUbNdGsFwwkkACC=w1920",
-          "published": true,
-          "showInTv": true,
-          "timestamp": 1796284728000
-        },
-        {
-          "id": "drive-1SHoljKHrNO29Vi8KI7t9AIk6z_hwUi1R",
-          "event": "BHRAMOS VOLLEYBALL BOYS",
-          "category": "Volleyball",
-          "caption": "BHRAMOS VOLLEYBALL BOYS",
-          "url": "https://lh3.googleusercontent.com/d/1SHoljKHrNO29Vi8KI7t9AIk6z_hwUi1R=w1920",
-          "published": true,
-          "showInTv": true,
-          "timestamp": 1796284728001
-        },
-        {
-          "id": "drive-1WJOYw4Q9NxbYpsi4ixZqPbAEQSuJpMGg",
-          "event": "BRAHMOS BADMINTON TEAM",
-          "category": "Sports Meet",
-          "caption": "BRAHMOS BADMINTON TEAM",
-          "url": "https://lh3.googleusercontent.com/d/1WJOYw4Q9NxbYpsi4ixZqPbAEQSuJpMGg=w1920",
-          "published": true,
-          "showInTv": true,
-          "timestamp": 1796284728002
-        },
-        {
-          "id": "drive-1KcGTxEIk25eYYCwnWi89D6skl3wMVIim",
-          "event": "BRAHMOS CHESS BOYS",
-          "category": "Chess",
-          "caption": "BRAHMOS CHESS BOYS",
-          "url": "https://lh3.googleusercontent.com/d/1KcGTxEIk25eYYCwnWi89D6skl3wMVIim=w1920",
-          "published": true,
-          "showInTv": true,
-          "timestamp": 1796284728003
-        },
-        {
-          "id": "drive-1xBDLXqEB5heJniRfCxUGiFV5PlWpN-lh",
-          "event": "BRAHMOS CHESS GIRLS",
-          "category": "Chess",
-          "caption": "BRAHMOS CHESS GIRLS",
-          "url": "https://lh3.googleusercontent.com/d/1xBDLXqEB5heJniRfCxUGiFV5PlWpN-lh=w1920",
-          "published": true,
-          "showInTv": true,
-          "timestamp": 1796284728004
-        },
-        {
-          "id": "drive-18bZb1jhMEsQr7d-wnUKOB7x2tuoFQH-S",
-          "event": "BRAHMOS FOOTBALL TEAM",
-          "category": "Sports Meet",
-          "caption": "BRAHMOS FOOTBALL TEAM",
-          "url": "https://lh3.googleusercontent.com/d/18bZb1jhMEsQr7d-wnUKOB7x2tuoFQH-S=w1920",
-          "published": true,
-          "showInTv": true,
-          "timestamp": 1796284728005
-        },
-        {
-          "id": "drive-1IDZfDrjvQh4xxoh8EUlc4YNuHxrfUDaW",
-          "event": "BRAHMOS GIRLS KHO KHO",
-          "category": "Sports Meet",
-          "caption": "BRAHMOS GIRLS KHO KHO",
-          "url": "https://lh3.googleusercontent.com/d/1IDZfDrjvQh4xxoh8EUlc4YNuHxrfUDaW=w1920",
-          "published": true,
-          "showInTv": true,
-          "timestamp": 1796284728006
-        },
-        {
-          "id": "drive-1soHCVI1AKDC-NWEUy0ZugZPBB4_Jn9te",
-          "event": "BRAHMOS KABADDI",
-          "category": "Kabaddi",
-          "caption": "BRAHMOS KABADDI",
-          "url": "https://lh3.googleusercontent.com/d/1soHCVI1AKDC-NWEUy0ZugZPBB4_Jn9te=w1920",
-          "published": true,
-          "showInTv": true,
-          "timestamp": 1796284728007
-        },
-        {
-          "id": "drive-1ROdImDfzqrB-_xx7JpqAr6AEhtlfxTOH",
-          "event": "BRAHMOS KABADDI GIRLS",
-          "category": "Kabaddi",
-          "caption": "BRAHMOS KABADDI GIRLS",
-          "url": "https://lh3.googleusercontent.com/d/1ROdImDfzqrB-_xx7JpqAr6AEhtlfxTOH=w1920",
-          "published": true,
-          "showInTv": true,
-          "timestamp": 1796284728008
-        },
-        {
-          "id": "drive-1tXyLtEjKvMukqzdDikrUMSrFfRldiUQY",
-          "event": "BRAHMOS THROWBALL",
-          "category": "Throwball",
-          "caption": "BRAHMOS THROWBALL",
-          "url": "https://lh3.googleusercontent.com/d/1tXyLtEjKvMukqzdDikrUMSrFfRldiUQY=w1920",
-          "published": true,
-          "showInTv": true,
-          "timestamp": 1796284728009
-        },
-        {
-          "id": "drive-1MXAvlpQ9XYCOiC_s-hX-i9xaH_JOxkyF",
-          "event": "PRITHIVI GIRLS KHO KHO",
-          "category": "Sports Meet",
-          "caption": "PRITHIVI GIRLS KHO KHO",
-          "url": "https://lh3.googleusercontent.com/d/1MXAvlpQ9XYCOiC_s-hX-i9xaH_JOxkyF=w1920",
-          "published": true,
-          "showInTv": true,
-          "timestamp": 1796284728010
-        },
-        {
-          "id": "drive-12kXY0G-r6HfojTAuhHX4SC2bOtgI3f_M",
-          "event": "PRITHVI BADMINTON TEAM",
-          "category": "Sports Meet",
-          "caption": "PRITHVI BADMINTON TEAM",
-          "url": "https://lh3.googleusercontent.com/d/12kXY0G-r6HfojTAuhHX4SC2bOtgI3f_M=w1920",
-          "published": true,
-          "showInTv": true,
-          "timestamp": 1796284728011
-        },
-        {
-          "id": "drive-1dHFKYNz5NR3VgP3fdRN5dAkSHAEkcyGw",
-          "event": "PRITHVI CARROM BOYS",
-          "category": "Carrom",
-          "caption": "PRITHVI CARROM BOYS",
-          "url": "https://lh3.googleusercontent.com/d/1dHFKYNz5NR3VgP3fdRN5dAkSHAEkcyGw=w1920",
-          "published": true,
-          "showInTv": true,
-          "timestamp": 1796284728012
-        },
-        {
-          "id": "drive-1C5rVjoFgpULMsPfwDNhZ02rzdVOxQgK5",
-          "event": "PRITHVI CARROM GIRLS",
-          "category": "Carrom",
-          "caption": "PRITHVI CARROM GIRLS",
-          "url": "https://lh3.googleusercontent.com/d/1C5rVjoFgpULMsPfwDNhZ02rzdVOxQgK5=w1920",
-          "published": true,
-          "showInTv": true,
-          "timestamp": 1796284728013
-        },
-        {
-          "id": "drive-1Wa39UIRVlP-PXvigZicFH3mGQmVisvvB",
-          "event": "PRITHVI CHESS BOYS",
-          "category": "Chess",
-          "caption": "PRITHVI CHESS BOYS",
-          "url": "https://lh3.googleusercontent.com/d/1Wa39UIRVlP-PXvigZicFH3mGQmVisvvB=w1920",
-          "published": true,
-          "showInTv": true,
-          "timestamp": 1796284728014
-        },
-        {
-          "id": "drive-1F1A8_37x-LbsYtBPel1bS-kEDFjOvNhL",
-          "event": "PRITHVI CHESS GIRLS",
-          "category": "Chess",
-          "caption": "PRITHVI CHESS GIRLS",
-          "url": "https://lh3.googleusercontent.com/d/1F1A8_37x-LbsYtBPel1bS-kEDFjOvNhL=w1920",
-          "published": true,
-          "showInTv": true,
-          "timestamp": 1796284728015
-        },
-        {
-          "id": "drive-1ji_cs2efFKivPe5Z5CS_rjVXmnHmEiqy",
-          "event": "PRITHVI FOOTBALL TEAM",
-          "category": "Sports Meet",
-          "caption": "PRITHVI FOOTBALL TEAM",
-          "url": "https://lh3.googleusercontent.com/d/1ji_cs2efFKivPe5Z5CS_rjVXmnHmEiqy=w1920",
-          "published": true,
-          "showInTv": true,
-          "timestamp": 1796284728016
-        },
-        {
-          "id": "drive-1zG0tlc-o1-HJSAlw7dObFa493CpdhtNp",
-          "event": "PRITHVI KABADI BOYS",
-          "category": "Kabaddi",
-          "caption": "PRITHVI KABADI BOYS",
-          "url": "https://lh3.googleusercontent.com/d/1zG0tlc-o1-HJSAlw7dObFa493CpdhtNp=w1920",
-          "published": true,
-          "showInTv": true,
-          "timestamp": 1796284728017
-        },
-        {
           "id": "drive-1Q2GBP4dXgAvGnd6fSjWMBMjh8yQI1dyt",
-          "event": "PRITHVI KABADI GIRLS",
+          "event": "KABADI GIRLS PRITHVI",
           "category": "Kabaddi",
-          "caption": "PRITHVI KABADI GIRLS",
+          "caption": "KABADI GIRLS PRITHVI",
           "url": "https://lh3.googleusercontent.com/d/1Q2GBP4dXgAvGnd6fSjWMBMjh8yQI1dyt=w1920",
           "published": true,
           "showInTv": true,
-          "timestamp": 1796284728018
+          "timestamp": 1796038091692
         },
         {
           "id": "drive-1AvJ9dXtEOhky0BB6CMCaE33zPFh26T8f",
-          "event": "PRITHVI THROWBALL GIRLS",
+          "event": "THROWBALL PRITHVI",
           "category": "Throwball",
-          "caption": "PRITHVI THROWBALL GIRLS",
+          "caption": "THROWBALL PRITHVI",
           "url": "https://lh3.googleusercontent.com/d/1AvJ9dXtEOhky0BB6CMCaE33zPFh26T8f=w1920",
           "published": true,
           "showInTv": true,
-          "timestamp": 1796284728019
+          "timestamp": 1796038091698
         },
         {
-          "id": "drive-1C4x_9YxxnyF55VPjl1UtKMtadD-daSs9",
-          "event": "PRITHVI VOLLEYBALL BOYS",
-          "category": "Volleyball",
-          "caption": "PRITHVI VOLLEYBALL BOYS",
-          "url": "https://lh3.googleusercontent.com/d/1C4x_9YxxnyF55VPjl1UtKMtadD-daSs9=w1920",
+          "id": "drive-1gh9BVY_tMHZYDgTDLp8v2FR-2oaUULMg",
+          "event": "THROWBALL AGNI",
+          "category": "Throwball",
+          "caption": "THROWBALL AGNI",
+          "url": "https://lh3.googleusercontent.com/d/1gh9BVY_tMHZYDgTDLp8v2FR-2oaUULMg=w1920",
           "published": true,
           "showInTv": true,
-          "timestamp": 1796284728020
+          "timestamp": 1796038091696
         },
         {
-          "id": "drive-11tSbDUhrZ0B15D_EiboGJkcwISG5UZW9",
-          "event": "TRISHUL BADMINTON TEAM",
-          "category": "Sports Meet",
-          "caption": "TRISHUL BADMINTON TEAM",
-          "url": "https://lh3.googleusercontent.com/d/11tSbDUhrZ0B15D_EiboGJkcwISG5UZW9=w1920",
-          "published": true,
-          "showInTv": true,
-          "timestamp": 1796284728021
-        },
-        {
-          "id": "drive-1ikWNjQ_W3gld1okadby9xyLJXqGR91gy",
-          "event": "TRISHUL CARROM BOYS",
-          "category": "Carrom",
-          "caption": "TRISHUL CARROM BOYS",
-          "url": "https://lh3.googleusercontent.com/d/1ikWNjQ_W3gld1okadby9xyLJXqGR91gy=w1920",
-          "published": true,
-          "showInTv": true,
-          "timestamp": 1796284728022
-        },
-        {
-          "id": "drive-1lJvLKjeVp2kSc-juVL0oxr1v0l2mWcRE",
-          "event": "TRISHUL CARROM GIRLS",
-          "category": "Carrom",
-          "caption": "TRISHUL CARROM GIRLS",
-          "url": "https://lh3.googleusercontent.com/d/1lJvLKjeVp2kSc-juVL0oxr1v0l2mWcRE=w1920",
-          "published": true,
-          "showInTv": true,
-          "timestamp": 1796284728023
-        },
-        {
-          "id": "drive-122qgyQScXafUPYuqRjBffJvC3sE5Sw5b",
-          "event": "TRISHUL CHESS BOYS",
-          "category": "Chess",
-          "caption": "TRISHUL CHESS BOYS",
-          "url": "https://lh3.googleusercontent.com/d/122qgyQScXafUPYuqRjBffJvC3sE5Sw5b=w1920",
-          "published": true,
-          "showInTv": true,
-          "timestamp": 1796284728024
-        },
-        {
-          "id": "drive-1iJ8suW6fJPXBoM6g-QnjG2JWMGkDzpsu",
-          "event": "TRISHUL CHESS GIRLS",
-          "category": "Chess",
-          "caption": "TRISHUL CHESS GIRLS",
-          "url": "https://lh3.googleusercontent.com/d/1iJ8suW6fJPXBoM6g-QnjG2JWMGkDzpsu=w1920",
-          "published": true,
-          "showInTv": true,
-          "timestamp": 1796284728025
-        },
-        {
-          "id": "drive-1rf53VSTmxNgLQ3bnXtMszUKZZx0uQxyl",
-          "event": "TRISHUL FOOTBALL TEAM",
-          "category": "Sports Meet",
-          "caption": "TRISHUL FOOTBALL TEAM",
-          "url": "https://lh3.googleusercontent.com/d/1rf53VSTmxNgLQ3bnXtMszUKZZx0uQxyl=w1920",
-          "published": true,
-          "showInTv": true,
-          "timestamp": 1796284728026
-        },
-        {
-          "id": "drive-1w2c-bYp1bBFV4TnM1eTKdES5Anc4Djdd",
-          "event": "TRISHUL KABADDI",
+          "id": "drive-18dd-PUx6sH6viz2MPHu8KThLVLK59BoR",
+          "event": "KABADI GIRLS AGNI",
           "category": "Kabaddi",
-          "caption": "TRISHUL KABADDI",
-          "url": "https://lh3.googleusercontent.com/d/1w2c-bYp1bBFV4TnM1eTKdES5Anc4Djdd=w1920",
+          "caption": "KABADI GIRLS AGNI",
+          "url": "https://lh3.googleusercontent.com/d/18dd-PUx6sH6viz2MPHu8KThLVLK59BoR=w1920",
           "published": true,
           "showInTv": true,
-          "timestamp": 1796284728027
+          "timestamp": 1796038091690
         },
         {
-          "id": "drive-118eeN19JiUbl1jdkU0r6VIO9SvICHc_s",
-          "event": "TRISHUL KABADI GIRLS",
+          "id": "drive-1hp1jXguDwGWMdR8tAJ1y16umTwJJaFkK",
+          "event": "KABADDI AGNI",
           "category": "Kabaddi",
-          "caption": "TRISHUL KABADI GIRLS",
-          "url": "https://lh3.googleusercontent.com/d/118eeN19JiUbl1jdkU0r6VIO9SvICHc_s=w1920",
+          "caption": "KABADDI AGNI",
+          "url": "https://lh3.googleusercontent.com/d/1hp1jXguDwGWMdR8tAJ1y16umTwJJaFkK=w1920",
           "published": true,
           "showInTv": true,
-          "timestamp": 1796284728028
+          "timestamp": 1796038091687
         },
         {
-          "id": "drive-1w-KRwe-_XJMxDPMSi4KSK2l_BPycUDI7",
-          "event": "TRISHUL KHO KHO GIRLS",
-          "category": "Sports Meet",
-          "caption": "TRISHUL KHO KHO GIRLS",
-          "url": "https://lh3.googleusercontent.com/d/1w-KRwe-_XJMxDPMSi4KSK2l_BPycUDI7=w1920",
+          "id": "drive-1ROdImDfzqrB-_xx7JpqAr6AEhtlfxTOH",
+          "event": "KABADI GIRLS BRAHMOS",
+          "category": "Kabaddi",
+          "caption": "KABADI GIRLS BRAHMOS",
+          "url": "https://lh3.googleusercontent.com/d/1ROdImDfzqrB-_xx7JpqAr6AEhtlfxTOH=w1920",
           "published": true,
           "showInTv": true,
-          "timestamp": 1796284728029
+          "timestamp": 1796038091691
+        },
+        {
+          "id": "drive-1zG0tlc-o1-HJSAlw7dObFa493CpdhtNp",
+          "event": "KABADI PRITHVI",
+          "category": "Kabaddi",
+          "caption": "KABADI PRITHVI",
+          "url": "https://lh3.googleusercontent.com/d/1zG0tlc-o1-HJSAlw7dObFa493CpdhtNp=w1920",
+          "published": true,
+          "showInTv": true,
+          "timestamp": 1796038091694
         },
         {
           "id": "drive-1jgCOMSyT0HnWB3eY1iycyKQGwv5WjuU3",
-          "event": "TRISHUL THROWBALL GIRLS",
+          "event": "THROWBALL TRISHUL",
           "category": "Throwball",
-          "caption": "TRISHUL THROWBALL GIRLS",
+          "caption": "THROWBALL TRISHUL",
           "url": "https://lh3.googleusercontent.com/d/1jgCOMSyT0HnWB3eY1iycyKQGwv5WjuU3=w1920",
           "published": true,
           "showInTv": true,
-          "timestamp": 1796284728030
+          "timestamp": 1796038091699
         },
         {
           "id": "drive-1WNSx1yEua7GTJ1p9ljwkcjYBWkf1-IK8",
           "event": "TRISHUL VOLLEYBALL BOYS",
-          "category": "Volleyball",
+          "category": "Sports Meet",
           "caption": "TRISHUL VOLLEYBALL BOYS",
           "url": "https://lh3.googleusercontent.com/d/1WNSx1yEua7GTJ1p9ljwkcjYBWkf1-IK8=w1920",
           "published": true,
           "showInTv": true,
-          "timestamp": 1796284728031
+          "timestamp": 1796038091700
+        },
+        {
+          "id": "drive-1tXyLtEjKvMukqzdDikrUMSrFfRldiUQY",
+          "event": "THROWBALL BRAHMOS",
+          "category": "Throwball",
+          "caption": "THROWBALL BRAHMOS",
+          "url": "https://lh3.googleusercontent.com/d/1tXyLtEjKvMukqzdDikrUMSrFfRldiUQY=w1920",
+          "published": true,
+          "showInTv": true,
+          "timestamp": 1796038091697
+        },
+        {
+          "id": "drive-1w2c-bYp1bBFV4TnM1eTKdES5Anc4Djdd",
+          "event": "KABADDI TRISHUL",
+          "category": "Kabaddi",
+          "caption": "KABADDI TRISHUL",
+          "url": "https://lh3.googleusercontent.com/d/1w2c-bYp1bBFV4TnM1eTKdES5Anc4Djdd=w1920",
+          "published": true,
+          "showInTv": true,
+          "timestamp": 1796038091689
+        },
+        {
+          "id": "drive-1soHCVI1AKDC-NWEUy0ZugZPBB4_Jn9te",
+          "event": "KABADDI BRAHMOS",
+          "category": "Kabaddi",
+          "caption": "KABADDI BRAHMOS",
+          "url": "https://lh3.googleusercontent.com/d/1soHCVI1AKDC-NWEUy0ZugZPBB4_Jn9te=w1920",
+          "published": true,
+          "showInTv": true,
+          "timestamp": 1796038091688
+        },
+        {
+          "id": "drive-118eeN19JiUbl1jdkU0r6VIO9SvICHc_s",
+          "event": "KABADI GIRLS TRISHUL",
+          "category": "Kabaddi",
+          "caption": "KABADI GIRLS TRISHUL",
+          "url": "https://lh3.googleusercontent.com/d/118eeN19JiUbl1jdkU0r6VIO9SvICHc_s=w1920",
+          "published": true,
+          "showInTv": true,
+          "timestamp": 1796038091693
+        },
+        {
+          "id": "drive-1SHoljKHrNO29Vi8KI7t9AIk6z_hwUi1R",
+          "event": "BHRAMOS VOLLEYBALL BOYS",
+          "category": "Sports Meet",
+          "caption": "BHRAMOS VOLLEYBALL BOYS",
+          "url": "https://lh3.googleusercontent.com/d/1SHoljKHrNO29Vi8KI7t9AIk6z_hwUi1R=w1920",
+          "published": true,
+          "showInTv": true,
+          "timestamp": 1796038091686
+        },
+        {
+          "id": "drive-1C4x_9YxxnyF55VPjl1UtKMtadD-daSs9",
+          "event": "PRITHVI VOLLEYBALL BOYS",
+          "category": "Sports Meet",
+          "caption": "PRITHVI VOLLEYBALL BOYS",
+          "url": "https://lh3.googleusercontent.com/d/1C4x_9YxxnyF55VPjl1UtKMtadD-daSs9=w1920",
+          "published": true,
+          "showInTv": true,
+          "timestamp": 1796038091695
+        },
+        {
+          "id": "drive-1rh7pTMJ4ciKUcQKVvCtTaIBpyvdQQSFW",
+          "event": "AGNI VOLLEYBALL BOYS",
+          "category": "Sports Meet",
+          "caption": "AGNI VOLLEYBALL BOYS",
+          "url": "https://lh3.googleusercontent.com/d/1rh7pTMJ4ciKUcQKVvCtTaIBpyvdQQSFW=w1920",
+          "published": true,
+          "showInTv": true,
+          "timestamp": 1796038091685
         }
       ]
     },
     "audioMaster": {
       "isPlaying": false,
       "volume": 25,
-      "updatedAt": 1796183756898
+      "updatedAt": 1732800000000
     },
     "tvVideos": [
-      {
-        "id": "vid_15x23eR0jJ-Ib1tUrmUNuk7vlXm1cF0F0",
-        "title": "Badminton & girls and mixed",
-        "category": "Event Video",
-        "url": "https://drive.google.com/file/d/15x23eR0jJ-Ib1tUrmUNuk7vlXm1cF0F0/view?usp=sharing",
-        "embedUrl": "https://drive.google.com/file/d/15x23eR0jJ-Ib1tUrmUNuk7vlXm1cF0F0/preview?autoplay=1",
-        "showInTv": true,
-        "durationSeconds": 90,
-        "timestamp": 1796284727988
-      },
-      {
-        "id": "vid_17y0IdPyyX0MIYrFrZBt9UdDS3XQ69hxy",
-        "title": "Chess & carrom boys",
-        "category": "Event Video",
-        "url": "https://drive.google.com/file/d/17y0IdPyyX0MIYrFrZBt9UdDS3XQ69hxy/view?usp=sharing",
-        "embedUrl": "https://drive.google.com/file/d/17y0IdPyyX0MIYrFrZBt9UdDS3XQ69hxy/preview?autoplay=1",
-        "showInTv": true,
-        "durationSeconds": 90,
-        "timestamp": 1796284727989
-      },
-      {
-        "id": "vid_1iJX9SNVaH5GkazZc_R3EVdgww8WDLkT4",
-        "title": "Chess & carrom girls",
-        "category": "Event Video",
-        "url": "https://drive.google.com/file/d/1iJX9SNVaH5GkazZc_R3EVdgww8WDLkT4/view?usp=sharing",
-        "embedUrl": "https://drive.google.com/file/d/1iJX9SNVaH5GkazZc_R3EVdgww8WDLkT4/preview?autoplay=1",
-        "showInTv": true,
-        "durationSeconds": 90,
-        "timestamp": 1796284727990
-      },
       {
         "id": "vid_1KZFjHZKrtSzaf1Jdmu1Bgyz--6N1Ljvw",
         "title": "Kabbadi & volleyball boys",
@@ -676,18 +378,18 @@
         "url": "https://drive.google.com/file/d/1KZFjHZKrtSzaf1Jdmu1Bgyz--6N1Ljvw/view?usp=sharing",
         "embedUrl": "https://drive.google.com/file/d/1KZFjHZKrtSzaf1Jdmu1Bgyz--6N1Ljvw/preview?autoplay=1",
         "showInTv": true,
-        "durationSeconds": 90,
-        "timestamp": 1796284727991
+        "durationSeconds": 122,
+        "timestamp": 1795945761490
       },
       {
         "id": "vid_1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl",
-        "title": "TEAM DISCUSSION",
+        "title": "TEAM DISCUSSION.MOV",
         "category": "Event Video",
         "url": "https://drive.google.com/file/d/1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl/view?usp=sharing",
         "embedUrl": "https://drive.google.com/file/d/1U1ZQ5TLucnxQhxNGnjZq4PUPgfUpvCjl/preview?autoplay=1",
         "showInTv": true,
-        "durationSeconds": 90,
-        "timestamp": 1796284727992
+        "durationSeconds": 63,
+        "timestamp": 1795945761491
       },
       {
         "id": "vid_1wdWXwmcrh_xTfNH64swfyuItG1hJDCW6",
@@ -696,8 +398,8 @@
         "url": "https://drive.google.com/file/d/1wdWXwmcrh_xTfNH64swfyuItG1hJDCW6/view?usp=sharing",
         "embedUrl": "https://drive.google.com/file/d/1wdWXwmcrh_xTfNH64swfyuItG1hJDCW6/preview?autoplay=1",
         "showInTv": true,
-        "durationSeconds": 90,
-        "timestamp": 1796284727993
+        "durationSeconds": 102,
+        "timestamp": 1795945761492
       }
     ],
     "matches": [
@@ -920,7 +622,7 @@
         "name": "Football 5's (Men)",
         "category": "Men",
         "venue": "KPM Ground",
-        "status": "Upcoming",
+        "status": "Completed",
         "liveScore": {
           "teamA": "",
           "teamB": "",
@@ -928,10 +630,10 @@
           "scoreB": 0
         },
         "results": {
-          "first": null,
-          "second": null,
-          "third": null,
-          "fourth": null
+          "first": "brahmos",
+          "second": "agni",
+          "third": "prithvi",
+          "fourth": "trishul"
         },
         "gameType": "group"
       },
@@ -946,7 +648,7 @@
         "name": "Badminton (Men)",
         "category": "Men",
         "venue": "Indoor Badminton Court",
-        "status": "Upcoming",
+        "status": "Completed",
         "liveScore": {
           "teamA": "",
           "teamB": "",
@@ -954,12 +656,12 @@
           "scoreB": 0
         },
         "results": {
-          "first": null,
-          "second": null,
-          "third": null,
-          "fourth": null
+          "first": "prithvi",
+          "second": "brahmos",
+          "third": "trishul",
+          "fourth": "agni"
         },
-        "gameType": "individual"
+        "gameType": "group"
       },
       {
         "id": "game-11",
@@ -972,7 +674,7 @@
         "name": "Badminton (Women)",
         "category": "Women",
         "venue": "Indoor Badminton Court",
-        "status": "Upcoming",
+        "status": "Completed",
         "liveScore": {
           "teamA": "",
           "teamB": "",
@@ -980,12 +682,12 @@
           "scoreB": 0
         },
         "results": {
-          "first": null,
-          "second": null,
-          "third": null,
-          "fourth": null
+          "first": "trishul",
+          "second": "brahmos",
+          "third": "agni",
+          "fourth": "prithvi"
         },
-        "gameType": "individual"
+        "gameType": "group"
       },
       {
         "id": "game-12",
@@ -998,7 +700,7 @@
         "name": "Badminton (Mixed Doubles)",
         "category": "Combined",
         "venue": "Indoor Badminton Court",
-        "status": "Upcoming",
+        "status": "Completed",
         "liveScore": {
           "teamA": "",
           "teamB": "",
@@ -1006,10 +708,10 @@
           "scoreB": 0
         },
         "results": {
-          "first": null,
-          "second": null,
-          "third": null,
-          "fourth": null
+          "first": "brahmos",
+          "second": "prithvi",
+          "third": "trishul",
+          "fourth": "agni"
         },
         "gameType": "group"
       },
@@ -1024,7 +726,7 @@
         "name": "Cricket (Men)",
         "category": "Men",
         "venue": "Main Cricket Ground",
-        "status": "Upcoming",
+        "status": "Completed",
         "liveScore": {
           "teamA": "",
           "teamB": "",
@@ -1032,10 +734,10 @@
           "scoreB": 0
         },
         "results": {
-          "first": null,
-          "second": null,
-          "third": null,
-          "fourth": null
+          "first": "prithvi",
+          "second": "brahmos",
+          "third": "trishul",
+          "fourth": "agni"
         },
         "gameType": "group"
       },
@@ -1050,7 +752,7 @@
         "name": "Tennikoit (Women)",
         "category": "Women",
         "venue": "RGU Ground",
-        "status": "Upcoming",
+        "status": "Completed",
         "liveScore": {
           "teamA": "",
           "teamB": "",
@@ -1058,12 +760,12 @@
           "scoreB": 0
         },
         "results": {
-          "first": null,
-          "second": null,
-          "third": null,
-          "fourth": null
+          "first": "brahmos",
+          "second": "agni",
+          "third": "prithvi",
+          "fourth": "trishul"
         },
-        "gameType": "individual"
+        "gameType": "group"
       },
       {
         "id": "game-15",
@@ -1076,7 +778,7 @@
         "name": "Kho-Kho (Women)",
         "category": "Women",
         "venue": "KPM Ground",
-        "status": "Upcoming",
+        "status": "Completed",
         "liveScore": {
           "teamA": "",
           "teamB": "",
@@ -1084,23 +786,23 @@
           "scoreB": 0
         },
         "results": {
-          "first": null,
-          "second": null,
-          "third": null,
-          "fourth": null
+          "first": "brahmos",
+          "second": "trishul",
+          "third": "prithvi",
+          "fourth": "agni"
         },
         "gameType": "group"
       },
       {
-        "id": "game-16",
+        "id": "ath-01",
         "sno": 16,
         "day": 5,
         "date": "04.12.2026",
         "session": "FN",
         "sessionLabel": "Forenoon",
         "time": "9:30 AM",
-        "name": "Athletics (Men & Women)",
-        "category": "Combined",
+        "name": "Javelin Throw (Boys)",
+        "category": "Men",
         "venue": "Main Stadium Track",
         "status": "Upcoming",
         "liveScore": {
@@ -1116,6 +818,396 @@
           "fourth": null
         },
         "gameType": "individual"
+      },
+      {
+        "id": "ath-02",
+        "sno": 17,
+        "day": 5,
+        "date": "04.12.2026",
+        "session": "FN",
+        "sessionLabel": "Forenoon",
+        "time": "9:30 AM",
+        "name": "Javelin Throw (Girls)",
+        "category": "Women",
+        "venue": "Main Stadium Track",
+        "status": "Upcoming",
+        "liveScore": {
+          "teamA": "",
+          "teamB": "",
+          "scoreA": 0,
+          "scoreB": 0
+        },
+        "results": {
+          "first": null,
+          "second": null,
+          "third": null,
+          "fourth": null
+        },
+        "gameType": "individual"
+      },
+      {
+        "id": "ath-03",
+        "sno": 18,
+        "day": 5,
+        "date": "04.12.2026",
+        "session": "FN",
+        "sessionLabel": "Forenoon",
+        "time": "9:30 AM",
+        "name": "Shot Put (Boys)",
+        "category": "Men",
+        "venue": "Main Stadium Track",
+        "status": "Upcoming",
+        "liveScore": {
+          "teamA": "",
+          "teamB": "",
+          "scoreA": 0,
+          "scoreB": 0
+        },
+        "results": {
+          "first": null,
+          "second": null,
+          "third": null,
+          "fourth": null
+        },
+        "gameType": "individual"
+      },
+      {
+        "id": "ath-04",
+        "sno": 19,
+        "day": 5,
+        "date": "04.12.2026",
+        "session": "FN",
+        "sessionLabel": "Forenoon",
+        "time": "9:30 AM",
+        "name": "Shot Put (Girls)",
+        "category": "Women",
+        "venue": "Main Stadium Track",
+        "status": "Upcoming",
+        "liveScore": {
+          "teamA": "",
+          "teamB": "",
+          "scoreA": 0,
+          "scoreB": 0
+        },
+        "results": {
+          "first": null,
+          "second": null,
+          "third": null,
+          "fourth": null
+        },
+        "gameType": "individual"
+      },
+      {
+        "id": "ath-05",
+        "sno": 20,
+        "day": 5,
+        "date": "04.12.2026",
+        "session": "FN",
+        "sessionLabel": "Forenoon",
+        "time": "9:30 AM",
+        "name": "Discus Throw (Boys)",
+        "category": "Men",
+        "venue": "Main Stadium Track",
+        "status": "Upcoming",
+        "liveScore": {
+          "teamA": "",
+          "teamB": "",
+          "scoreA": 0,
+          "scoreB": 0
+        },
+        "results": {
+          "first": null,
+          "second": null,
+          "third": null,
+          "fourth": null
+        },
+        "gameType": "individual"
+      },
+      {
+        "id": "ath-06",
+        "sno": 21,
+        "day": 5,
+        "date": "04.12.2026",
+        "session": "FN",
+        "sessionLabel": "Forenoon",
+        "time": "9:30 AM",
+        "name": "Discus Throw (Girls)",
+        "category": "Women",
+        "venue": "Main Stadium Track",
+        "status": "Upcoming",
+        "liveScore": {
+          "teamA": "",
+          "teamB": "",
+          "scoreA": 0,
+          "scoreB": 0
+        },
+        "results": {
+          "first": null,
+          "second": null,
+          "third": null,
+          "fourth": null
+        },
+        "gameType": "individual"
+      },
+      {
+        "id": "ath-07",
+        "sno": 22,
+        "day": 5,
+        "date": "04.12.2026",
+        "session": "FN",
+        "sessionLabel": "Forenoon",
+        "time": "9:30 AM",
+        "name": "Long Jump (Boys)",
+        "category": "Men",
+        "venue": "Main Stadium Track",
+        "status": "Upcoming",
+        "liveScore": {
+          "teamA": "",
+          "teamB": "",
+          "scoreA": 0,
+          "scoreB": 0
+        },
+        "results": {
+          "first": null,
+          "second": null,
+          "third": null,
+          "fourth": null
+        },
+        "gameType": "individual"
+      },
+      {
+        "id": "ath-08",
+        "sno": 23,
+        "day": 5,
+        "date": "04.12.2026",
+        "session": "FN",
+        "sessionLabel": "Forenoon",
+        "time": "9:30 AM",
+        "name": "Long Jump (Girls)",
+        "category": "Women",
+        "venue": "Main Stadium Track",
+        "status": "Upcoming",
+        "liveScore": {
+          "teamA": "",
+          "teamB": "",
+          "scoreA": 0,
+          "scoreB": 0
+        },
+        "results": {
+          "first": null,
+          "second": null,
+          "third": null,
+          "fourth": null
+        },
+        "gameType": "individual"
+      },
+      {
+        "id": "ath-09",
+        "sno": 24,
+        "day": 5,
+        "date": "04.12.2026",
+        "session": "FN",
+        "sessionLabel": "Forenoon",
+        "time": "9:30 AM",
+        "name": "100m Running (Boys)",
+        "category": "Men",
+        "venue": "Main Stadium Track",
+        "status": "Upcoming",
+        "liveScore": {
+          "teamA": "",
+          "teamB": "",
+          "scoreA": 0,
+          "scoreB": 0
+        },
+        "results": {
+          "first": null,
+          "second": null,
+          "third": null,
+          "fourth": null
+        },
+        "gameType": "individual"
+      },
+      {
+        "id": "ath-10",
+        "sno": 25,
+        "day": 5,
+        "date": "04.12.2026",
+        "session": "FN",
+        "sessionLabel": "Forenoon",
+        "time": "9:30 AM",
+        "name": "200m Running (Boys)",
+        "category": "Men",
+        "venue": "Main Stadium Track",
+        "status": "Upcoming",
+        "liveScore": {
+          "teamA": "",
+          "teamB": "",
+          "scoreA": 0,
+          "scoreB": 0
+        },
+        "results": {
+          "first": null,
+          "second": null,
+          "third": null,
+          "fourth": null
+        },
+        "gameType": "individual"
+      },
+      {
+        "id": "ath-11",
+        "sno": 26,
+        "day": 5,
+        "date": "04.12.2026",
+        "session": "FN",
+        "sessionLabel": "Forenoon",
+        "time": "9:30 AM",
+        "name": "100m Running (Girls)",
+        "category": "Women",
+        "venue": "Main Stadium Track",
+        "status": "Upcoming",
+        "liveScore": {
+          "teamA": "",
+          "teamB": "",
+          "scoreA": 0,
+          "scoreB": 0
+        },
+        "results": {
+          "first": null,
+          "second": null,
+          "third": null,
+          "fourth": null
+        },
+        "gameType": "individual"
+      },
+      {
+        "id": "ath-12",
+        "sno": 27,
+        "day": 5,
+        "date": "04.12.2026",
+        "session": "FN",
+        "sessionLabel": "Forenoon",
+        "time": "9:30 AM",
+        "name": "200m Running (Girls)",
+        "category": "Women",
+        "venue": "Main Stadium Track",
+        "status": "Upcoming",
+        "liveScore": {
+          "teamA": "",
+          "teamB": "",
+          "scoreA": 0,
+          "scoreB": 0
+        },
+        "results": {
+          "first": null,
+          "second": null,
+          "third": null,
+          "fourth": null
+        },
+        "gameType": "individual"
+      },
+      {
+        "id": "ath-13",
+        "sno": 28,
+        "day": 5,
+        "date": "04.12.2026",
+        "session": "FN",
+        "sessionLabel": "Forenoon",
+        "time": "9:30 AM",
+        "name": "800m Running (Boys)",
+        "category": "Men",
+        "venue": "Main Stadium Track",
+        "status": "Upcoming",
+        "liveScore": {
+          "teamA": "",
+          "teamB": "",
+          "scoreA": 0,
+          "scoreB": 0
+        },
+        "results": {
+          "first": null,
+          "second": null,
+          "third": null,
+          "fourth": null
+        },
+        "gameType": "individual"
+      },
+      {
+        "id": "ath-14",
+        "sno": 29,
+        "day": 5,
+        "date": "04.12.2026",
+        "session": "FN",
+        "sessionLabel": "Forenoon",
+        "time": "9:30 AM",
+        "name": "800m Running (Girls)",
+        "category": "Women",
+        "venue": "Main Stadium Track",
+        "status": "Upcoming",
+        "liveScore": {
+          "teamA": "",
+          "teamB": "",
+          "scoreA": 0,
+          "scoreB": 0
+        },
+        "results": {
+          "first": null,
+          "second": null,
+          "third": null,
+          "fourth": null
+        },
+        "gameType": "individual"
+      },
+      {
+        "id": "ath-15",
+        "sno": 30,
+        "day": 5,
+        "date": "04.12.2026",
+        "session": "FN",
+        "sessionLabel": "Forenoon",
+        "time": "9:30 AM",
+        "name": "400m Relay (Boys)",
+        "category": "Men",
+        "venue": "Main Stadium Track",
+        "status": "Upcoming",
+        "liveScore": {
+          "teamA": "",
+          "teamB": "",
+          "scoreA": 0,
+          "scoreB": 0
+        },
+        "results": {
+          "first": null,
+          "second": null,
+          "third": null,
+          "fourth": null
+        },
+        "gameType": "group"
+      },
+      {
+        "id": "ath-16",
+        "sno": 31,
+        "day": 5,
+        "date": "04.12.2026",
+        "session": "FN",
+        "sessionLabel": "Forenoon",
+        "time": "9:30 AM",
+        "name": "400m Relay (Girls)",
+        "category": "Women",
+        "venue": "Main Stadium Track",
+        "status": "Upcoming",
+        "liveScore": {
+          "teamA": "",
+          "teamB": "",
+          "scoreA": 0,
+          "scoreB": 0
+        },
+        "results": {
+          "first": null,
+          "second": null,
+          "third": null,
+          "fourth": null
+        },
+        "gameType": "group"
       }
     ]
   },
@@ -1339,7 +1431,7 @@
       "name": "Football 5's (Men)",
       "category": "Men",
       "venue": "KPM Ground",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -1347,10 +1439,10 @@
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
-        "fourth": null
+        "first": "brahmos",
+        "second": "agni",
+        "third": "prithvi",
+        "fourth": "trishul"
       },
       "gameType": "group"
     },
@@ -1365,7 +1457,7 @@
       "name": "Badminton (Men)",
       "category": "Men",
       "venue": "Indoor Badminton Court",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -1373,12 +1465,12 @@
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
-        "fourth": null
+        "first": "prithvi",
+        "second": "brahmos",
+        "third": "trishul",
+        "fourth": "agni"
       },
-      "gameType": "individual"
+      "gameType": "group"
     },
     {
       "id": "game-11",
@@ -1391,7 +1483,7 @@
       "name": "Badminton (Women)",
       "category": "Women",
       "venue": "Indoor Badminton Court",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -1399,12 +1491,12 @@
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
-        "fourth": null
+        "first": "trishul",
+        "second": "brahmos",
+        "third": "agni",
+        "fourth": "prithvi"
       },
-      "gameType": "individual"
+      "gameType": "group"
     },
     {
       "id": "game-12",
@@ -1417,7 +1509,7 @@
       "name": "Badminton (Mixed Doubles)",
       "category": "Combined",
       "venue": "Indoor Badminton Court",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -1425,10 +1517,10 @@
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
-        "fourth": null
+        "first": "brahmos",
+        "second": "prithvi",
+        "third": "trishul",
+        "fourth": "agni"
       },
       "gameType": "group"
     },
@@ -1443,7 +1535,7 @@
       "name": "Cricket (Men)",
       "category": "Men",
       "venue": "Main Cricket Ground",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -1451,10 +1543,10 @@
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
-        "fourth": null
+        "first": "prithvi",
+        "second": "brahmos",
+        "third": "trishul",
+        "fourth": "agni"
       },
       "gameType": "group"
     },
@@ -1469,7 +1561,7 @@
       "name": "Tennikoit (Women)",
       "category": "Women",
       "venue": "RGU Ground",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -1477,12 +1569,12 @@
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
-        "fourth": null
+        "first": "brahmos",
+        "second": "agni",
+        "third": "prithvi",
+        "fourth": "trishul"
       },
-      "gameType": "individual"
+      "gameType": "group"
     },
     {
       "id": "game-15",
@@ -1495,7 +1587,7 @@
       "name": "Kho-Kho (Women)",
       "category": "Women",
       "venue": "KPM Ground",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -1503,23 +1595,23 @@
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
-        "fourth": null
+        "first": "brahmos",
+        "second": "trishul",
+        "third": "prithvi",
+        "fourth": "agni"
       },
       "gameType": "group"
     },
     {
-      "id": "game-16",
+      "id": "ath-01",
       "sno": 16,
       "day": 5,
       "date": "04.12.2026",
       "session": "FN",
       "sessionLabel": "Forenoon",
       "time": "9:30 AM",
-      "name": "Athletics (Men & Women)",
-      "category": "Combined",
+      "name": "Javelin Throw (Boys)",
+      "category": "Men",
       "venue": "Main Stadium Track",
       "status": "Upcoming",
       "liveScore": {
@@ -1535,1329 +1627,397 @@
         "fourth": null
       },
       "gameType": "individual"
+    },
+    {
+      "id": "ath-02",
+      "sno": 17,
+      "day": 5,
+      "date": "04.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "Javelin Throw (Girls)",
+      "category": "Women",
+      "venue": "Main Stadium Track",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "individual"
+    },
+    {
+      "id": "ath-03",
+      "sno": 18,
+      "day": 5,
+      "date": "04.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "Shot Put (Boys)",
+      "category": "Men",
+      "venue": "Main Stadium Track",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "individual"
+    },
+    {
+      "id": "ath-04",
+      "sno": 19,
+      "day": 5,
+      "date": "04.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "Shot Put (Girls)",
+      "category": "Women",
+      "venue": "Main Stadium Track",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "individual"
+    },
+    {
+      "id": "ath-05",
+      "sno": 20,
+      "day": 5,
+      "date": "04.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "Discus Throw (Boys)",
+      "category": "Men",
+      "venue": "Main Stadium Track",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "individual"
+    },
+    {
+      "id": "ath-06",
+      "sno": 21,
+      "day": 5,
+      "date": "04.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "Discus Throw (Girls)",
+      "category": "Women",
+      "venue": "Main Stadium Track",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "individual"
+    },
+    {
+      "id": "ath-07",
+      "sno": 22,
+      "day": 5,
+      "date": "04.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "Long Jump (Boys)",
+      "category": "Men",
+      "venue": "Main Stadium Track",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "individual"
+    },
+    {
+      "id": "ath-08",
+      "sno": 23,
+      "day": 5,
+      "date": "04.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "Long Jump (Girls)",
+      "category": "Women",
+      "venue": "Main Stadium Track",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "individual"
+    },
+    {
+      "id": "ath-09",
+      "sno": 24,
+      "day": 5,
+      "date": "04.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "100m Running (Boys)",
+      "category": "Men",
+      "venue": "Main Stadium Track",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "individual"
+    },
+    {
+      "id": "ath-10",
+      "sno": 25,
+      "day": 5,
+      "date": "04.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "200m Running (Boys)",
+      "category": "Men",
+      "venue": "Main Stadium Track",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "individual"
+    },
+    {
+      "id": "ath-11",
+      "sno": 26,
+      "day": 5,
+      "date": "04.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "100m Running (Girls)",
+      "category": "Women",
+      "venue": "Main Stadium Track",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "individual"
+    },
+    {
+      "id": "ath-12",
+      "sno": 27,
+      "day": 5,
+      "date": "04.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "200m Running (Girls)",
+      "category": "Women",
+      "venue": "Main Stadium Track",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "individual"
+    },
+    {
+      "id": "ath-13",
+      "sno": 28,
+      "day": 5,
+      "date": "04.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "800m Running (Boys)",
+      "category": "Men",
+      "venue": "Main Stadium Track",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "individual"
+    },
+    {
+      "id": "ath-14",
+      "sno": 29,
+      "day": 5,
+      "date": "04.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "800m Running (Girls)",
+      "category": "Women",
+      "venue": "Main Stadium Track",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "individual"
+    },
+    {
+      "id": "ath-15",
+      "sno": 30,
+      "day": 5,
+      "date": "04.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "400m Relay (Boys)",
+      "category": "Men",
+      "venue": "Main Stadium Track",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "group"
+    },
+    {
+      "id": "ath-16",
+      "sno": 31,
+      "day": 5,
+      "date": "04.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "400m Relay (Girls)",
+      "category": "Women",
+      "venue": "Main Stadium Track",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "group"
     }
   ],
-  "teams": {
-    "brahmos": {
-      "id": "brahmos",
-      "name": "BRAHMOS",
-      "missile": "Rocket",
-      "tagline": "Swift in Speed, Supreme in Strike",
-      "color": "blue",
-      "primary": "#2563EB",
-      "light": "#60A5FA",
-      "border": "#3B82F6",
-      "gradient": "from-blue-600 via-blue-700 to-indigo-900",
-      "glow": "rgba(37, 99, 235, 0.45)",
-      "captain": {
-        "name": "BHARATH",
-        "role": "Captain",
-        "year": "IV YEAR",
-        "photo": "assets/brahmos-captain-crop.jpg"
-      },
-      "viceCaptain": {
-        "name": "DHANU SHREE",
-        "role": "Vice-Captain",
-        "year": "III YEAR",
-        "photo": "assets/brahmos-vice-captain-crop.jpg"
-      },
-      "composite": "assets/brahmos-composite.jpg",
-      "posterBadge": "assets/team-logo-brahmos.png",
-      "members": [
-        {
-          "sno": "1",
-          "name": "ABSAR A",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "2",
-          "name": "AANANTHI M",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "3",
-          "name": "BHARATH P (C)",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "4",
-          "name": "DURGA SRI T",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "5",
-          "name": "GOPIKA V",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "6",
-          "name": "HARIHARAN P",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "7",
-          "name": "NETRA S. S",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "8",
-          "name": "SANTHIYA G",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "9",
-          "name": "SANTHOSH K",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "10",
-          "name": "SUDHARSHAN R",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "11",
-          "name": "SWETHA B",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "12",
-          "name": "AARTHI S",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "13",
-          "name": "BAKIYALAKSHMI S",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "14",
-          "name": "CAROLINE SILVIA L",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "15",
-          "name": "DHANUSHREE A (VC)",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "16",
-          "name": "HARISINI S",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "17",
-          "name": "NISHANTHIKA M",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "18",
-          "name": "NIVETHA U",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "19",
-          "name": "POOJA M",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "20",
-          "name": "RAJKAVIN S",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "21",
-          "name": "NIKHITHA C",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "22",
-          "name": "SHEHANA FATHIMA S",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "23",
-          "name": "WORDLYN HADASSAH GIFTY E",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "24",
-          "name": "DHARSHANA A",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "25",
-          "name": "AADHI LAKSHMI A",
-          "year": "II YEAR"
-        },
-        {
-          "sno": "26",
-          "name": "AKBAR HAJA S",
-          "year": "II YEAR"
-        },
-        {
-          "sno": "27",
-          "name": "INDHUMATHI S",
-          "year": "II YEAR"
-        },
-        {
-          "sno": "28",
-          "name": "KRITHIKAA A",
-          "year": "II YEAR"
-        },
-        {
-          "sno": "29",
-          "name": "NITHISH K",
-          "year": "II YEAR"
-        },
-        {
-          "sno": "30",
-          "name": "NITYA SHREE AD",
-          "year": "II YEAR"
-        },
-        {
-          "sno": "31",
-          "name": "SUWETHA S",
-          "year": "II YEAR"
-        },
-        {
-          "sno": "32",
-          "name": "VARSHA S",
-          "year": "II YEAR"
-        },
-        {
-          "sno": "33",
-          "name": "ABDUL HAMEED K",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "34",
-          "name": "CHANDRAPRAKASH M",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "35",
-          "name": "DHAKSHINYA MK",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "36",
-          "name": "DHANISHKA M",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "37",
-          "name": "HARI SHALINI S",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "38",
-          "name": "RAJALAKSHMI K",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "39",
-          "name": "RISWANA A",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "40",
-          "name": "SAFIC BASHA S",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "41",
-          "name": "SAHEEMA B",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "42",
-          "name": "SANDHIYA S",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "43",
-          "name": "SHIFANA FATHIMA N",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "44",
-          "name": "ASLAAM S",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "45",
-          "name": "ABHAY KRISHNA UB",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "46",
-          "name": "ANUSIYA DEVI M",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "47",
-          "name": "DHARSHAN K",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "48",
-          "name": "HAMNA KS",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "49",
-          "name": "JUHIBI BEEVI S",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "50",
-          "name": "KAVI THARANI M",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "51",
-          "name": "LAKSHMI M",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "52",
-          "name": "MOHAMED BILAL A",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "53",
-          "name": "MONISHA S",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "54",
-          "name": "MUGILARASU A",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "55",
-          "name": "RANJITH KS",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "56",
-          "name": "SANTHOSH G",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "57",
-          "name": "SOBANAMARI M",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "58",
-          "name": "SUBARNA S",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "59",
-          "name": "VAIBAV K",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "60",
-          "name": "VIVEKA",
-          "year": "I YEAR"
-        }
-      ],
-      "banner": "assets/brahmos-banner.jpg",
-      "logo": "assets/team-logo-brahmos.png"
-    },
-    "prithvi": {
-      "id": "prithvi",
-      "name": "PRITHVI",
-      "missile": "Mountain",
-      "tagline": "Rooted in Strength, Rising in Glory",
-      "color": "green",
-      "primary": "#16A34A",
-      "light": "#4ADE80",
-      "border": "#22C55E",
-      "gradient": "from-emerald-600 via-green-700 to-teal-950",
-      "glow": "rgba(22, 163, 74, 0.45)",
-      "captain": {
-        "name": "MOHANAMUTHU",
-        "role": "Captain",
-        "year": "IV YEAR",
-        "photo": "assets/prithvi-captain-crop.jpg"
-      },
-      "viceCaptain": {
-        "name": "KIRUBAHINI",
-        "role": "Vice-Captain",
-        "year": "III YEAR",
-        "photo": "assets/prithvi-vice-captain-crop.jpg"
-      },
-      "composite": "assets/prithvi-composite.jpg",
-      "posterBadge": "assets/team-logo-prithvi.png",
-      "members": [
-        {
-          "sno": "1",
-          "name": "ADELIN FRANKA JON.J",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "2",
-          "name": "AKASH.R.H",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "3",
-          "name": "ARDAN.M",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "4",
-          "name": "AADHISH.B",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "5",
-          "name": "HANAN HAMZA",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "6",
-          "name": "JANANI. S",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "7",
-          "name": "MOHANAMUTHU. M (C)",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "8",
-          "name": "RAKSHETA. A",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "9",
-          "name": "REBEKKAL. A",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "10",
-          "name": "SARANYA. M",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "11",
-          "name": "SIVAPRIYA. S",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "12",
-          "name": "SOWBARNIKA. R",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "13",
-          "name": "SUMITHRA.V",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "14",
-          "name": "SWATHI. R",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "15",
-          "name": "THOUSIF SINHA. S",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "16",
-          "name": "YASHIKA. A",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "17",
-          "name": "ANFA ANVAR",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "18",
-          "name": "BESSELLA GOLDA MARY. J",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "19",
-          "name": "KALAISELVAN.M",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "20",
-          "name": "KIRUBAHARINI.S (VC)",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "21",
-          "name": "MANIMARAN.M",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "22",
-          "name": "PONMALAR.S",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "23",
-          "name": "RAKESH.G",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "24",
-          "name": "RESHMA.R",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "25",
-          "name": "SHALINI.S",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "26",
-          "name": "THIVAKAR.M",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "27",
-          "name": "AEROMI BELSIYA.Z",
-          "year": "II YEAR"
-        },
-        {
-          "sno": "28",
-          "name": "ARUNDHADHI.M",
-          "year": "II YEAR"
-        },
-        {
-          "sno": "29",
-          "name": "KARTHICK SABARINATHAN.M",
-          "year": "II YEAR"
-        },
-        {
-          "sno": "30",
-          "name": "MOHAMMED ZUFAR. M.A",
-          "year": "II YEAR"
-        },
-        {
-          "sno": "31",
-          "name": "MUKILESH.M",
-          "year": "II YEAR"
-        },
-        {
-          "sno": "32",
-          "name": "NISHANTHI.G",
-          "year": "II YEAR"
-        },
-        {
-          "sno": "33",
-          "name": "PRIYADHARSHINI.M",
-          "year": "II YEAR"
-        },
-        {
-          "sno": "34",
-          "name": "SHALINI.M",
-          "year": "II YEAR"
-        },
-        {
-          "sno": "35",
-          "name": "SOWMYA NARAYANA PRASANNA. T. G",
-          "year": "II YEAR"
-        },
-        {
-          "sno": "36",
-          "name": "SUBHASREEE.M",
-          "year": "II YEAR"
-        },
-        {
-          "sno": "37",
-          "name": "AKIL.S",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "38",
-          "name": "BAVITHRA.K",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "39",
-          "name": "BIRJO .S. S",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "40",
-          "name": "MATHESH.S",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "41",
-          "name": "MATHANIKA.R",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "42",
-          "name": "MOHAMED HAFIZ",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "43",
-          "name": "MOHAMMED SUFYAN.S",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "44",
-          "name": "MIRUTHULARAMAN.S",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "45",
-          "name": "POOJA SREE.S",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "46",
-          "name": "SANOJ RAJ.V",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "47",
-          "name": "VISHNUPRIYA. T. K",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "48",
-          "name": "HARSHAVARDHINI.A",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "49",
-          "name": "NISHANTH.M",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "50",
-          "name": "AARTHI.S",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "51",
-          "name": "ANJALNA.N",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "52",
-          "name": "HARIHARASUDHAN.D",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "53",
-          "name": "HASNE. D. JOSEPH",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "54",
-          "name": "LAKSHITHA",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "55",
-          "name": "NIKITHA.D",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "56",
-          "name": "RETHIKA.A",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "57",
-          "name": "SAFNA",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "58",
-          "name": "SHARUNETRA. B.S",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "59",
-          "name": "SUHITHA.S",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "60",
-          "name": "VAISHNAVI.S",
-          "year": "I YEAR"
-        }
-      ],
-      "banner": "assets/prithvi-banner.jpg",
-      "logo": "assets/team-logo-prithvi.png"
-    },
-    "trishul": {
-      "id": "trishul",
-      "name": "TRISHUL",
-      "missile": "Trident",
-      "tagline": "Three Edges, One Victory",
-      "color": "purple",
-      "primary": "#9333EA",
-      "light": "#C084FC",
-      "border": "#A855F7",
-      "gradient": "from-purple-600 via-violet-700 to-indigo-950",
-      "glow": "rgba(147, 51, 234, 0.45)",
-      "captain": {
-        "name": "SHREYA SHAMEER",
-        "role": "Captain",
-        "year": "IV YEAR",
-        "photo": "assets/trishul-captain-crop.jpg"
-      },
-      "viceCaptain": {
-        "name": "PRATHAP",
-        "role": "Vice-Captain",
-        "year": "III YEAR",
-        "photo": "assets/trishul-vice-captain-crop.jpg"
-      },
-      "composite": "assets/trishul-composite.jpg",
-      "posterBadge": "assets/team-logo-trishul.png",
-      "members": [
-        {
-          "sno": "1",
-          "name": "BOOBALAN C",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "2",
-          "name": "JOHN GILBERT J",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "3",
-          "name": "KISHOR A",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "4",
-          "name": "NEWLIN RAJA N R",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "5",
-          "name": "RAJ KUMAR M",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "6",
-          "name": "SACHIN FRADOS P",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "7",
-          "name": "SREEDEV P",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "8",
-          "name": "VIJAYADHARSHAN A",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "9",
-          "name": "VISHNU PRIYA R",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "10",
-          "name": "SHREYA SHAMEER T (C)",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "11",
-          "name": "DINESH SHANKAR S",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "12",
-          "name": "SANJEEV A",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "13",
-          "name": "SREE WARSHAN M",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "14",
-          "name": "VISHAL M",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "15",
-          "name": "PRATHAP R (VC)",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "16",
-          "name": "DIVYA DHARSHINI D",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "17",
-          "name": "JANANI N",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "18",
-          "name": "PON ILAKKIYA R",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "19",
-          "name": "RASHITHA P",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "20",
-          "name": "RITHIKA M",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "21",
-          "name": "SRI NIVETHA H",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "22",
-          "name": "SYIDHA RAFEEHA M",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "23",
-          "name": "AADHIL RAHMAN G",
-          "year": "II\nYEAR"
-        },
-        {
-          "sno": "24",
-          "name": "HAMALESH NATH X",
-          "year": "II\nYEAR"
-        },
-        {
-          "sno": "25",
-          "name": "MUGESH AMBANI J",
-          "year": "II\nYEAR"
-        },
-        {
-          "sno": "26",
-          "name": "SABARINATHAN M V",
-          "year": "II\nYEAR"
-        },
-        {
-          "sno": "27",
-          "name": "ASMA FATHIMA N",
-          "year": "II\nYEAR"
-        },
-        {
-          "sno": "28",
-          "name": "DEEPIKA D",
-          "year": "II\nYEAR"
-        },
-        {
-          "sno": "29",
-          "name": "DHANALAKSHMI K",
-          "year": "II\nYEAR"
-        },
-        {
-          "sno": "30",
-          "name": "DHANYA SHREE S",
-          "year": "II\nYEAR"
-        },
-        {
-          "sno": "31",
-          "name": "DHARSHINI S",
-          "year": "II\nYEAR"
-        },
-        {
-          "sno": "32",
-          "name": "HEMALATHA R",
-          "year": "II\nYEAR"
-        },
-        {
-          "sno": "33",
-          "name": "KAVIKSHA R",
-          "year": "II\nYEAR"
-        },
-        {
-          "sno": "34",
-          "name": "KEERTHANA R",
-          "year": "II\nYEAR"
-        },
-        {
-          "sno": "35",
-          "name": "LOURENCIA A",
-          "year": "II\nYEAR"
-        },
-        {
-          "sno": "36",
-          "name": "NIKILA SRI R K",
-          "year": "II\nYEAR"
-        },
-        {
-          "sno": "37",
-          "name": "RAINA J",
-          "year": "II\nYEAR"
-        },
-        {
-          "sno": "38",
-          "name": "RAKSHANA T M",
-          "year": "II\nYEAR"
-        },
-        {
-          "sno": "39",
-          "name": "SABIKSHA E",
-          "year": "II\nYEAR"
-        },
-        {
-          "sno": "40",
-          "name": "SUJITHRA R",
-          "year": "II\nYEAR"
-        },
-        {
-          "sno": "41",
-          "name": "ANANDA RAJI A",
-          "year": "I\nYEAR"
-        },
-        {
-          "sno": "42",
-          "name": "PAVITHRAN S",
-          "year": "I\nYEAR"
-        },
-        {
-          "sno": "43",
-          "name": "THIRUBAGAR T",
-          "year": "I\nYEAR"
-        },
-        {
-          "sno": "44",
-          "name": "ANISHKA M",
-          "year": "I\nYEAR"
-        },
-        {
-          "sno": "45",
-          "name": "DHANUPRIYA P",
-          "year": "I\nYEAR"
-        },
-        {
-          "sno": "46",
-          "name": "FATHIMA FIDHA P",
-          "year": "I\nYEAR"
-        },
-        {
-          "sno": "47",
-          "name": "JANIKA S",
-          "year": "I\nYEAR"
-        },
-        {
-          "sno": "48",
-          "name": "NANDHANA G A",
-          "year": "I\nYEAR"
-        },
-        {
-          "sno": "49",
-          "name": "PRITHIKA M",
-          "year": "I\nYEAR"
-        },
-        {
-          "sno": "50",
-          "name": "SHIVANI C",
-          "year": "I\nYEAR"
-        },
-        {
-          "sno": "51",
-          "name": "YATHIYA SRI P",
-          "year": "I\nYEAR"
-        },
-        {
-          "sno": "52",
-          "name": "JANANI S",
-          "year": "I\nYEAR"
-        },
-        {
-          "sno": "53",
-          "name": "POORVISHA K",
-          "year": "I\nYEAR"
-        },
-        {
-          "sno": "54",
-          "name": "RAGAVI M K",
-          "year": "I\nYEAR"
-        },
-        {
-          "sno": "55",
-          "name": "ROSLIN M",
-          "year": "I\nYEAR"
-        },
-        {
-          "sno": "56",
-          "name": "SHASNI M",
-          "year": "I\nYEAR"
-        },
-        {
-          "sno": "57",
-          "name": "SINDUJA S",
-          "year": "I\nYEAR"
-        },
-        {
-          "sno": "58",
-          "name": "SHARMILA SREE L",
-          "year": "I\nYEAR"
-        },
-        {
-          "sno": "59",
-          "name": "SRINITHI S",
-          "year": "I\nYEAR"
-        },
-        {
-          "sno": "60",
-          "name": "RAMANI AISWARIYA S",
-          "year": "I\nYEAR"
-        }
-      ],
-      "banner": "assets/trishul-banner.jpg",
-      "logo": "assets/team-logo-trishul.png"
-    },
-    "agni": {
-      "id": "agni",
-      "name": "AGNI",
-      "missile": "Flame",
-      "tagline": "Born of Fire, Built to Win",
-      "color": "red",
-      "primary": "#DC2626",
-      "light": "#F87171",
-      "border": "#EF4444",
-      "gradient": "from-red-600 via-orange-600 to-amber-950",
-      "glow": "rgba(220, 38, 38, 0.45)",
-      "captain": {
-        "name": "SOWMIYA",
-        "role": "Captain",
-        "year": "IV YEAR",
-        "photo": "assets/agni-captain-crop.jpg"
-      },
-      "viceCaptain": {
-        "name": "KALIVARTHAN",
-        "role": "Vice-Captain",
-        "year": "III YEAR",
-        "photo": "assets/agni-vice-captain-crop.jpg"
-      },
-      "composite": "assets/agni-composite.jpg",
-      "posterBadge": "assets/team-logo-agni.png",
-      "members": [
-        {
-          "sno": "1",
-          "name": "DIVYA DHARSHINI",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "2",
-          "name": "FARSIYA",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "3",
-          "name": "PRANATHY",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "4",
-          "name": "THANGHAMANI",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "5",
-          "name": "SUWATHI. B",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "6",
-          "name": "MAANASHA",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "7",
-          "name": "RAKSEDHA. S",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "8",
-          "name": "BHAVANEETHAN",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "9",
-          "name": "GOKUL PRIYA",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "10",
-          "name": "SOWMIYA H (C)",
-          "year": "IV YEAR"
-        },
-        {
-          "sno": "11",
-          "name": "ABIRAMI S M",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "12",
-          "name": "KALIVARATHAN (VC)",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "13",
-          "name": "DIVYA S",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "14",
-          "name": "VISHALAKSHMI P",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "15",
-          "name": "VENKATESHAN E",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "16",
-          "name": "SRINITHI N",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "17",
-          "name": "NIVEDA R",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "18",
-          "name": "NITHYA DARSHINI SEI M",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "19",
-          "name": "MANIKANDAN C",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "20",
-          "name": "JANCI RANI V",
-          "year": "III YEAR"
-        },
-        {
-          "sno": "21",
-          "name": "HARSHAVARDHINI  V S",
-          "year": "II YEAR"
-        },
-        {
-          "sno": "22",
-          "name": "DHAKSHINESH K G",
-          "year": "II YEAR"
-        },
-        {
-          "sno": "23",
-          "name": "MAGLINE DEEPIKA J",
-          "year": "II YEAR"
-        },
-        {
-          "sno": "24",
-          "name": "LAKSHMI KANTH S",
-          "year": "II YEAR"
-        },
-        {
-          "sno": "25",
-          "name": "SIVAGANGA P.R",
-          "year": "II YEAR"
-        },
-        {
-          "sno": "26",
-          "name": "SAIMEERA  S",
-          "year": "II YEAR"
-        },
-        {
-          "sno": "27",
-          "name": "RAGUL M",
-          "year": "II YEAR"
-        },
-        {
-          "sno": "28",
-          "name": "PRIYA DARSHINI",
-          "year": "II YEAR"
-        },
-        {
-          "sno": "29",
-          "name": "PRAMOD S",
-          "year": "II YEAR"
-        },
-        {
-          "sno": "30",
-          "name": "NITHI MONICA A",
-          "year": "II YEAR"
-        },
-        {
-          "sno": "31",
-          "name": "KISHORE K",
-          "year": "II YEAR"
-        },
-        {
-          "sno": "32",
-          "name": "KEERTHANA V",
-          "year": "II YEAR"
-        },
-        {
-          "sno": "33",
-          "name": "ARUNADEVI  M",
-          "year": "II YEAR"
-        },
-        {
-          "sno": "34",
-          "name": "AKALYA V",
-          "year": "II YEAR"
-        },
-        {
-          "sno": "35",
-          "name": "ANDREA A",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "36",
-          "name": "ASHIFA A",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "37",
-          "name": "DHANUSRI M",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "38",
-          "name": "DIVYA JOTHI N",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "39",
-          "name": "FAIZAL  S",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "40",
-          "name": "KALESHWARAI R",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "41",
-          "name": "MUTHAMIL M",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "42",
-          "name": "MUTHU KAYATHRI M",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "43",
-          "name": "SUDHARSAN S",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "44",
-          "name": "AKSHARA G K",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "45",
-          "name": "HARIDEV P",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "46",
-          "name": "LOGESH T",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "47",
-          "name": "MARIYA DAVID SYLESH L",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "48",
-          "name": "MERLIN JOSY M",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "49",
-          "name": "NALIN RAM K",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "50",
-          "name": "PRAVEEN M",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "51",
-          "name": "PRIYA DARSHINI P",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "52",
-          "name": "SANDRU P",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "53",
-          "name": "VISHALINI J",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "54",
-          "name": "YALINI SHAFANA  S",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "55",
-          "name": "ANSELIN BRINDA A",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "56",
-          "name": "DATCHANA MOORTHY E",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "57",
-          "name": "PRITHIVI RAJAN J",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "58",
-          "name": "TANUSHYAA  V",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "59",
-          "name": "TEJASRI  G D",
-          "year": "I YEAR"
-        },
-        {
-          "sno": "60",
-          "name": "SUJI",
-          "year": "I YEAR"
-        }
-      ],
-      "banner": "assets/agni-banner.jpg",
-      "logo": "assets/team-logo-agni.png"
-    }
-  },
-  "timestamp": 1796294073216
+  "timestamp": 1796308884086
 }

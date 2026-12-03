@@ -1707,7 +1707,7 @@ const EMBEDDED_SCHEDULE = [
     "name": "Tennikoit (Women)",
     "category": "Women",
     "venue": "RGU Ground",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -1715,12 +1715,12 @@ const EMBEDDED_SCHEDULE = [
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
-      "fourth": null
+      "first": "brahmos",
+      "second": "agni",
+      "third": "prithvi",
+      "fourth": "trishul"
     },
-    "gameType": "individual"
+    "gameType": "group"
   },
   {
     "id": "game-15",
@@ -2314,10 +2314,10 @@ const EMBEDDED_STATE = {
     ]
   },
   "housesPoints": {
-    "brahmos": 98,
-    "prithvi": 71,
-    "trishul": 82,
-    "agni": 47
+    "brahmos": 108,
+    "prithvi": 75,
+    "trishul": 84,
+    "agni": 54
   },
   "pointsHistory": {
     "brahmos": [
@@ -2326,7 +2326,8 @@ const EMBEDDED_STATE = {
       37,
       47,
       88,
-      98
+      98,
+      108
     ],
     "prithvi": [
       0,
@@ -2334,7 +2335,8 @@ const EMBEDDED_STATE = {
       28,
       34,
       67,
-      71
+      71,
+      75
     ],
     "trishul": [
       0,
@@ -2342,7 +2344,8 @@ const EMBEDDED_STATE = {
       41,
       51,
       75,
-      82
+      82,
+      84
     ],
     "agni": [
       0,
@@ -2350,7 +2353,8 @@ const EMBEDDED_STATE = {
       20,
       28,
       45,
-      47
+      47,
+      54
     ]
   },
   "results": [],
@@ -2915,7 +2919,7 @@ const EMBEDDED_STATE = {
       "name": "Tennikoit (Women)",
       "category": "Women",
       "venue": "RGU Ground",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -2923,12 +2927,12 @@ const EMBEDDED_STATE = {
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
-        "fourth": null
+        "first": "brahmos",
+        "second": "agni",
+        "third": "prithvi",
+        "fourth": "trishul"
       },
-      "gameType": "individual"
+      "gameType": "group"
     },
     {
       "id": "game-15",

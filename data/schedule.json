@@ -348,7 +348,7 @@
     "name": "Tennikoit (Women)",
     "category": "Women",
     "venue": "RGU Ground",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -356,12 +356,12 @@
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
-      "fourth": null
+      "first": "brahmos",
+      "second": "agni",
+      "third": "prithvi",
+      "fourth": "trishul"
     },
-    "gameType": "individual"
+    "gameType": "group"
   },
   {
     "id": "game-15",

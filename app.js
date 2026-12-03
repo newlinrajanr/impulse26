@@ -1733,6 +1733,396 @@ const EMBEDDED_SCHEDULE = [
     "name": "Kho-Kho (Women)",
     "category": "Women",
     "venue": "KPM Ground",
+    "status": "Completed",
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    "results": {
+      "first": "brahmos",
+      "second": "trishul",
+      "third": "prithvi",
+      "fourth": "agni"
+    },
+    "gameType": "group"
+  },
+  {
+    "id": "ath-01",
+    "sno": 16,
+    "day": 5,
+    "date": "04.12.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "Javelin Throw (Boys)",
+    "category": "Men",
+    "venue": "Main Stadium Track",
+    "status": "Upcoming",
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "individual"
+  },
+  {
+    "id": "ath-02",
+    "sno": 17,
+    "day": 5,
+    "date": "04.12.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "Javelin Throw (Girls)",
+    "category": "Women",
+    "venue": "Main Stadium Track",
+    "status": "Upcoming",
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "individual"
+  },
+  {
+    "id": "ath-03",
+    "sno": 18,
+    "day": 5,
+    "date": "04.12.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "Shot Put (Boys)",
+    "category": "Men",
+    "venue": "Main Stadium Track",
+    "status": "Upcoming",
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "individual"
+  },
+  {
+    "id": "ath-04",
+    "sno": 19,
+    "day": 5,
+    "date": "04.12.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "Shot Put (Girls)",
+    "category": "Women",
+    "venue": "Main Stadium Track",
+    "status": "Upcoming",
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "individual"
+  },
+  {
+    "id": "ath-05",
+    "sno": 20,
+    "day": 5,
+    "date": "04.12.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "Discus Throw (Boys)",
+    "category": "Men",
+    "venue": "Main Stadium Track",
+    "status": "Upcoming",
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "individual"
+  },
+  {
+    "id": "ath-06",
+    "sno": 21,
+    "day": 5,
+    "date": "04.12.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "Discus Throw (Girls)",
+    "category": "Women",
+    "venue": "Main Stadium Track",
+    "status": "Upcoming",
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "individual"
+  },
+  {
+    "id": "ath-07",
+    "sno": 22,
+    "day": 5,
+    "date": "04.12.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "Long Jump (Boys)",
+    "category": "Men",
+    "venue": "Main Stadium Track",
+    "status": "Upcoming",
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "individual"
+  },
+  {
+    "id": "ath-08",
+    "sno": 23,
+    "day": 5,
+    "date": "04.12.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "Long Jump (Girls)",
+    "category": "Women",
+    "venue": "Main Stadium Track",
+    "status": "Upcoming",
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "individual"
+  },
+  {
+    "id": "ath-09",
+    "sno": 24,
+    "day": 5,
+    "date": "04.12.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "100m Running (Boys)",
+    "category": "Men",
+    "venue": "Main Stadium Track",
+    "status": "Upcoming",
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "individual"
+  },
+  {
+    "id": "ath-10",
+    "sno": 25,
+    "day": 5,
+    "date": "04.12.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "200m Running (Boys)",
+    "category": "Men",
+    "venue": "Main Stadium Track",
+    "status": "Upcoming",
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "individual"
+  },
+  {
+    "id": "ath-11",
+    "sno": 26,
+    "day": 5,
+    "date": "04.12.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "100m Running (Girls)",
+    "category": "Women",
+    "venue": "Main Stadium Track",
+    "status": "Upcoming",
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "individual"
+  },
+  {
+    "id": "ath-12",
+    "sno": 27,
+    "day": 5,
+    "date": "04.12.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "200m Running (Girls)",
+    "category": "Women",
+    "venue": "Main Stadium Track",
+    "status": "Upcoming",
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "individual"
+  },
+  {
+    "id": "ath-13",
+    "sno": 28,
+    "day": 5,
+    "date": "04.12.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "800m Running (Boys)",
+    "category": "Men",
+    "venue": "Main Stadium Track",
+    "status": "Upcoming",
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "individual"
+  },
+  {
+    "id": "ath-14",
+    "sno": 29,
+    "day": 5,
+    "date": "04.12.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "800m Running (Girls)",
+    "category": "Women",
+    "venue": "Main Stadium Track",
+    "status": "Upcoming",
+    "liveScore": {
+      "teamA": "",
+      "teamB": "",
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    "results": {
+      "first": null,
+      "second": null,
+      "third": null,
+      "fourth": null
+    },
+    "gameType": "individual"
+  },
+  {
+    "id": "ath-15",
+    "sno": 30,
+    "day": 5,
+    "date": "04.12.2026",
+    "session": "FN",
+    "sessionLabel": "Forenoon",
+    "time": "9:30 AM",
+    "name": "400m Relay (Boys)",
+    "category": "Men",
+    "venue": "Main Stadium Track",
     "status": "Upcoming",
     "liveScore": {
       "teamA": "",
@@ -1749,15 +2139,15 @@ const EMBEDDED_SCHEDULE = [
     "gameType": "group"
   },
   {
-    "id": "game-16",
-    "sno": 16,
+    "id": "ath-16",
+    "sno": 31,
     "day": 5,
     "date": "04.12.2026",
     "session": "FN",
     "sessionLabel": "Forenoon",
     "time": "9:30 AM",
-    "name": "Athletics (Men & Women)",
-    "category": "Combined",
+    "name": "400m Relay (Girls)",
+    "category": "Women",
     "venue": "Main Stadium Track",
     "status": "Upcoming",
     "liveScore": {
@@ -1772,7 +2162,7 @@ const EMBEDDED_SCHEDULE = [
       "third": null,
       "fourth": null
     },
-    "gameType": "individual"
+    "gameType": "group"
   }
 ];
 
@@ -1924,10 +2314,10 @@ const EMBEDDED_STATE = {
     ]
   },
   "housesPoints": {
-    "brahmos": 88,
-    "prithvi": 67,
-    "trishul": 75,
-    "agni": 45
+    "brahmos": 98,
+    "prithvi": 71,
+    "trishul": 82,
+    "agni": 47
   },
   "pointsHistory": {
     "brahmos": [
@@ -1935,28 +2325,32 @@ const EMBEDDED_STATE = {
       26,
       37,
       47,
-      88
+      88,
+      98
     ],
     "prithvi": [
       0,
       17,
       28,
       34,
-      67
+      67,
+      71
     ],
     "trishul": [
       0,
       34,
       41,
       51,
-      75
+      75,
+      82
     ],
     "agni": [
       0,
       15,
       20,
       28,
-      45
+      45,
+      47
     ]
   },
   "results": [],
@@ -2547,6 +2941,396 @@ const EMBEDDED_STATE = {
       "name": "Kho-Kho (Women)",
       "category": "Women",
       "venue": "KPM Ground",
+      "status": "Completed",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": "brahmos",
+        "second": "trishul",
+        "third": "prithvi",
+        "fourth": "agni"
+      },
+      "gameType": "group"
+    },
+    {
+      "id": "ath-01",
+      "sno": 16,
+      "day": 5,
+      "date": "04.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "Javelin Throw (Boys)",
+      "category": "Men",
+      "venue": "Main Stadium Track",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "individual"
+    },
+    {
+      "id": "ath-02",
+      "sno": 17,
+      "day": 5,
+      "date": "04.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "Javelin Throw (Girls)",
+      "category": "Women",
+      "venue": "Main Stadium Track",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "individual"
+    },
+    {
+      "id": "ath-03",
+      "sno": 18,
+      "day": 5,
+      "date": "04.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "Shot Put (Boys)",
+      "category": "Men",
+      "venue": "Main Stadium Track",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "individual"
+    },
+    {
+      "id": "ath-04",
+      "sno": 19,
+      "day": 5,
+      "date": "04.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "Shot Put (Girls)",
+      "category": "Women",
+      "venue": "Main Stadium Track",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "individual"
+    },
+    {
+      "id": "ath-05",
+      "sno": 20,
+      "day": 5,
+      "date": "04.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "Discus Throw (Boys)",
+      "category": "Men",
+      "venue": "Main Stadium Track",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "individual"
+    },
+    {
+      "id": "ath-06",
+      "sno": 21,
+      "day": 5,
+      "date": "04.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "Discus Throw (Girls)",
+      "category": "Women",
+      "venue": "Main Stadium Track",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "individual"
+    },
+    {
+      "id": "ath-07",
+      "sno": 22,
+      "day": 5,
+      "date": "04.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "Long Jump (Boys)",
+      "category": "Men",
+      "venue": "Main Stadium Track",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "individual"
+    },
+    {
+      "id": "ath-08",
+      "sno": 23,
+      "day": 5,
+      "date": "04.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "Long Jump (Girls)",
+      "category": "Women",
+      "venue": "Main Stadium Track",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "individual"
+    },
+    {
+      "id": "ath-09",
+      "sno": 24,
+      "day": 5,
+      "date": "04.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "100m Running (Boys)",
+      "category": "Men",
+      "venue": "Main Stadium Track",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "individual"
+    },
+    {
+      "id": "ath-10",
+      "sno": 25,
+      "day": 5,
+      "date": "04.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "200m Running (Boys)",
+      "category": "Men",
+      "venue": "Main Stadium Track",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "individual"
+    },
+    {
+      "id": "ath-11",
+      "sno": 26,
+      "day": 5,
+      "date": "04.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "100m Running (Girls)",
+      "category": "Women",
+      "venue": "Main Stadium Track",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "individual"
+    },
+    {
+      "id": "ath-12",
+      "sno": 27,
+      "day": 5,
+      "date": "04.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "200m Running (Girls)",
+      "category": "Women",
+      "venue": "Main Stadium Track",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "individual"
+    },
+    {
+      "id": "ath-13",
+      "sno": 28,
+      "day": 5,
+      "date": "04.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "800m Running (Boys)",
+      "category": "Men",
+      "venue": "Main Stadium Track",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "individual"
+    },
+    {
+      "id": "ath-14",
+      "sno": 29,
+      "day": 5,
+      "date": "04.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "800m Running (Girls)",
+      "category": "Women",
+      "venue": "Main Stadium Track",
+      "status": "Upcoming",
+      "liveScore": {
+        "teamA": "",
+        "teamB": "",
+        "scoreA": 0,
+        "scoreB": 0
+      },
+      "results": {
+        "first": null,
+        "second": null,
+        "third": null,
+        "fourth": null
+      },
+      "gameType": "individual"
+    },
+    {
+      "id": "ath-15",
+      "sno": 30,
+      "day": 5,
+      "date": "04.12.2026",
+      "session": "FN",
+      "sessionLabel": "Forenoon",
+      "time": "9:30 AM",
+      "name": "400m Relay (Boys)",
+      "category": "Men",
+      "venue": "Main Stadium Track",
       "status": "Upcoming",
       "liveScore": {
         "teamA": "",
@@ -2563,15 +3347,15 @@ const EMBEDDED_STATE = {
       "gameType": "group"
     },
     {
-      "id": "game-16",
-      "sno": 16,
+      "id": "ath-16",
+      "sno": 31,
       "day": 5,
       "date": "04.12.2026",
       "session": "FN",
       "sessionLabel": "Forenoon",
       "time": "9:30 AM",
-      "name": "Athletics (Men & Women)",
-      "category": "Combined",
+      "name": "400m Relay (Girls)",
+      "category": "Women",
       "venue": "Main Stadium Track",
       "status": "Upcoming",
       "liveScore": {
@@ -2586,7 +3370,7 @@ const EMBEDDED_STATE = {
         "third": null,
         "fourth": null
       },
-      "gameType": "individual"
+      "gameType": "group"
     }
   ]
 };

@@ -692,16 +692,6 @@
     },
     "tvVideos": [
       {
-        "id": "vid_1y3j-MeVChjOkIy4ln8fqQ-DZ7r11THZ3",
-        "title": "Badminton & cricket & football",
-        "category": "Event Video",
-        "url": "https://drive.google.com/file/d/1y3j-MeVChjOkIy4ln8fqQ-DZ7r11THZ3/view?usp=sharing",
-        "embedUrl": "https://drive.google.com/file/d/1y3j-MeVChjOkIy4ln8fqQ-DZ7r11THZ3/preview?autoplay=1",
-        "showInTv": false,
-        "durationSeconds": 90,
-        "timestamp": 1796308246491
-      },
-      {
         "id": "vid_15x23eR0jJ-Ib1tUrmUNuk7vlXm1cF0F0",
         "title": "Badminton & girls and mixed",
         "category": "Event Video",
@@ -3701,5 +3691,5 @@
       "logo": "assets/team-logo-agni.png"
     }
   },
-  "timestamp": 1796375262840
+  "timestamp": 1796375582807
 }

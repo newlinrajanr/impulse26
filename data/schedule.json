@@ -400,7 +400,7 @@
     "name": "Javelin Throw (Boys)",
     "category": "Men",
     "venue": "Main Stadium Track",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -408,9 +408,9 @@
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
+      "first": "prithvi",
+      "second": "brahmos",
+      "third": "agni",
       "fourth": null
     },
     "gameType": "individual"
@@ -426,7 +426,7 @@
     "name": "Javelin Throw (Girls)",
     "category": "Women",
     "venue": "Main Stadium Track",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -434,9 +434,9 @@
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
+      "first": "brahmos",
+      "second": "prithvi",
+      "third": "agni",
       "fourth": null
     },
     "gameType": "individual"
@@ -452,7 +452,7 @@
     "name": "Shot Put (Boys)",
     "category": "Men",
     "venue": "Main Stadium Track",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -460,9 +460,9 @@
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
+      "first": "trishul",
+      "second": "trishul",
+      "third": "brahmos",
       "fourth": null
     },
     "gameType": "individual"
@@ -478,7 +478,7 @@
     "name": "Shot Put (Girls)",
     "category": "Women",
     "venue": "Main Stadium Track",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -486,9 +486,9 @@
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
+      "first": "brahmos",
+      "second": "agni",
+      "third": "trishul",
       "fourth": null
     },
     "gameType": "individual"
@@ -504,7 +504,7 @@
     "name": "Discus Throw (Boys)",
     "category": "Men",
     "venue": "Main Stadium Track",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -512,9 +512,9 @@
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
+      "first": "agni",
+      "second": "prithvi",
+      "third": "trishul",
       "fourth": null
     },
     "gameType": "individual"
@@ -530,7 +530,7 @@
     "name": "Discus Throw (Girls)",
     "category": "Women",
     "venue": "Main Stadium Track",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -538,9 +538,9 @@
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
+      "first": "agni",
+      "second": "brahmos",
+      "third": "prithvi",
       "fourth": null
     },
     "gameType": "individual"
@@ -556,7 +556,7 @@
     "name": "Long Jump (Boys)",
     "category": "Men",
     "venue": "Main Stadium Track",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -564,9 +564,9 @@
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
+      "first": "agni",
+      "second": "brahmos",
+      "third": "agni",
       "fourth": null
     },
     "gameType": "individual"
@@ -582,7 +582,7 @@
     "name": "Long Jump (Girls)",
     "category": "Women",
     "venue": "Main Stadium Track",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -590,9 +590,9 @@
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
+      "first": "trishul",
+      "second": "brahmos",
+      "third": "trishul",
       "fourth": null
     },
     "gameType": "individual"
@@ -608,7 +608,7 @@
     "name": "100m Running (Boys)",
     "category": "Men",
     "venue": "Main Stadium Track",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -616,9 +616,9 @@
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
+      "first": "brahmos",
+      "second": "agni",
+      "third": "trishul",
       "fourth": null
     },
     "gameType": "individual"
@@ -634,7 +634,7 @@
     "name": "200m Running (Boys)",
     "category": "Men",
     "venue": "Main Stadium Track",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -642,9 +642,9 @@
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
+      "first": "agni",
+      "second": "prithvi",
+      "third": "brahmos",
       "fourth": null
     },
     "gameType": "individual"
@@ -660,7 +660,7 @@
     "name": "100m Running (Girls)",
     "category": "Women",
     "venue": "Main Stadium Track",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -668,9 +668,9 @@
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
+      "first": "brahmos",
+      "second": "trishul",
+      "third": "agni",
       "fourth": null
     },
     "gameType": "individual"
@@ -686,7 +686,7 @@
     "name": "200m Running (Girls)",
     "category": "Women",
     "venue": "Main Stadium Track",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -694,9 +694,9 @@
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
+      "first": "brahmos",
+      "second": "brahmos",
+      "third": "agni",
       "fourth": null
     },
     "gameType": "individual"
@@ -712,7 +712,7 @@
     "name": "800m Running (Boys)",
     "category": "Men",
     "venue": "Main Stadium Track",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -720,9 +720,9 @@
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
+      "first": "brahmos",
+      "second": "prithvi",
+      "third": "agni",
       "fourth": null
     },
     "gameType": "individual"
@@ -738,7 +738,7 @@
     "name": "800m Running (Girls)",
     "category": "Women",
     "venue": "Main Stadium Track",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -746,9 +746,9 @@
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
+      "first": "brahmos",
+      "second": "brahmos",
+      "third": "prithvi",
       "fourth": null
     },
     "gameType": "individual"
@@ -764,7 +764,7 @@
     "name": "400m Relay (Boys)",
     "category": "Men",
     "venue": "Main Stadium Track",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -772,10 +772,10 @@
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
-      "fourth": null
+      "first": "brahmos",
+      "second": "prithvi",
+      "third": "trishul",
+      "fourth": "agni"
     },
     "gameType": "group"
   },
@@ -790,7 +790,7 @@
     "name": "400m Relay (Girls)",
     "category": "Women",
     "venue": "Main Stadium Track",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -798,10 +798,10 @@
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
-      "fourth": null
+      "first": "brahmos",
+      "second": "trishul",
+      "third": "prithvi",
+      "fourth": "agni"
     },
     "gameType": "group"
   }

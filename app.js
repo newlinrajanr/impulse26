@@ -1759,7 +1759,7 @@ const EMBEDDED_SCHEDULE = [
     "name": "Javelin Throw (Boys)",
     "category": "Men",
     "venue": "Main Stadium Track",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -1767,9 +1767,9 @@ const EMBEDDED_SCHEDULE = [
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
+      "first": "prithvi",
+      "second": "brahmos",
+      "third": "agni",
       "fourth": null
     },
     "gameType": "individual"
@@ -1785,7 +1785,7 @@ const EMBEDDED_SCHEDULE = [
     "name": "Javelin Throw (Girls)",
     "category": "Women",
     "venue": "Main Stadium Track",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -1793,9 +1793,9 @@ const EMBEDDED_SCHEDULE = [
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
+      "first": "brahmos",
+      "second": "prithvi",
+      "third": "agni",
       "fourth": null
     },
     "gameType": "individual"
@@ -1811,7 +1811,7 @@ const EMBEDDED_SCHEDULE = [
     "name": "Shot Put (Boys)",
     "category": "Men",
     "venue": "Main Stadium Track",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -1819,9 +1819,9 @@ const EMBEDDED_SCHEDULE = [
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
+      "first": "trishul",
+      "second": "trishul",
+      "third": "brahmos",
       "fourth": null
     },
     "gameType": "individual"
@@ -1837,7 +1837,7 @@ const EMBEDDED_SCHEDULE = [
     "name": "Shot Put (Girls)",
     "category": "Women",
     "venue": "Main Stadium Track",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -1845,9 +1845,9 @@ const EMBEDDED_SCHEDULE = [
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
+      "first": "brahmos",
+      "second": "agni",
+      "third": "trishul",
       "fourth": null
     },
     "gameType": "individual"
@@ -1863,7 +1863,7 @@ const EMBEDDED_SCHEDULE = [
     "name": "Discus Throw (Boys)",
     "category": "Men",
     "venue": "Main Stadium Track",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -1871,9 +1871,9 @@ const EMBEDDED_SCHEDULE = [
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
+      "first": "agni",
+      "second": "prithvi",
+      "third": "trishul",
       "fourth": null
     },
     "gameType": "individual"
@@ -1889,7 +1889,7 @@ const EMBEDDED_SCHEDULE = [
     "name": "Discus Throw (Girls)",
     "category": "Women",
     "venue": "Main Stadium Track",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -1897,9 +1897,9 @@ const EMBEDDED_SCHEDULE = [
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
+      "first": "agni",
+      "second": "brahmos",
+      "third": "prithvi",
       "fourth": null
     },
     "gameType": "individual"
@@ -1915,7 +1915,7 @@ const EMBEDDED_SCHEDULE = [
     "name": "Long Jump (Boys)",
     "category": "Men",
     "venue": "Main Stadium Track",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -1923,9 +1923,9 @@ const EMBEDDED_SCHEDULE = [
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
+      "first": "agni",
+      "second": "brahmos",
+      "third": "agni",
       "fourth": null
     },
     "gameType": "individual"
@@ -1941,7 +1941,7 @@ const EMBEDDED_SCHEDULE = [
     "name": "Long Jump (Girls)",
     "category": "Women",
     "venue": "Main Stadium Track",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -1949,9 +1949,9 @@ const EMBEDDED_SCHEDULE = [
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
+      "first": "trishul",
+      "second": "brahmos",
+      "third": "trishul",
       "fourth": null
     },
     "gameType": "individual"
@@ -1967,7 +1967,7 @@ const EMBEDDED_SCHEDULE = [
     "name": "100m Running (Boys)",
     "category": "Men",
     "venue": "Main Stadium Track",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -1975,9 +1975,9 @@ const EMBEDDED_SCHEDULE = [
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
+      "first": "brahmos",
+      "second": "agni",
+      "third": "trishul",
       "fourth": null
     },
     "gameType": "individual"
@@ -1993,7 +1993,7 @@ const EMBEDDED_SCHEDULE = [
     "name": "200m Running (Boys)",
     "category": "Men",
     "venue": "Main Stadium Track",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -2001,9 +2001,9 @@ const EMBEDDED_SCHEDULE = [
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
+      "first": "agni",
+      "second": "prithvi",
+      "third": "brahmos",
       "fourth": null
     },
     "gameType": "individual"
@@ -2019,7 +2019,7 @@ const EMBEDDED_SCHEDULE = [
     "name": "100m Running (Girls)",
     "category": "Women",
     "venue": "Main Stadium Track",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -2027,9 +2027,9 @@ const EMBEDDED_SCHEDULE = [
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
+      "first": "brahmos",
+      "second": "trishul",
+      "third": "agni",
       "fourth": null
     },
     "gameType": "individual"
@@ -2045,7 +2045,7 @@ const EMBEDDED_SCHEDULE = [
     "name": "200m Running (Girls)",
     "category": "Women",
     "venue": "Main Stadium Track",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -2053,9 +2053,9 @@ const EMBEDDED_SCHEDULE = [
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
+      "first": "brahmos",
+      "second": "brahmos",
+      "third": "agni",
       "fourth": null
     },
     "gameType": "individual"
@@ -2071,7 +2071,7 @@ const EMBEDDED_SCHEDULE = [
     "name": "800m Running (Boys)",
     "category": "Men",
     "venue": "Main Stadium Track",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -2079,9 +2079,9 @@ const EMBEDDED_SCHEDULE = [
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
+      "first": "brahmos",
+      "second": "prithvi",
+      "third": "agni",
       "fourth": null
     },
     "gameType": "individual"
@@ -2097,7 +2097,7 @@ const EMBEDDED_SCHEDULE = [
     "name": "800m Running (Girls)",
     "category": "Women",
     "venue": "Main Stadium Track",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -2105,9 +2105,9 @@ const EMBEDDED_SCHEDULE = [
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
+      "first": "brahmos",
+      "second": "brahmos",
+      "third": "prithvi",
       "fourth": null
     },
     "gameType": "individual"
@@ -2123,7 +2123,7 @@ const EMBEDDED_SCHEDULE = [
     "name": "400m Relay (Boys)",
     "category": "Men",
     "venue": "Main Stadium Track",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -2131,10 +2131,10 @@ const EMBEDDED_SCHEDULE = [
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
-      "fourth": null
+      "first": "brahmos",
+      "second": "prithvi",
+      "third": "trishul",
+      "fourth": "agni"
     },
     "gameType": "group"
   },
@@ -2149,7 +2149,7 @@ const EMBEDDED_SCHEDULE = [
     "name": "400m Relay (Girls)",
     "category": "Women",
     "venue": "Main Stadium Track",
-    "status": "Upcoming",
+    "status": "Completed",
     "liveScore": {
       "teamA": "",
       "teamB": "",
@@ -2157,10 +2157,10 @@ const EMBEDDED_SCHEDULE = [
       "scoreB": 0
     },
     "results": {
-      "first": null,
-      "second": null,
-      "third": null,
-      "fourth": null
+      "first": "brahmos",
+      "second": "trishul",
+      "third": "prithvi",
+      "fourth": "agni"
     },
     "gameType": "group"
   }
@@ -2314,10 +2314,10 @@ const EMBEDDED_STATE = {
     ]
   },
   "housesPoints": {
-    "brahmos": 108,
-    "prithvi": 75,
-    "trishul": 84,
-    "agni": 54
+    "brahmos": 185,
+    "prithvi": 107,
+    "trishul": 119,
+    "agni": 96
   },
   "pointsHistory": {
     "brahmos": [
@@ -2327,7 +2327,8 @@ const EMBEDDED_STATE = {
       47,
       88,
       98,
-      108
+      108,
+      185
     ],
     "prithvi": [
       0,
@@ -2336,7 +2337,8 @@ const EMBEDDED_STATE = {
       34,
       67,
       71,
-      75
+      75,
+      107
     ],
     "trishul": [
       0,
@@ -2345,7 +2347,8 @@ const EMBEDDED_STATE = {
       51,
       75,
       82,
-      84
+      84,
+      119
     ],
     "agni": [
       0,
@@ -2354,7 +2357,8 @@ const EMBEDDED_STATE = {
       28,
       45,
       47,
-      54
+      54,
+      96
     ]
   },
   "results": [],
@@ -2971,7 +2975,7 @@ const EMBEDDED_STATE = {
       "name": "Javelin Throw (Boys)",
       "category": "Men",
       "venue": "Main Stadium Track",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -2979,9 +2983,9 @@ const EMBEDDED_STATE = {
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
+        "first": "prithvi",
+        "second": "brahmos",
+        "third": "agni",
         "fourth": null
       },
       "gameType": "individual"
@@ -2997,7 +3001,7 @@ const EMBEDDED_STATE = {
       "name": "Javelin Throw (Girls)",
       "category": "Women",
       "venue": "Main Stadium Track",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -3005,9 +3009,9 @@ const EMBEDDED_STATE = {
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
+        "first": "brahmos",
+        "second": "prithvi",
+        "third": "agni",
         "fourth": null
       },
       "gameType": "individual"
@@ -3023,7 +3027,7 @@ const EMBEDDED_STATE = {
       "name": "Shot Put (Boys)",
       "category": "Men",
       "venue": "Main Stadium Track",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -3031,9 +3035,9 @@ const EMBEDDED_STATE = {
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
+        "first": "trishul",
+        "second": "trishul",
+        "third": "brahmos",
         "fourth": null
       },
       "gameType": "individual"
@@ -3049,7 +3053,7 @@ const EMBEDDED_STATE = {
       "name": "Shot Put (Girls)",
       "category": "Women",
       "venue": "Main Stadium Track",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -3057,9 +3061,9 @@ const EMBEDDED_STATE = {
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
+        "first": "brahmos",
+        "second": "agni",
+        "third": "trishul",
         "fourth": null
       },
       "gameType": "individual"
@@ -3075,7 +3079,7 @@ const EMBEDDED_STATE = {
       "name": "Discus Throw (Boys)",
       "category": "Men",
       "venue": "Main Stadium Track",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -3083,9 +3087,9 @@ const EMBEDDED_STATE = {
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
+        "first": "agni",
+        "second": "prithvi",
+        "third": "trishul",
         "fourth": null
       },
       "gameType": "individual"
@@ -3101,7 +3105,7 @@ const EMBEDDED_STATE = {
       "name": "Discus Throw (Girls)",
       "category": "Women",
       "venue": "Main Stadium Track",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -3109,9 +3113,9 @@ const EMBEDDED_STATE = {
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
+        "first": "agni",
+        "second": "brahmos",
+        "third": "prithvi",
         "fourth": null
       },
       "gameType": "individual"
@@ -3127,7 +3131,7 @@ const EMBEDDED_STATE = {
       "name": "Long Jump (Boys)",
       "category": "Men",
       "venue": "Main Stadium Track",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -3135,9 +3139,9 @@ const EMBEDDED_STATE = {
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
+        "first": "agni",
+        "second": "brahmos",
+        "third": "agni",
         "fourth": null
       },
       "gameType": "individual"
@@ -3153,7 +3157,7 @@ const EMBEDDED_STATE = {
       "name": "Long Jump (Girls)",
       "category": "Women",
       "venue": "Main Stadium Track",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -3161,9 +3165,9 @@ const EMBEDDED_STATE = {
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
+        "first": "trishul",
+        "second": "brahmos",
+        "third": "trishul",
         "fourth": null
       },
       "gameType": "individual"
@@ -3179,7 +3183,7 @@ const EMBEDDED_STATE = {
       "name": "100m Running (Boys)",
       "category": "Men",
       "venue": "Main Stadium Track",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -3187,9 +3191,9 @@ const EMBEDDED_STATE = {
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
+        "first": "brahmos",
+        "second": "agni",
+        "third": "trishul",
         "fourth": null
       },
       "gameType": "individual"
@@ -3205,7 +3209,7 @@ const EMBEDDED_STATE = {
       "name": "200m Running (Boys)",
       "category": "Men",
       "venue": "Main Stadium Track",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -3213,9 +3217,9 @@ const EMBEDDED_STATE = {
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
+        "first": "agni",
+        "second": "prithvi",
+        "third": "brahmos",
         "fourth": null
       },
       "gameType": "individual"
@@ -3231,7 +3235,7 @@ const EMBEDDED_STATE = {
       "name": "100m Running (Girls)",
       "category": "Women",
       "venue": "Main Stadium Track",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -3239,9 +3243,9 @@ const EMBEDDED_STATE = {
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
+        "first": "brahmos",
+        "second": "trishul",
+        "third": "agni",
         "fourth": null
       },
       "gameType": "individual"
@@ -3257,7 +3261,7 @@ const EMBEDDED_STATE = {
       "name": "200m Running (Girls)",
       "category": "Women",
       "venue": "Main Stadium Track",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -3265,9 +3269,9 @@ const EMBEDDED_STATE = {
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
+        "first": "brahmos",
+        "second": "brahmos",
+        "third": "agni",
         "fourth": null
       },
       "gameType": "individual"
@@ -3283,7 +3287,7 @@ const EMBEDDED_STATE = {
       "name": "800m Running (Boys)",
       "category": "Men",
       "venue": "Main Stadium Track",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -3291,9 +3295,9 @@ const EMBEDDED_STATE = {
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
+        "first": "brahmos",
+        "second": "prithvi",
+        "third": "agni",
         "fourth": null
       },
       "gameType": "individual"
@@ -3309,7 +3313,7 @@ const EMBEDDED_STATE = {
       "name": "800m Running (Girls)",
       "category": "Women",
       "venue": "Main Stadium Track",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -3317,9 +3321,9 @@ const EMBEDDED_STATE = {
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
+        "first": "brahmos",
+        "second": "brahmos",
+        "third": "prithvi",
         "fourth": null
       },
       "gameType": "individual"
@@ -3335,7 +3339,7 @@ const EMBEDDED_STATE = {
       "name": "400m Relay (Boys)",
       "category": "Men",
       "venue": "Main Stadium Track",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -3343,10 +3347,10 @@ const EMBEDDED_STATE = {
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
-        "fourth": null
+        "first": "brahmos",
+        "second": "prithvi",
+        "third": "trishul",
+        "fourth": "agni"
       },
       "gameType": "group"
     },
@@ -3361,7 +3365,7 @@ const EMBEDDED_STATE = {
       "name": "400m Relay (Girls)",
       "category": "Women",
       "venue": "Main Stadium Track",
-      "status": "Upcoming",
+      "status": "Completed",
       "liveScore": {
         "teamA": "",
         "teamB": "",
@@ -3369,10 +3373,10 @@ const EMBEDDED_STATE = {
         "scoreB": 0
       },
       "results": {
-        "first": null,
-        "second": null,
-        "third": null,
-        "fourth": null
+        "first": "brahmos",
+        "second": "trishul",
+        "third": "prithvi",
+        "fourth": "agni"
       },
       "gameType": "group"
     }

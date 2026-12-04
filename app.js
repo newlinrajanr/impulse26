@@ -9963,7 +9963,8 @@ class ImpulseApp {
   }
 
   getTvVideos() {
-    return ((this.state && this.state.tvVideos) || []).filter(v => v.showInTv);
+    const blocked = '1y3j-MeVChjOkIy4ln8fqQ-DZ7r11THZ3';
+    return ((this.state && this.state.tvVideos) || []).filter(v => v.showInTv && !(v.id && v.id.includes(blocked)) && !(v.url && v.url.includes(blocked)) && !(v.embedUrl && v.embedUrl.includes(blocked)));
   }
 
   addTvVideo() {

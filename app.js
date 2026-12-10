@@ -6350,13 +6350,28 @@ class ImpulseApp {
           </div>
         </div>
 
-        <div class="glass-card rounded-xl p-4 border border-white/10 text-xs text-slate-300 space-y-2">
-          <h3 class="font-sports font-bold text-sm text-white uppercase tracking-wider">
-            Announcement Note
-          </h3>
-          <p>
-            Official dates, audition schedules, and event rulebooks will be published here directly by the Cultural Committee. Organizers can configure these details in the /admin portal.
-          </p>
+                <div class="space-y-3">
+          ${['Off-Stage', 'Off-Stage Submission', 'On-Stage'].map(cat => {
+            const list = (data.events || []).filter(e => e.category === cat);
+            if (!list.length) return '';
+            const title = cat === 'Off-Stage' ? '🎨 OFF-STAGE CULTURAL EVENTS (10/12/2026)' : (cat === 'Off-Stage Submission' ? '🎬 OFF-STAGE SUBMISSIONS (14/12/2026)' : '🎤 ON-STAGE ANNUAL DAY EVENTS (19/12/2026)');
+            return `
+              <div class="glass-card rounded-2xl p-4 sm:p-5 border border-purple-500/30 space-y-3">
+                <div class="font-sports font-extrabold text-xs sm:text-sm tracking-wider text-amber-300 uppercase border-b border-white/10 pb-2">${title}</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  ${list.map(ev => `
+                    <div class="p-3 rounded-xl bg-black/50 border border-white/10 flex items-center justify-between gap-2">
+                      <div>
+                        <div class="font-sports font-bold text-sm text-white uppercase">${ev.name}</div>
+                        <div class="text-[11px] text-slate-300 mt-0.5">📍 ${ev.venue || 'TBA'} • 📅 ${ev.date}</div>
+                      </div>
+                      <span class="px-2.5 py-1 rounded-full text-[10px] font-sports font-bold uppercase ${ev.session === 'FN' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' : 'bg-sky-500/20 text-sky-300 border border-sky-500/40'}">${ev.session || 'TBA'}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
         </div>
       </div>
     `;
@@ -6404,13 +6419,21 @@ class ImpulseApp {
           </div>
         </div>
 
-        <div class="glass-card rounded-xl p-4 border border-white/10 text-xs text-slate-300 space-y-2">
-          <h3 class="font-sports font-bold text-sm text-white uppercase tracking-wider">
-            Call for Papers
-          </h3>
-          <p>
-            Submission guidelines, abstract deadlines, and guest lecture keynote topics will be updated soon. Organizers can configure these details in the /admin portal.
-          </p>
+                <div class="glass-card rounded-2xl p-4 sm:p-5 border border-emerald-500/30 space-y-3">
+          <div class="font-sports font-extrabold text-xs sm:text-sm tracking-wider text-emerald-300 uppercase border-b border-white/10 pb-2">
+            🔬 SCIENTIFIC EVENTS SCHEDULE (11/12/2026 & 12/12/2026)
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${(data.events || []).map(ev => `
+              <div class="p-3 rounded-xl bg-black/50 border border-white/10 flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-sports font-bold text-sm text-white uppercase">${ev.name}</div>
+                  <div class="text-[11px] text-slate-300 mt-0.5">📍 ${ev.venue || 'Exercise Therapy'} • 📅 ${ev.date}</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-sports font-bold uppercase ${ev.session === 'FN' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' : 'bg-sky-500/20 text-sky-300 border border-sky-500/40'}">${ev.session || 'TBA'}</span>
+              </div>
+            `).join('')}
+          </div>
         </div>
       </div>
     `;

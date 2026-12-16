@@ -6424,12 +6424,25 @@ class ImpulseApp {
                 <div class="font-sports font-extrabold text-xs sm:text-sm tracking-wider text-amber-300 uppercase border-b border-white/10 pb-2">${title}</div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   ${list.map(ev => `
-                    <div class="p-3 rounded-xl bg-black/50 border border-white/10 flex items-center justify-between gap-2">
-                      <div>
-                        <div class="font-sports font-bold text-sm text-white uppercase">${ev.name}</div>
-                        <div class="text-[11px] text-slate-300 mt-0.5">📍 ${ev.venue || 'TBA'} • 📅 ${ev.date}</div>
+                    <div class="p-3 rounded-xl bg-black/50 border ${ev.status === 'Completed' ? 'border-emerald-500/30' : 'border-white/10'} space-y-2">
+                      <div class="flex items-center justify-between gap-2">
+                        <div>
+                          <div class="font-sports font-bold text-sm text-white uppercase">${ev.name}</div>
+                          <div class="text-[11px] text-slate-300 mt-0.5">📍 ${ev.venue || 'TBA'} • 📅 ${ev.date}</div>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                          ${ev.status === 'Completed' ? `<span class="px-2 py-0.5 rounded-full text-[9px] font-sports font-bold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">COMPLETED</span>` : ''}
+                          <span class="px-2.5 py-1 rounded-full text-[10px] font-sports font-bold uppercase ${ev.session === 'FN' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' : 'bg-sky-500/20 text-sky-300 border border-sky-500/40'}">${ev.session || 'TBA'}</span>
+                        </div>
                       </div>
-                      <span class="px-2.5 py-1 rounded-full text-[10px] font-sports font-bold uppercase ${ev.session === 'FN' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' : 'bg-sky-500/20 text-sky-300 border border-sky-500/40'}">${ev.session || 'TBA'}</span>
+                      ${ev.status === 'Completed' && ev.results && ev.results.first ? `
+                        <div class="pt-2 border-t border-white/10 flex items-center gap-2.5 text-xs flex-wrap">
+                          <span class="text-amber-400 font-bold">🥇 ${(this.teams[ev.results.first] && this.teams[ev.results.first].name) || ev.results.first.toUpperCase()}</span>
+                          ${ev.results.second ? `<span class="text-slate-200 font-medium">🥈 ${(this.teams[ev.results.second] && this.teams[ev.results.second].name) || ev.results.second.toUpperCase()}</span>` : ''}
+                          ${ev.results.third ? `<span class="text-amber-600 font-medium">🥉 ${(this.teams[ev.results.third] && this.teams[ev.results.third].name) || ev.results.third.toUpperCase()}</span>` : ''}
+                          ${ev.results.fourth ? `<span class="text-blue-300 font-medium">🏅 ${(this.teams[ev.results.fourth] && this.teams[ev.results.fourth].name) || ev.results.fourth.toUpperCase()}</span>` : ''}
+                        </div>
+                      ` : ''}
                     </div>
                   `).join('')}
                 </div>
@@ -6489,12 +6502,25 @@ class ImpulseApp {
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             ${(data.events || []).map(ev => `
-              <div class="p-3 rounded-xl bg-black/50 border border-white/10 flex items-center justify-between gap-2">
-                <div>
-                  <div class="font-sports font-bold text-sm text-white uppercase">${ev.name}</div>
-                  <div class="text-[11px] text-slate-300 mt-0.5">📍 ${ev.venue || 'Exercise Therapy'} • 📅 ${ev.date}</div>
+              <div class="p-3 rounded-xl bg-black/50 border ${ev.status === 'Completed' ? 'border-emerald-500/30' : 'border-white/10'} space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-sports font-bold text-sm text-white uppercase">${ev.name}</div>
+                    <div class="text-[11px] text-slate-300 mt-0.5">📍 ${ev.venue || 'Exercise Therapy'} • 📅 ${ev.date}</div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    ${ev.status === 'Completed' ? `<span class="px-2 py-0.5 rounded-full text-[9px] font-sports font-bold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">COMPLETED</span>` : ''}
+                    <span class="px-2.5 py-1 rounded-full text-[10px] font-sports font-bold uppercase ${ev.session === 'FN' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' : 'bg-sky-500/20 text-sky-300 border border-sky-500/40'}">${ev.session || 'TBA'}</span>
+                  </div>
                 </div>
-                <span class="px-2.5 py-1 rounded-full text-[10px] font-sports font-bold uppercase ${ev.session === 'FN' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' : 'bg-sky-500/20 text-sky-300 border border-sky-500/40'}">${ev.session || 'TBA'}</span>
+                ${ev.status === 'Completed' && ev.results && ev.results.first ? `
+                  <div class="pt-2 border-t border-white/10 flex items-center gap-2.5 text-xs flex-wrap">
+                    <span class="text-amber-400 font-bold">🥇 ${(this.teams[ev.results.first] && this.teams[ev.results.first].name) || ev.results.first.toUpperCase()}</span>
+                    ${ev.results.second ? `<span class="text-slate-200 font-medium">🥈 ${(this.teams[ev.results.second] && this.teams[ev.results.second].name) || ev.results.second.toUpperCase()}</span>` : ''}
+                    ${ev.results.third ? `<span class="text-amber-600 font-medium">🥉 ${(this.teams[ev.results.third] && this.teams[ev.results.third].name) || ev.results.third.toUpperCase()}</span>` : ''}
+                    ${ev.results.fourth ? `<span class="text-blue-300 font-medium">🏅 ${(this.teams[ev.results.fourth] && this.teams[ev.results.fourth].name) || ev.results.fourth.toUpperCase()}</span>` : ''}
+                  </div>
+                ` : ''}
               </div>
             `).join('')}
           </div>

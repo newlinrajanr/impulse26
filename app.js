@@ -2492,6 +2492,7 @@ const EMBEDDED_STATE = {
           "first": "agni",
           "second": "agni",
           "third": "prithvi",
+          "thirdTie": "brahmos",
           "fourth": "prithvi"
         }
       },
@@ -2511,14 +2512,15 @@ const EMBEDDED_STATE = {
           "first": "brahmos",
           "second": "brahmos",
           "third": "agni",
+          "thirdTie": "trishul",
           "fourth": "agni"
         }
       }
     ]
   },
   "housesPoints": {
-    "brahmos": 230,
-    "trishul": 154,
+    "brahmos": 232,
+    "trishul": 156,
     "agni": 149,
     "prithvi": 144
   },
@@ -2532,7 +2534,7 @@ const EMBEDDED_STATE = {
       98,
       108,
       185,
-      230
+      232
     ],
     "trishul": [
       0,
@@ -2543,7 +2545,7 @@ const EMBEDDED_STATE = {
       82,
       84,
       119,
-      154
+      156
     ],
     "agni": [
       0,

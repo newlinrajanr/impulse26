@@ -2204,7 +2204,13 @@ const EMBEDDED_STATE = {
         "category": "Off-Stage",
         "venue": "Exercise Therapy",
         "incharge": "Cultural Committee",
-        "status": "Upcoming"
+        "status": "Completed",
+        "results": {
+          "first": "agni",
+          "second": "prithvi",
+          "third": "prithvi",
+          "fourth": "agni"
+        }
       },
       {
         "id": "cult-02",
@@ -2217,7 +2223,13 @@ const EMBEDDED_STATE = {
         "category": "Off-Stage",
         "venue": "Electrotherapy",
         "incharge": "Cultural Committee",
-        "status": "Upcoming"
+        "status": "Completed",
+        "results": {
+          "first": "trishul",
+          "second": "prithvi",
+          "third": "agni",
+          "fourth": "trishul"
+        }
       },
       {
         "id": "cult-03",
@@ -2230,7 +2242,13 @@ const EMBEDDED_STATE = {
         "category": "Off-Stage",
         "venue": "Library",
         "incharge": "Cultural Committee",
-        "status": "Upcoming"
+        "status": "Completed",
+        "results": {
+          "first": "brahmos",
+          "second": "trishul",
+          "third": "agni",
+          "fourth": "prithvi"
+        }
       },
       {
         "id": "cult-04",
@@ -2243,7 +2261,13 @@ const EMBEDDED_STATE = {
         "category": "Off-Stage",
         "venue": "Library",
         "incharge": "Cultural Committee",
-        "status": "Upcoming"
+        "status": "Completed",
+        "results": {
+          "first": "prithvi",
+          "second": "brahmos",
+          "third": "agni",
+          "fourth": "trishul"
+        }
       },
       {
         "id": "cult-05",
@@ -2256,7 +2280,13 @@ const EMBEDDED_STATE = {
         "category": "Off-Stage",
         "venue": "Library",
         "incharge": "Cultural Committee",
-        "status": "Upcoming"
+        "status": "Completed",
+        "results": {
+          "first": "brahmos",
+          "second": "agni",
+          "third": "agni",
+          "fourth": "trishul"
+        }
       },
       {
         "id": "cult-06",
@@ -2269,7 +2299,13 @@ const EMBEDDED_STATE = {
         "category": "Off-Stage",
         "venue": "Admin Block / Walking School",
         "incharge": "Cultural Committee",
-        "status": "Upcoming"
+        "status": "Completed",
+        "results": {
+          "first": "prithvi",
+          "second": "brahmos",
+          "third": "agni",
+          "fourth": "trishul"
+        }
       },
       {
         "id": "cult-07",
@@ -2413,7 +2449,13 @@ const EMBEDDED_STATE = {
         "category": "Scientific",
         "venue": "Exercise Therapy",
         "incharge": "Scientific Committee",
-        "status": "Upcoming"
+        "status": "Completed",
+        "results": {
+          "first": "agni",
+          "second": "trishul",
+          "third": "brahmos",
+          "fourth": "prithvi"
+        }
       },
       {
         "id": "sci-02",
@@ -2426,7 +2468,13 @@ const EMBEDDED_STATE = {
         "category": "Scientific",
         "venue": "Exercise Therapy",
         "incharge": "Scientific Committee",
-        "status": "Upcoming"
+        "status": "Completed",
+        "results": {
+          "first": "trishul",
+          "second": "agni",
+          "third": "brahmos",
+          "fourth": "prithvi"
+        }
       },
       {
         "id": "sci-03",
@@ -2439,7 +2487,13 @@ const EMBEDDED_STATE = {
         "category": "Scientific",
         "venue": "Exercise Therapy",
         "incharge": "Scientific Committee",
-        "status": "Upcoming"
+        "status": "Completed",
+        "results": {
+          "first": "agni",
+          "second": "agni",
+          "third": "prithvi",
+          "fourth": "prithvi"
+        }
       },
       {
         "id": "sci-04",
@@ -2452,15 +2506,21 @@ const EMBEDDED_STATE = {
         "category": "Scientific",
         "venue": "Exercise Therapy",
         "incharge": "Scientific Committee",
-        "status": "Upcoming"
+        "status": "Completed",
+        "results": {
+          "first": "brahmos",
+          "second": "brahmos",
+          "third": "agni",
+          "fourth": "agni"
+        }
       }
     ]
   },
   "housesPoints": {
-    "brahmos": 185,
-    "prithvi": 107,
-    "trishul": 119,
-    "agni": 96
+    "brahmos": 230,
+    "trishul": 154,
+    "agni": 149,
+    "prithvi": 144
   },
   "pointsHistory": {
     "brahmos": [
@@ -2471,17 +2531,8 @@ const EMBEDDED_STATE = {
       88,
       98,
       108,
-      185
-    ],
-    "prithvi": [
-      0,
-      17,
-      28,
-      34,
-      67,
-      71,
-      75,
-      107
+      185,
+      230
     ],
     "trishul": [
       0,
@@ -2491,7 +2542,8 @@ const EMBEDDED_STATE = {
       75,
       82,
       84,
-      119
+      119,
+      154
     ],
     "agni": [
       0,
@@ -2501,7 +2553,19 @@ const EMBEDDED_STATE = {
       45,
       47,
       54,
-      96
+      96,
+      149
+    ],
+    "prithvi": [
+      0,
+      17,
+      28,
+      34,
+      67,
+      71,
+      75,
+      107,
+      144
     ]
   },
   "results": [],

@@ -151,7 +151,13 @@
           "category": "Off-Stage Submission",
           "venue": "Online / Cultural Committee",
           "incharge": "Cultural Committee",
-          "status": "Upcoming"
+          "status": "Completed",
+          "results": {
+            "first": "brahmos",
+            "second": "agni",
+            "third": "prithvi",
+            "fourth": "trishul"
+          }
         },
         {
           "id": "cult-08",
@@ -164,7 +170,13 @@
           "category": "Off-Stage Submission",
           "venue": "Online / Cultural Committee",
           "incharge": "Cultural Committee",
-          "status": "Upcoming"
+          "status": "Completed",
+          "results": {
+            "first": "brahmos",
+            "second": "prithvi",
+            "third": "agni",
+            "fourth": "trishul"
+          }
         },
         {
           "id": "cult-09",
@@ -370,10 +382,10 @@
       ]
     },
     "housesPoints": {
-      "brahmos": 242,
-      "trishul": 159,
-      "agni": 158,
-      "prithvi": 155
+      "brahmos": 252,
+      "agni": 163,
+      "trishul": 161,
+      "prithvi": 160
     },
     "pointsHistory": {
       "brahmos": [
@@ -388,21 +400,8 @@
         232,
         234,
         237,
-        242
-      ],
-      "trishul": [
-        0,
-        34,
-        41,
-        51,
-        75,
-        82,
-        84,
-        119,
-        156,
-        157,
-        158,
-        159
+        242,
+        252
       ],
       "agni": [
         0,
@@ -416,7 +415,23 @@
         149,
         154,
         156,
-        158
+        158,
+        163
+      ],
+      "trishul": [
+        0,
+        34,
+        41,
+        51,
+        75,
+        82,
+        84,
+        119,
+        156,
+        157,
+        158,
+        159,
+        161
       ],
       "prithvi": [
         0,
@@ -430,7 +445,8 @@
         144,
         147,
         152,
-        155
+        155,
+        160
       ]
     },
     "results": [],
@@ -2262,5 +2278,5 @@
       "gameType": "group"
     }
   ],
-  "timestamp": 1797681163950
+  "timestamp": 1797681938653
 }

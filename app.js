@@ -2318,7 +2318,13 @@ const EMBEDDED_STATE = {
         "category": "Off-Stage Submission",
         "venue": "Online / Cultural Committee",
         "incharge": "Cultural Committee",
-        "status": "Upcoming"
+        "status": "Completed",
+        "results": {
+          "first": "brahmos",
+          "second": "agni",
+          "third": "prithvi",
+          "fourth": "trishul"
+        }
       },
       {
         "id": "cult-08",
@@ -2331,7 +2337,13 @@ const EMBEDDED_STATE = {
         "category": "Off-Stage Submission",
         "venue": "Online / Cultural Committee",
         "incharge": "Cultural Committee",
-        "status": "Upcoming"
+        "status": "Completed",
+        "results": {
+          "first": "brahmos",
+          "second": "prithvi",
+          "third": "agni",
+          "fourth": "trishul"
+        }
       },
       {
         "id": "cult-09",
@@ -2537,10 +2549,10 @@ const EMBEDDED_STATE = {
     ]
   },
   "housesPoints": {
-    "brahmos": 242,
-    "trishul": 159,
-    "agni": 158,
-    "prithvi": 155
+    "brahmos": 252,
+    "agni": 163,
+    "trishul": 161,
+    "prithvi": 160
   },
   "pointsHistory": {
     "brahmos": [
@@ -2555,21 +2567,8 @@ const EMBEDDED_STATE = {
       232,
       234,
       237,
-      242
-    ],
-    "trishul": [
-      0,
-      34,
-      41,
-      51,
-      75,
-      82,
-      84,
-      119,
-      156,
-      157,
-      158,
-      159
+      242,
+      252
     ],
     "agni": [
       0,
@@ -2583,7 +2582,23 @@ const EMBEDDED_STATE = {
       149,
       154,
       156,
-      158
+      158,
+      163
+    ],
+    "trishul": [
+      0,
+      34,
+      41,
+      51,
+      75,
+      82,
+      84,
+      119,
+      156,
+      157,
+      158,
+      159,
+      161
     ],
     "prithvi": [
       0,
@@ -2597,7 +2612,8 @@ const EMBEDDED_STATE = {
       144,
       147,
       152,
-      155
+      155,
+      160
     ]
   },
   "results": [],

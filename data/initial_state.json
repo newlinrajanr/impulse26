@@ -253,7 +253,13 @@
         "category": "On-Stage",
         "venue": "Auditorium",
         "incharge": "Cultural Committee",
-        "status": "Upcoming"
+        "status": "Completed",
+        "results": {
+          "first": "brahmos",
+          "second": "prithvi",
+          "third": "agni",
+          "fourth": "trishul"
+        }
       },
       {
         "id": "cult-15",
@@ -363,10 +369,10 @@
     ]
   },
   "housesPoints": {
-    "brahmos": 237,
-    "trishul": 158,
-    "agni": 156,
-    "prithvi": 152
+    "brahmos": 242,
+    "trishul": 159,
+    "agni": 158,
+    "prithvi": 155
   },
   "pointsHistory": {
     "brahmos": [
@@ -380,7 +386,8 @@
       185,
       232,
       234,
-      237
+      237,
+      242
     ],
     "trishul": [
       0,
@@ -393,7 +400,8 @@
       119,
       156,
       157,
-      158
+      158,
+      159
     ],
     "agni": [
       0,
@@ -406,7 +414,8 @@
       96,
       149,
       154,
-      156
+      156,
+      158
     ],
     "prithvi": [
       0,
@@ -419,7 +428,8 @@
       107,
       144,
       147,
-      152
+      152,
+      155
     ]
   },
   "results": [],

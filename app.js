@@ -2375,7 +2375,13 @@ const EMBEDDED_STATE = {
         "category": "On-Stage",
         "venue": "Auditorium",
         "incharge": "Cultural Committee",
-        "status": "Upcoming"
+        "status": "Completed",
+        "results": {
+          "first": "prithvi",
+          "second": "agni",
+          "third": "trishul",
+          "fourth": "brahmos"
+        }
       },
       {
         "id": "cult-11",
@@ -2407,7 +2413,13 @@ const EMBEDDED_STATE = {
         "category": "On-Stage",
         "venue": "Auditorium",
         "incharge": "Cultural Committee",
-        "status": "Upcoming"
+        "status": "Completed",
+        "results": {
+          "first": "agni",
+          "second": "prithvi",
+          "third": "trishul",
+          "fourth": "brahmos"
+        }
       },
       {
         "id": "cult-13",
@@ -2549,10 +2561,10 @@ const EMBEDDED_STATE = {
     ]
   },
   "housesPoints": {
-    "brahmos": 252,
-    "agni": 163,
-    "trishul": 161,
-    "prithvi": 160
+    "brahmos": 256,
+    "agni": 180,
+    "prithvi": 177,
+    "trishul": 169
   },
   "pointsHistory": {
     "brahmos": [
@@ -2568,7 +2580,8 @@ const EMBEDDED_STATE = {
       234,
       237,
       242,
-      252
+      252,
+      256
     ],
     "agni": [
       0,
@@ -2583,22 +2596,8 @@ const EMBEDDED_STATE = {
       154,
       156,
       158,
-      163
-    ],
-    "trishul": [
-      0,
-      34,
-      41,
-      51,
-      75,
-      82,
-      84,
-      119,
-      156,
-      157,
-      158,
-      159,
-      161
+      163,
+      180
     ],
     "prithvi": [
       0,
@@ -2613,7 +2612,24 @@ const EMBEDDED_STATE = {
       147,
       152,
       155,
-      160
+      160,
+      177
+    ],
+    "trishul": [
+      0,
+      34,
+      41,
+      51,
+      75,
+      82,
+      84,
+      119,
+      156,
+      157,
+      158,
+      159,
+      161,
+      169
     ]
   },
   "results": [],
